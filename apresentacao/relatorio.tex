@@ -1,0 +1,677 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\graphicspath{{./}{../artifacts/figuras/}}
+
+% Cores para o código Python
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{estiloPython}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4
+}
+\lstset{style=estiloPython}
+
+% Cores institucionais e do relatório
+\definecolor{ufcazul}{HTML}{1B4F72}
+\definecolor{destaque}{HTML}{2A78D6}
+\definecolor{laranja}{HTML}{EB6834}
+\definecolor{cinza}{HTML}{52514E}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=blue,
+  pdftitle={Sensoriamento de Poses Humanas e Classificação de Ações Usando Sinais WiFi},
+  pdfauthor={Samuel Gadelha Farias; Logan Oliveira de Andrade; Carlos Wagner Nobrega Andriola}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{\small\textcolor{cinza}{AICT I -- UFC/DETI}}
+\rhead{\small\textcolor{cinza}{Sensoriamento de Ações Humanas via Wi-Fi CSI (MM-Fi)}}
+\cfoot{\small\thepage}
+
+\begin{document}
+
+% ============================================================================
+% CAPA
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\includegraphics[width=0.15\linewidth]{ufc.png}\\[0.5cm]
+
+{\large\textbf{UNIVERSIDADE FEDERAL DO CEARÁ}}\\[0.15cm]
+{\normalsize Centro de Tecnologia -- Departamento de Engenharia de Teleinformática (DETI)}\\[0.25cm]
+{\normalsize\textbf{SEMESTRE 2026.2}}
+
+\vfill
+
+\rule{\linewidth}{0.8pt}\vspace{0.45cm}
+{\LARGE\bfseries Sensoriamento de Poses Humanas e Classificação de Ações Usando Sinais WiFi\par}\vspace{0.35cm}
+{\large Relatório Técnico Consolidado: Revisão Bibliográfica, Calibração de Fase, Modelagem Preditiva, Análise Probabilística por CDF e Ablação OFDM\par}\vspace{0.35cm}
+\rule{\linewidth}{0.8pt}
+
+\vfill
+
+\begin{flushleft}
+\large
+\textbf{Alunos:}\\[0.2cm]
+Samuel Gadelha Farias - 538625\\
+Logan Oliveira de Andrade - 538646\\
+Carlos Wagner Nobrega Andriola - 537757\\[0.6cm]
+\textbf{Curso:} Engenharia de Telecomunicações\\
+\textbf{Professor:} Yuri Carvalho Barbosa Silva\\
+\textbf{Disciplina:} Ações Integradas em Ciência e Tecnologia I (AICT I)
+\end{flushleft}
+
+\vfill
+
+{\normalsize Fortaleza -- Ceará\\2026}
+
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\begin{abstract}
+Este relatório consolida todo o desenvolvimento experimental e analítico do projeto de sensoriamento humano passivo via sinais de rádio Wi-Fi (\textit{Channel State Information} -- CSI, IEEE~802.11n em 5~GHz com 40~MHz de banda), realizado na disciplina \textbf{Ações Integradas de Ciência e Tecnologia I (AICT~I)}. Inicialmente proposto sobre o conjunto \textit{Wi-Pose}, o projeto migrou de forma fundamentada para o dataset \textbf{MM-Fi} (NeurIPS~2023) após inspeção empírica revelar que o repositório distribuído do Wi-Pose não continha fase do sinal nem anotações tridimensionais (3D). O MM-Fi fornece 1.080 sequências completas (320.760 quadros), 40 voluntários identificados, 4 ambientes, 27 ações físicas (protocolos P1, P2 e P3), amplitude e fase envolvida em $\pm\pi$ sobre 114 subportadoras OFDM e esqueletos 3D Human3.6M. Implementamos um pipeline rigoroso sem vazamento de dados entre treino e teste (divisão estrita por sequência inteira e protocolo \textit{cross-subject} oficial S2 com 32 sujeitos de treino e 8 inéditos em teste), sanitização linear de fase por blocos de 20~MHz (reduzindo o desvio padrão do resíduo em 49\% a 65\% frente ao ajuste único), remoção e diagnóstico de assinatura biométrica de sujeito, extração de espectros de Doppler (amplitude e multiplicação conjugada entre antenas) e comparação justa entre cinco modelos (Random Forest base, RF~+~Doppler, Rede Neural MLP v2, Rede Temporal CNN~+~GRU e CNN Multi-Head v1). O classificador \textbf{RF~+~Doppler} obteve o melhor desempenho observado em pessoas inéditas (\textbf{19,0~$\pm$~0,3\%} por janela de 3~s e \textbf{23,8~$\pm$~1,1\%} por gravação em 5 \textit{seeds}, mais de 6$\times$ o acaso de 3,70\%, com ganho pareado de $+5{,}6$~pp sobre o RF base). A análise probabilística via \textbf{Função de Distribuição Acumulada (CDF) por ação} evidencia que o RF~+~Doppler atribui probabilidade acima do acaso à classe correta em 87,4\% das janelas, enquanto a rede temporal CNN~+~GRU sofre viés severo para a classe \texttt{A01} (17,3\% dos palpites). Por fim, a ablação controlada de pré-processamento e subportadoras OFDM (3 \textit{seeds} no S2) confirma que a fase bruta degrada o classificador ($14{,}7\% \rightarrow 14{,}0\%$), a sanitização recupera a acurácia ($15{,}4\%$), a dizimação $1{:}2$ de subportadoras preserva integralmente o desempenho ($19{,}1\%$ jan / $24{,}4\%$ seq) e exercícios estruturados P2 superam largamente ações livres P1 ($37{,}5\%$ vs $13{,}4\%$ por sequência).
+\end{abstract}
+
+% ============================================================================
+\section{Resumo Executivo e Atendimento ao Enunciado}
+% ============================================================================
+
+O objetivo central definido em \texttt{tema.pdf} é investigar o processamento digital de sinais de radiofrequência (RF) e a modelagem preditiva para identificar e visualizar movimentos corporais humanos sem o uso de câmeras ópticas ou sensores vestíveis. A Tabela~\ref{tab:status-tarefas} sintetiza o atendimento a cada uma das cinco tarefas sugeridas no enunciado oficial.
+
+\begin{table}[H]
+\centering
+\caption{Mapeamento completo das tarefas de \texttt{tema.pdf} no repositório.}
+\label{tab:status-tarefas}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{c p{4.2cm} c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tarefa} & \textbf{Descrição do Enunciado} & \textbf{Situação} & \textbf{Entregáveis e Evidências no Projeto} \\
+\midrule
+\textbf{(a)} & Revisão bibliográfica: Wi-Pose (predefinidas) $\times$ Winect (\textit{free-form}) & Concluída & Seção~\ref{sec:revisao}; análise comparativa crítica e justificativa da migração para o MM-Fi (\path{docs/analise-inicial.md}, \path{docs/analise-mmfi.md}). \\
+\addlinespace[0.3em]
+\textbf{(b)} & Manipulação das estruturas de dados: carregar CSI e plotar amplitude e fase & Concluída & Módulo \path{src/mmfi.py}, \path{scripts/inspecionar_mmfi.py}, pacote leve \path{MMFi_leve} (1.080/1.080 sequências íntegras) e figuras \path{mmfi_amostra.png} e \path{mmfi_movimento_S01_A12.png}. \\
+\addlinespace[0.3em]
+\textbf{(c)} & Classificação de movimentos: modelo simples de ML e extensões & Concluída & Baselines RF/SVM (\path{treinar_baseline.py}), seleção de atributos Doppler (\path{selecionar_atributos.py}), MLP v2, Rede Temporal CNN+GRU e CNN Multi-Head v1 (\path{comparacao_modelos.json}). \\
+\addlinespace[0.3em]
+\textbf{(d)} & Pré-processamento e calibração: filtragem espacial/temporal e remoção de \textit{offsets} de fase & Concluída & Imputação de $-\infty$, \texttt{unwrap} + regressão linear por bloco de 20~MHz (\path{sinal_1_fase_sanitizada.png}), normalização por sequência (\texttt{media}/\texttt{zscore}), multiplicação conjugada entre antenas e ablação controlada de pré-processamento. \\
+\addlinespace[0.3em]
+\textbf{(e)} & Análise crítica: matrizes de confusão e impacto de subportadoras OFDM ruidosas & Concluída & Matrizes de confusão S1/S2, descoberta da assinatura do sujeito (77,7\%), análise por ação, CDF por ação (\path{resultado_4_cdf_por_acao.png}), análise P1/P2, pares contralaterais e ablação válida de subportadoras OFDM. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Introdução e Revisão Bibliográfica (Tarefa a)}
+\label{sec:revisao}
+% ============================================================================
+
+\subsection{Fundamentos Físicos do Sensoriamento por Wi-Fi CSI}
+
+Ao contrário de métricas escalares agregadas como o RSSI (\textit{Received Signal Strength Indicator}), que comprimem toda a potência recebida em um único valor vulnerável a desvanecimento destrutivo, a Informação de Estado do Canal (\textbf{CSI}) amostra a resposta em frequência do canal de rádio através das subportadoras ortogonais da modulação OFDM no padrão IEEE~802.11n. Em banda larga de 40~MHz ao redor de $f_c \approx 5\text{ GHz}$ ($\lambda \approx 5{,}15\text{ a }6{,}0\text{ cm}$), o receptor dispõe de $K = 114$ subportadoras e $M = 3$ antenas receptoras.
+
+No domínio do atraso temporal $\tau$, a resposta ao impulso para $L$ trajetos de propagação na antena $m$ escreve-se:
+\begin{equation}
+h_m(\tau, t) = \sum_{l=1}^{L} a_{m,l}(t)\, e^{-j 2\pi f_c \tau_{m,l}(t)}\, \delta\big(\tau - \tau_{m,l}(t)\big),
+\end{equation}
+onde $a_{m,l}(t)$ é a atenuação complexa e $\tau_{m,l}(t)$ o atraso do trajeto $l$. No domínio da frequência discreta nas subportadoras $f_k$, o tensor de CSI decompõe-se em componente estática, reflexões dinâmicas do corpo humano e desvios de hardware:
+\begin{equation}
+H_m(f_k, t) = H_{m,\text{est}}(f_k) + \sum_{p \in \text{corpo}} a_{m,p}(t)\, e^{-j 2\pi f_k \frac{d_{m,p}(t)}{c}} + \epsilon_m(f_k, t),
+\label{eq:csi}
+\end{equation}
+onde $d_{m,p}(t)$ é o comprimento do percurso refletido pelo segmento corporal $p$, $c$ é a velocidade da luz e $\epsilon_m(f_k, t)$ engloba ruído térmico aditivo e erros de sincronização do receptor (\textit{Carrier Frequency Offset} -- CFO, \textit{Sampling Frequency Offset} -- SFO e \textit{Packet Detection Delay} -- PDD). Quando um membro se move a velocidade $v$, a variação de percurso $d(t)$ induz um desvio Doppler bistático $f_D = \frac{2v}{\lambda}\cos\delta \cos(\beta/2)$, limitado superiormente por $2v/\lambda$ em geometria quase-monoestática.
+
+\subsection{Contraste Crítico: Wi-Pose (MobiCom 2020) \texorpdfstring{$\times$}{x} Winect (IMWUT 2021)}
+
+A Tarefa~(a) solicita o contraste entre abordagens baseadas em atividades predefinidas e rastreamento de poses livres (\textit{free-form}):
+
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Wi-Pose (Jiang et al., MobiCom 2020 -- \textit{Towards 3D Human Pose Construction Using WiFi}):} adota aprendizado profundo ponta a ponta (4 camadas CNN + 3 camadas LSTM) acoplado a uma camada de \textbf{cinemática direta} baseada em quatérnions unitários. Ao aprender rotações relativas sobre uma estrutura óssea fixa, garante poses anatomicamente plausíveis. Utiliza \textit{testbed} com 1 transmissor e 9 antenas receptoras distribuídas em 3 hospedeiros (Intel~5300, 5,825~GHz, 20~MHz, 1.000 pacotes/s) e \textit{ground truth} óptico VICON de 17 marcadores (erro $<2\text{ mm}$). Para generalizar entre ambientes, propõe o \textit{3D Velocity Profile} (3DVP) via multiplicação conjugada e STFT/compressive sensing; contudo, o resultado principal de \textbf{28,3~mm} (16 atividades predefinidas de 10 voluntários) descarta a fase e usa apenas amplitude pura do CSI. Sua limitação estrutural é depender de um \textbf{dicionário fechado de atividades}.
+    \item \textbf{Winect (Ren et al., IMWUT 2021 -- \textit{3D Human Pose Tracking for Free-form Activity}):} ataca o movimento \textbf{livre} sem dicionário fechado, substituindo a regressão global por um pipeline físico de processamento de sinais: (1)~identificação de membros móveis via ângulo de chegada 2D (AoA azimute + elevação) com algoritmo \textbf{MUSIC} em arranjo em~L calibrado a $\lambda/2$ (12 antenas RX em 4 receptores, 5,32~GHz, 40~MHz, 1.000 pacotes/s); (2)~separação cega de fontes via \textbf{ICA} (\textit{Independent Component Analysis}); (3)~seleção de subportadoras pela razão de energia de movimento (0--20~Hz); e (4)~reconstrução de juntas por modelo cinemático com ResNet-18 usando Kinect~2.0 como referência. Reporta erro médio de \textbf{4,6~cm} sobre 8 juntas de membros (cotovelos, punhos, joelhos e tornozelos).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Comparação técnica entre Wi-Pose, Winect e o dataset adotado MM-Fi.}
+\label{tab:revisao-literatura}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Critério} & \textbf{Wi-Pose (MobiCom 2020)} & \textbf{Winect (IMWUT 2021)} & \textbf{MM-Fi (NeurIPS 2023)} \\
+\midrule
+Paradigma & Deep Learning ponta a ponta (CNN + LSTM + cinemática direta) & DSP físico (MUSIC AoA 2D + ICA) + ML localizado (ResNet-18) & Benchmark multimodal de sensoriamento e pose 3D \\
+Espaço de ações & Dicionário fechado (16 ações) & Movimento livre (\textit{free-form}) & 27 ações (14 diárias P1 + 13 reabilitação P2) \\
+Hardware Wi-Fi & 1 TX + 9 RX (3 PCs), 20~MHz, 1.000~Hz & 1 TX + 12 RX (4 PCs, array em~L), 40~MHz, 1.000~Hz & 1 TX + 3 RX (TP-Link N750), 40~MHz, $\sim$100~Hz \\
+\textit{Ground truth} & VICON 3D (17 juntas, $<2\text{ mm}$) & Kinect~2.0 (8 juntas de membro) & HRNet-w48 + triangulação 3D (Human3.6M, 17 juntas) \\
+Erro reportado & 2,83~cm (17 juntas, raiz fixa em 0~mm) & 4,6~cm (8 juntas de membro) & 197,1~mm (S1/P3) e 231,1~mm (S2/P3) com MetaFi++ \\
+Limitação central & Colapsa em movimento livre (16,0~cm) & Hardware complexo; ICA degrada com $\ge 3$ membros (6,7~cm) & Sem timestamps por amostra; 74,9\% das seqs têm juntas congeladas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Rigor comparativo:} não é metodologicamente válido comparar diretamente 2,83~cm do Wi-Pose contra 4,6~cm do Winect, pois diferem em número de juntas (17, incluindo raiz fixa com erro nulo e tronco, contra 8 juntas distais de membros) e em precisão de referência (VICON $<2\text{ mm}$ vs Kinect~2.0). A comparação justa provém da reimplementação controlada na Tabela~2 do Winect (mesmo \textit{testbed} a 40~MHz e mesmas 8 juntas): em atividades predefinidas, ambos empatam estatisticamente (4,3~cm Wi-Pose $\times$ 4,6~cm Winect, com Winect superior nos 4 pontos de braço e Wi-Pose nos 4 de perna); porém, em \textbf{movimento livre}, o Wi-Pose degrada para \textbf{16,0~cm} enquanto o Winect mantém \textbf{4,6~cm}.
+
+\subsection{Justificativa Documentada da Migração de Dataset (Wi-Pose \texorpdfstring{$\rightarrow$}{->} MM-Fi)}
+
+Durante a inspeção empírica inicial dos arquivos reais do repositório sugerido em \texttt{tema.pdf} (\texttt{NjtechCVLab/Wi-PoseDataset}, associado ao artigo CSI-Former, 2023), descobriu-se que ele \textbf{não corresponde} aos dados do artigo Wi-Pose do MobiCom~2020 (SUNY Buffalo), tratando-se de coleta independente da Nanjing Tech University com limitações que inviabilizavam parte essencial do enunciado:
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Ausência total de fase:} a variável \texttt{CSI} em arquivos MATLAB v7.3/HDF5 continha apenas amplitude real (\texttt{float64} não-negativo), deixando as Tarefas~(b) e~(d) sem objeto de calibração de fase.
+    \item \textbf{Anotações apenas 2D e layout inconsistente:} \texttt{SkeletonPoints} continha 54 valores em blocos $[18\,y][18\,x][18\,c]$ extraídos por AlphaPose 2D (não 3D), com 17,6\% das juntas apresentando confiança abaixo de 0,3.
+    \item \textbf{Quadros repetidos e ausência de divisão por pessoa:} 10,6\% dos 166.600 pacotes eram cópias exatas do pacote anterior (preenchimento até comprimento alvo), e o identificador nos nomes de arquivo indexava sequência (1--120) e não voluntário, impedindo avaliação \textit{cross-subject}.
+\end{enumerate}
+
+Diante disso, com ciência do docente, o projeto migrou para o \textbf{MM-Fi} (Yang et al., NeurIPS~2023), que entrega amplitude e fase envolvida em $\pm\pi$ em 114 subportadoras, 40 sujeitos identificados, 4 ambientes e poses 3D métricas.
+
+% ============================================================================
+\section{Dataset MM-Fi, Estrutura do CSI e Visualização (Tarefa b)}
+\label{sec:dataset}
+% ============================================================================
+
+O dataset MM-Fi foi capturado com transceptores Wi-Fi TP-Link N750 equipados com a \textit{Atheros CSI Tool} na faixa de 5~GHz (40~MHz de largura de banda, taxa nominal de $\sim$100~Hz), contando com 1 antena transmissora e 3 antenas receptoras. Sua organização completa compreende:
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Volumetria exata:} 4 ambientes físicos (\texttt{E01}--\texttt{E04}), 40 voluntários (\texttt{S01}--\texttt{S40}, sendo exatamente 10 sujeitos exclusivos por ambiente) e 27 ações (\texttt{A01}--\texttt{A27}), totalizando $40 \times 27 = \textbf{1.080 sequências}$ perfeitamente balanceadas (40 sequências por ação). Cada sequência possui exatamente \textbf{297 quadros} (zero quadros duplicados), somando \textbf{320.760 quadros}.
+    \item \textbf{Estrutura de um quadro (100~ms):} duas matrizes de dimensão $(3, 114, 10)$ -- 3 antenas RX, 114 subportadoras OFDM e 10 amostras temporais no intervalo de 100~ms:
+    \begin{itemize}
+        \item \texttt{CSIamp}: amplitude em escala logarítmica (dB), faixa observada de $\sim$0 a 52,6. Cerca de \textbf{3\% a 6\%} dos quadros apresentam valores $-\infty$ (resultantes de $\log_{10}(0)$ em subportadoras em desvanecimento profundo), que o carregador \texttt{src/mmfi.py} detecta explicitamente e imputa pela média dos valores finitos da respectiva fatia temporal.
+        \item \texttt{CSIphase}: fase bruta envolvida (\textit{wrapped}) no intervalo $[-\pi, +\pi]$~rad.
+    \end{itemize}
+    \item \textbf{Protocolos de ações:} \textbf{P1} agrupa 14 atividades diárias em espaço livre (\texttt{A02--A05, A13--A14, A17--A23, A27}); \textbf{P2} agrupa 13 exercícios de reabilitação em posição fixa (\texttt{A01, A06--A12, A15--A16, A24--A26}); e \textbf{P3} reúne todas as 27 ações.
+    \item \textbf{Anotação 3D Human3.6M e ressalvas:} o \textit{ground truth} de cada sequência tem forma $(297, 17, 3)$ em metros (não COCO-17, verificado anatomicamente com vão cabeça--pés de 1,45~m), com eixo $y$ orientado para baixo e profundidade média $z \approx 3{,}0\text{ m}$. A inspeção integral das 1.080 sequências revelou duas propriedades críticas: (i) \textbf{809 de 1.080 sequências (74,9\%)} possuem ao menos uma junta bit-idêntica (congelada) nos 297 quadros devido ao regularizador de ação $L_A$ do pipeline de anotação (em \texttt{A07} e \texttt{A08}, 15 das 17 juntas ficam congeladas), tornando arriscada a avaliação ingênua de pose 3D sem mascarar juntas estáticas; e (ii) rótulos como \texttt{A22} (``chutar p/ esquerda'') são \textbf{contralaterais} no artigo (move-se o pé direito em 0,49~m enquanto o esquerdo fica estacionário).
+\end{itemize}
+
+Para viabilizar reprodutibilidade rápida em máquinas de laboratório sem ler 320.760 arquivos \texttt{.mat} individuais ($\sim$16~GB), o script \path{scripts/empacotar_mmfi.py} gerou o pacote leve \path{dataset/MMFi_leve} (6,21~GB em formato \texttt{.npz} \texttt{float32}), validado integralmente por \path{scripts/verificar_pacote_mmfi.py} com \textbf{1.080/1.080 sequências íntegras} (0 ausentes, 0 corrompidas). A Figura~\ref{fig:mmfi-amostra} exibe a inspeção completa de um quadro (amplitude nas 3 antenas, fase crua/sanitizada, espectrograma temporal de 100~ms e esqueleto 3D), e a Figura~\ref{fig:mmfi-movimento} ilustra a evolução temporal da pose 3D ao longo de uma sequência de agachamento (\texttt{S01/A12}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{mmfi_amostra.png}
+    \caption{Inspeção multimodal da Tarefa~(b) em \texttt{S01/A12} (agachamento, quadro~1, ambiente \texttt{E01}): amplitude por subportadora nas 3 antenas RX, fase crua e sanitizada com fronteira de 20~MHz, mapa tempo-frequência na janela de 100~ms e esqueleto 3D Human3.6M em metros.}
+    \label{fig:mmfi-amostra}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{mmfi_movimento_S01_A12.png}
+    \caption{Sequência temporal do esqueleto 3D Human3.6M em \texttt{S01/A12} (agachamento) nos quadros 1, 75, 150, 225 e 297.}
+    \label{fig:mmfi-movimento}
+\end{figure}
+
+% ============================================================================
+\section{Pré-processamento e Calibração de Fase (Tarefa d)}
+\label{sec:calibracao}
+% ============================================================================
+
+A fase bruta $\angle H_m(f_k, t)$ do CSI é inutilizável diretamente por dois motivos: (i) está envolvida módulo $2\pi$ no intervalo $[-\pi, +\pi]$, apresentando saltos artificiais de $2\pi$; e (ii) sofre rotação linear ao longo das subportadoras causada pelo atraso de detecção de pacote (PDD) e por desvios de oscilador/amostragem (CFO e SFO).
+
+\subsection{Descontinuidade de 40 MHz e Sanitização por Blocos de 20 MHz}
+
+Ao inspecionar 2.400 traços de fase após \texttt{np.unwrap} ao longo das 114 subportadoras, verificou-se que a rampa linear nem sempre domina sozinha (mediana de $|R| = 0{,}837$; 71,4\% dos traços com $|R| < 0{,}9$ e 14,2\% com inclinação negativa). Mais importante, descobriu-se empiricamente que o canal de \textbf{40~MHz} do MM-Fi opera como \textbf{dois sub-blocos contíguos de 20~MHz} (subportadoras $0\text{--}56$ e $57\text{--}113$), cada qual com sua própria referência de fase: na fronteira (subportadora~57) ocorre um salto médio de \textbf{1,667~rad}, equivalente a \textbf{32$\times$ o salto mediano} entre subportadoras adjacentes.
+
+Por essa razão, a função \texttt{sanitizar\_fase} em \texttt{src/mmfi.py} aplica \texttt{np.unwrap} e ajuste linear por mínimos quadrados \textbf{separadamente em cada metade de 20~MHz} ($k \in \{0,\dots,56\}$):
+\begin{equation}
+\hat{\phi}_m(k, t) = \phi_{\text{unwrap}, m}(k, t) - (a_m + b_m k), \qquad
+b_m = \frac{\sum_k (k - \bar{k})(\phi - \bar{\phi})}{\sum_k (k - \bar{k})^2}, \quad a_m = \bar{\phi} - b_m \bar{k}.
+\end{equation}
+Medido em 6 sequências de sujeitos e ambientes distintos, ajustar duas retas (uma por metade de 20~MHz) em vez de uma única reta sobre as 114 subportadoras reduz o desvio padrão do resíduo de fase em \textbf{49\% a 65\%}. A Figura~\ref{fig:fase-sanitizada} ilustra as três etapas desse processo no quadro~100 de \texttt{S05/A12}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{sinal_1_fase_sanitizada.png}
+    \caption{Calibração de fase (Tarefa~d) em \texttt{S05/A12}, quadro~100, antena~1: (1)~fase crua envolvida em $\pm\pi$; (2)~fase desenrolada com retas ajustadas independentemente para cada bloco de 20~MHz (linha pontilhada na subportadora~57); (3)~fase sanitizada resultante sobre as 10 amostras do quadro.}
+    \label{fig:fase-sanitizada}
+\end{figure}
+
+\subsection{Normalização por Sequência e Multiplicação Conjugada Entre Antenas}
+
+Além da sanitização linear, o pipeline implementa duas técnicas complementares avaliadas nas seções seguintes:
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Normalização por sequência (ML-02):} antes do janelamento, subtrai-se a média da própria sequência de 297 quadros por antena $\times$ subportadora (\texttt{media}), ou subtrai-se a média e divide-se pelo desvio padrão (\texttt{zscore}), visando remover o perfil estático do ambiente e do corpo do voluntário.
+    \item \textbf{Multiplicação conjugada entre antenas (\texttt{dop\_cm}, ML-03):} para cada par de antenas receptoras $(p, q) \in \{(0,1), (0,2), (1,2)\}$ do mesmo rádio, o produto $H_p(f_k, t)\cdot H_q^*(f_k, t)$ cancela exatamente os \textit{offsets} comuns de PDD/CFO/SFO sem assumir linearidade da rampa, preservando o sinal da diferença de fase e o sentido do desvio Doppler relativo.
+\end{enumerate}
+
+% ============================================================================
+\section{Protocolos Sem Vazamento e Descoberta da Assinatura de Pessoa (ML-01 e ML-02)}
+\label{sec:protocolos-assinatura}
+% ============================================================================
+
+\subsection{Prevenção de Vazamento Temporal e Definição dos Splits}
+
+Em sensoriamento por CSI, quadros consecutivos separados por 100~ms na mesma gravação apresentam correlação medida de \textbf{0,652} na amplitude, contra apenas \textbf{0,127} entre sequências diferentes. Dividir quadros aleatoriamente (como faz o S1 ingênuo do artigo original) coloca amostras quase idênticas no treino e no teste, inflando artificialmente a acurácia por memorização do canal estático. Por isso, todo o projeto impõe divisão estrita por \textbf{sequência inteira} (\texttt{src/protocolos.py}):
+
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Split S2 Oficial (\textit{Cross-Subject}, P3):} padrão ouro para generalização a pessoas inéditas. Treino com 32 sujeitos (864 sequências, \textbf{7.776 janelas} de 3~s com 30 quadros e passo 30, i.e., 9 janelas sem sobreposição por sequência) e teste com 8 voluntários exclusivos, 2 de cada ambiente (\texttt{S05, S10, S15, S20, S25, S30, S35, S40}: 216 sequências, \textbf{1.944 janelas}, 72 por ação).
+    \item \textbf{Validação Interna do S2 (ML-03 e ML-04):} para selecionar atributos e épocas sem olhar o teste, os sujeitos \texttt{S04, S14, S24, S34} (1 por ambiente) são separados do treino, resultando em 28 sujeitos de treino (756 sequências) e 4 de validação (108 sequências, 972 janelas).
+    \item \textbf{Split S1 Agrupado (Intra-Sujeito, 3:1):} sorteia por ação 10 de 40 sequências para teste (810 sequências de treino, 270 de teste = 2.430 janelas). As mesmas pessoas aparecem nos dois lados em ações distintas.
+\end{itemize}
+
+Com 27 classes perfeitamente balanceadas, o acaso teórico é $\mathbf{1/27 = 3{,}70\%}$. Para identificação entre os 40 sujeitos, o acaso é $\mathbf{1/40 = 2{,}50\%}$. Toda avaliação de baseline reporta intervalos de confiança de 95\% via \textit{bootstrap} por sequência (reamostrando gravações inteiras, não janelas correlacionadas).
+
+\subsection{Baselines Clássicos (ML-01) e o Fenômeno da Assinatura Biométrica (ML-02)}
+
+O conjunto de atributos \texttt{base} extrai, para cada janela de 3~s (30 quadros $\times$ 10 amostras = 300 instantes), média e desvio padrão por antena $\times$ subportadora da amplitude e da fase sanitizada ($4 \times 3 \times 114 = \mathbf{1.368}$ atributos). A agregação por sequência média as probabilidades preditas nas 9 janelas de cada gravação. Os resultados da seed~0 (Tabela~\ref{tab:ml01-ml02}) revelaram um fenômeno físico inesperado e fundamental para a Tarefa~(e).
+
+\begin{table}[H]
+\centering
+\caption{Baselines clássicos (ML-01) e efeito da normalização por sequência na acurácia de ação e na identificação do sujeito (ML-02, seed~0).}
+\label{tab:ml01-ml02}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l l c c c c}
+\toprule
+\textbf{Modelo} & \textbf{Norm.} & \textbf{S2 Jan. (IC 95\%)} & \textbf{S2 Seq. (IC 95\%)} & \textbf{S1 Jan. / Seq.} & \textbf{Id. Sujeito (S1)} \\
+\midrule
+SVM (\texttt{base}) & nenhuma & 16,3\% [12,7; 20,2] & 17,6\% [12,5; 22,7] & 6,4\% / 7,0\% & --- \\
+RF (\texttt{base})  & nenhuma & 14,5\% [11,4; 17,7] & 15,3\% [10,6; 20,4] & 5,2\% / 5,2\% & \textbf{77,7\%} [73,5; 81,6] \\
+RF (\texttt{base})  & média   & 15,7\% [12,7; 19,2] & 15,3\% [10,6; 20,4] & 7,3\% / 6,3\% & 60,5\% [55,9; 65,3] \\
+RF (\texttt{base})  & z-score & 10,0\% [7,8; 12,5]  & 13,9\% [9,3; 18,5]  & \textbf{9,9\% / 13,7\%} & \textbf{16,5\%} [13,9; 19,2] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{resultado_2_assinatura_pessoa.png}
+    \caption{Experimento ML-02: o sinal Wi-Fi CSI identifica o voluntário (77,7\%, direita) muito mais facilmente do que a ação executada. O \textit{z-score} remove a assinatura biométrica (16,5\%) e elimina a ``cola por sujeito'' no S1 (5,2\% $\rightarrow$ 9,9\%), mas degrada o S2 ao achatar a variância dinâmica do movimento.}
+    \label{fig:assinatura-pessoa}
+\end{figure}
+
+Conforme ilustrado na Figura~\ref{fig:assinatura-pessoa}, sem normalização o Random Forest acerta apenas 5,2\% no S1 (perto do acaso), muito abaixo dos 14,5\% no S2. A explicação reside no diagnóstico de sujeito: usando exatamente os mesmos 1.368 atributos, o RF identifica \textbf{quem está na sala em 77,7\% das janelas} (31$\times$ o acaso de 2,5\%). Como o S1 agrupa sequências por ação (o mesmo voluntário aparece no treino e no teste em ações diferentes), o modelo aprende a reconhecer a assinatura estática da pessoa no treino e associa a ela apenas as ações que viu aquela pessoa executar, errando sistematicamente as ações retidas no teste. Ao aplicar \texttt{zscore} por sequência, a assinatura cai para \textbf{16,5\%} e o S1 sobe para \textbf{9,9\%} (13,7\% por sequência), equiparando-se ao S2; entretanto, no S2 o \texttt{zscore} piora o acerto por janela (14,5\% $\rightarrow$ 10,0\%) porque dividir pelo desvio padrão iguala oscilações de movimentos amplos e sutis.
+
+% ============================================================================
+\section{Atributos de Doppler e Seleção por Validação (ML-03)}
+\label{sec:doppler}
+% ============================================================================
+
+Os atributos \texttt{base} medem \textit{quanto} o sinal oscila, mas ignoram \textit{em que ritmo} (frequência Doppler). Para capturar a dinâmica temporal da velocidade corporal, implementou-se em \texttt{src/doppler.py} a extração espectral via periodograma de Welch (\texttt{nperseg=100}, segmentos de 1~s a $f_s = 100\text{ Hz}$ nominais, resolução de 1~Hz) sobre a série contínua de 2.970 amostras da sequência:
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{\texttt{antenas} (1.710 atributos):} média e desvio da diferença de amplitude em dB e média circular ($\cos$, $\sin$, comprimento resultante) da diferença de fase crua entre os 3 pares de antenas.
+    \item \textbf{\texttt{dop\_amp} (153 atributos):} espectro unilateral de Welch (0--50~Hz, 51 \textit{bins} $\times$ 3 antenas) da amplitude linear sem média da janela, normalizado e em escala logarítmica $\log(p + 10^{-6})$.
+    \item \textbf{\texttt{dop\_cm} (300 atributos):} espectro bilateral de Welch ($-50$ a $+49\text{ Hz}$, 100 \textit{bins} $\times$ 3 pares de antenas) da multiplicação conjugada $H_p \cdot H_q^*$ sem média da janela, permitindo distinguir o sentido do movimento (aproximação vs afastamento).
+\end{itemize}
+
+A Figura~\ref{fig:sinal-doppler} evidencia a separação física obtida por \texttt{dop\_amp}: movimentos de corpo inteiro (\texttt{A12} agachamento e \texttt{A26} salto) concentram energia significativamente maior entre 1 e 4~Hz do que movimentos localizados de braço (\texttt{A13} levantar mão esquerda e \texttt{A17} acenar).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{sinal_2_doppler.png}
+    \caption{Espectro médio de Doppler (\texttt{dop\_amp}) nas 40 pessoas para quatro ações: movimentos globais (\texttt{A12}, \texttt{A26}) exibem maior energia espectral na faixa de 1--4~Hz do que gestos de membro superior (\texttt{A13}, \texttt{A17}).}
+    \label{fig:sinal-doppler}
+\end{figure}
+
+Para escolher a combinação de atributos sem contaminação pelo conjunto de teste, \path{scripts/selecionar_atributos.py} avaliou cinco combinações candidatas na validação interna (\texttt{S04, S14, S24, S34}, 3 \textit{seeds}), escolhendo previamente a vencedora antes de tocar o teste S2 com 5 \textit{seeds} (Tabela~\ref{tab:ml03-selecao}).
+
+\begin{table}[H]
+\centering
+\caption{Seleção de atributos por validação (\texttt{S04, S14, S24, S34}, 3 seeds) e avaliação no teste oficial S2 (5 seeds, Random Forest).}
+\label{tab:ml03-selecao}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r c c}
+\toprule
+\textbf{Conjunto de Atributos (Validação)} & \textbf{Dim.} & \textbf{Val. Janela (\%)} & \textbf{Val. Sequência (\%)} \\
+\midrule
+\texttt{base} & 1.368 & 12,2 $\pm$ 0,3 & 12,3 $\pm$ 0,5 \\
+\texttt{base + antenas} & 3.078 & 11,8 $\pm$ 0,8 & 11,7 $\pm$ 0,5 \\
+\textbf{\texttt{base + dop\_amp + dop\_cm} (escolhida)} & \textbf{1.821} & \textbf{14,9 $\pm$ 0,4} & \textbf{17,6 $\pm$ 0,9} \\
+\texttt{base + antenas + dop\_amp + dop\_cm} & 3.531 & 13,0 $\pm$ 0,6 & 11,1 $\pm$ 0,0 \\
+\texttt{dop\_amp + dop\_cm} & 453 & 12,7 $\pm$ 1,2 & 15,1 $\pm$ 0,5 \\
+\midrule
+\textbf{Avaliação Final no Teste S2 (5 seeds, 0--4)} & \textbf{Dim.} & \textbf{Teste Janela (\%)} & \textbf{Teste Sequência (\%)} \\
+\midrule
+\texttt{base} & 1.368 & 15,5 $\pm$ 0,7 & 18,1 $\pm$ 1,7 \\
+\textbf{\texttt{base + dop\_amp + dop\_cm}} & \textbf{1.821} & \textbf{19,0 $\pm$ 0,3} & \textbf{23,8 $\pm$ 1,1} \\
+\textbf{Diferença pareada média (IC 95\% bootstrap)} & --- & \textbf{+3,5 pp [+1,7; +5,5]} & \textbf{+5,6 pp [+1,6; +9,5]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No teste S2 (seed~0), \textbf{RF~+~Doppler} alcança \textbf{18,9\%} por janela (IC 95\% $[15{,}4; 22{,}7]\%$) e \textbf{25,0\%} por sequência (IC 95\% $[19{,}4; 30{,}6]\%$, F1-macro $0{,}230$). No \textit{bootstrap} pareado com 2.000 reamostragens sobre as mesmas 216 gravações de teste, a melhoria média das 5 \textit{seeds} teve fração $\le 0$ igual a \textbf{0,0\%} por janela e \textbf{0,35\%} por sequência. Note-se que incluir \texttt{antenas} degradou o conjunto com Doppler (17,6\% $\rightarrow$ 11,1\% na validação), provavelmente por quase dobrar a dimensionalidade com informações de posicionamento dependentes de sujeito. Registra-se como limitação metodológica que a lista das 5 candidatas derivou de um protótipo anterior que havia observado o teste e que os espectros de Welch assumem amostragem uniforme a 100~Hz.
+
+% ============================================================================
+\section{Comparação Justa dos Modelos no Protocolo S2 (ML-04)}
+\label{sec:comparacao-modelos}
+% ============================================================================
+
+O script \path{scripts/comparar_modelos.py} consolida (\path{artifacts/resultados/comparacao_modelos.json}) o desempenho das cinco abordagens do grupo sob o mesmo conjunto de teste oficial S2 (216 sequências, 8 voluntários inéditos, 27 ações):
+
+\begin{enumerate}[leftmargin=1.4em]\sloppy
+    \item \textbf{RF~+~Doppler (ML-03):} Random Forest (300 árvores) sobre 1.821 atributos (\texttt{base + dop\_amp + dop\_cm}), 32 sujeitos de treino, 5 \textit{seeds}.
+    \item \textbf{Rede Neural v2 (\texttt{rede-neural-sml}, commit \texttt{68d96a9}):} MLP residual (\texttt{CSITemporalActionNet}) treinada por 25 épocas sobre os 1.368 atributos de janelas de 3~s, 32 sujeitos de treino, 3 \textit{seeds}.
+    \item \textbf{RF base (ML-01):} Random Forest sobre os 1.368 atributos estatísticos, 32 sujeitos de treino, 5 \textit{seeds}.
+    \item \textbf{Rede Temporal própria (ML-04, \path{src/rede_temporal.py}):} arquitetura \texttt{Conv1d} por quadro (3 blocos $60 \rightarrow 64 \rightarrow 64 \rightarrow 128$ sobre subportadoras com \textit{BatchNorm}, GELU e \textit{MaxPool1d}) seguida de GRU bidirecional (128 unidades por direção) sobre os 30 quadros (286.491 parâmetros). Recebe 60 canais por quadro (amplitude e fase sanitizada $\times$ 3 antenas $\times$ 10 tempos) após subtrair a média da sequência inteira e padronizar pelo treino. Treina com \textbf{28 sujeitos} (pois \texttt{S04, S14, S24, S34} ficam na validação para escolha da época sem olhar o teste; épocas escolhidas: 9, 10 e 13 nas \textit{seeds} 0, 1 e 2, onde a validação atingiu 23,1\%, 20,4\% e 25,0\% por sequência).
+    \item \textbf{Rede Neural v1 (\texttt{main}, commit \texttt{98a1f49}):} CNN residual multitarefa (\texttt{CSISpatialSpectralTemporalNet}) que classifica ações e regride poses 3D a partir de um único quadro isolado de 100~ms (\texttt{stride=20}, 3.240 quadros de teste), 15 épocas sem controle de \textit{seed} (1 execução na reavaliação ML-04). Na reexecução atingiu \textbf{6,1\%} (MPJPE 241,8~mm; pico de 6,39\% na época~13); no registro histórico anterior (\path{resultados_rede_neural.json}) obteve 5,74\% (pico 6,11\%, MPJPE 243,42~mm / melhor 241,93~mm).
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Comparação padronizada dos cinco modelos no teste oficial S2 (média $\pm$ desvio entre execuções).}
+\label{tab:comparacao-modelos}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{p{3.6cm} c c c c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Modelo} & \textbf{Unidade} & \textbf{Janela/Quadro (\%)} & \textbf{Sequência (\%)} & \textbf{Exec. (Suj.)} & \textbf{Seleção sem olhar o teste?} \\
+\midrule
+\textbf{RF + Doppler (ML-03)} & 3~s & \textbf{19,0 $\pm$ 0,3} & \textbf{23,8 $\pm$ 1,1} & 5 (32) & Sim, validação (candidatas prévias) \\
+Rede neural v2 (MLP) & 3~s & 15,6 $\pm$ 0,2 & 18,2 $\pm$ 1,3 & 3 (32) & Parcial (última época fixa; sem validação) \\
+RF base (ML-01) & 3~s & 15,5 $\pm$ 0,7 & 18,1 $\pm$ 1,7 & 5 (32) & Sim (hiperparâmetros fixos) \\
+Rede temporal (CNN+GRU) & 3~s\textsuperscript{*} & 13,3 $\pm$ 0,6 & 14,2 $\pm$ 1,8 & 3 (28) & Sim (época escolhida na validação) \\
+Rede neural v1 (CNN) & 100~ms & 6,1 & --- & 1 (32) & Parcial (última época fixa; sem \textit{seed}) \\
+\midrule
+\textit{Acaso (1/27)} & --- & \textit{3,7} & \textit{3,7} & --- & --- \\
+\bottomrule
+\end{tabularx}
+\begin{flushleft}
+\footnotesize\textsuperscript{*}A rede temporal subtrai a média da gravação inteira antes de fatiar as janelas; logo, sua métrica ``por janela'' usa contexto global da sequência. O ``$\pm$'' mede apenas variabilidade entre \textit{seeds}, não incerteza amostral de 8 voluntários. O único teste pareado formal foi RF~+~Doppler $\times$ RF~base.
+\end{flushleft}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{resultado_1_comparacao_modelos.png}
+    \caption{Comparação visual dos cinco modelos avaliados no teste oficial S2 (27 ações, 8 pessoas novas).}
+    \label{fig:comparacao-modelos}
+\end{figure}
+
+\textbf{Leitura técnica dos resultados (Figura~\ref{fig:comparacao-modelos}):}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Superioridade dos atributos físicos de Doppler:} o RF~+~Doppler lidera em ambas as métricas (19,0\% / 23,8\%, $\sim$6,4$\times$ o acaso por sequência), confirmando que a decomposição tempo-frequência guiada por conhecimento físico supera arquiteturas neurais genéricas neste regime de apenas 32 sujeitos de treino.
+    \item \textbf{Equivalência entre MLP v2 e RF base:} a rede v2 (15,6\% / 18,2\%) empata com o RF base (15,5\% / 18,1\%) porque consome os mesmos 1.368 descritores de janela de 3~s.
+    \item \textbf{Subdesempenho da Rede Temporal no S2:} embora atingisse 20--25\% na validação de 4 pessoas, caiu para 13,3\% / 14,2\% no teste S2 (seed~0: 14,0\% jan / 16,2\% seq). Dois fatores explicam essa queda: treinou com 4 pessoas a menos (28 vs 32) e, ao receber o sinal bruto por quadro, tende a sobreajustar idiossincrasias dos sujeitos de treino.
+    \item \textbf{Contexto da CNN Multi-Head v1:} operar sobre apenas 100~ms explica o resultado próximo ao acaso (6,1\%), já que uma ação corporal completa dura vários segundos. Ressalta-se também que os 5,45\% (AGCN) e 5,12\% (CTRGCN) do apêndice A.8 do artigo MM-Fi referem-se à classificação em cascata a partir do \textit{esqueleto estimado} (e em split 30/10), não configurando baseline direto de CSI$\rightarrow$ação.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\textwidth]{resultado_3_acerto_por_acao.png}
+    \caption{Acurácia por ação do RF~+~Doppler (seed~0, teste S2, 72 janelas por ação). Movimentos de grande amplitude corporal (\texttt{A16} afundo direita 55,6\%, \texttt{A09} afundo frente-esquerda 45,8\%, \texttt{A12} agachamento 38,9\%, \texttt{A26} salto 34,7\%) lideram, enquanto gestos finos ou assimétricos (\texttt{A21, A13, A02}) zeram na decisão \textit{top-1}.}
+    \label{fig:acerto-por-acao}
+\end{figure}
+
+As matrizes de confusão por sequência da Figura~\ref{fig:matrizes-confusao} expõem claramente a diferença estrutural entre o \textbf{RF~+~Doppler} (seed~0, 25,0\%) e a \textbf{Rede Temporal} (seed~0, 16,2\%): enquanto o RF exibe concentração diagonal em ações globais (\texttt{A16} 75\%, \texttt{A12} 62\%, \texttt{A01, A09, A22, A26} 50\%, além de \texttt{A10}$\rightarrow$\texttt{A09} em 62\%), a Rede Temporal colapsa grande parte das previsões em poucas colunas ``ímã'', sobretudo \texttt{A01} (alongar e relaxar) e \texttt{A25} (extensão do corpo à direita).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{confusao_s2_rf_j30_p30_seed0_abase-dop_amp-dop_cm_seq.png}
+        \caption{RF + Doppler (S2, por sequência: 25,0\%)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{confusao_rede_temporal_s2_seed0.png}
+        \caption{Rede temporal CNN+GRU (S2, por sequência: 16,2\%)}
+    \end{subfigure}
+    \caption{Comparação direta das matrizes de confusão normalizadas (27 ações, seed~0, protocolo S2).}
+    \label{fig:matrizes-confusao}
+\end{figure}
+
+% ============================================================================
+\section{Análise Probabilística via CDF por Ação}
+\label{sec:cdf}
+% ============================================================================
+
+A acurácia \textit{top-1} (certo ou errado) oculta quanta informação útil o modelo efetivamente atribuiu à classe verdadeira quando errou o palpite principal. Para auditar a calibração probabilística ação a ação, utilizou-se os vetores de probabilidade por janela gravados em \path{artifacts/resultados/probabilidades/} (seed~0 de cada modelo, 1.944 janelas de teste no S2 = 72 janelas por ação) e calculou-se a \textbf{Função de Distribuição Acumulada (CDF) empírica} da probabilidade atribuída à ação correta $p_{\text{certa}}$:
+\begin{equation}
+F_a(x) = \frac{1}{N_a} \sum_{i : y_i = a} \mathbb{I}\big(p_{i,a} \le x\big),
+\end{equation}
+onde $N_a = 72$ janelas para cada ação $a \in \{\text{A01}, \dots, \text{A27}\}$. Na leitura da CDF:
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Curva mais à direita (e mais baixa):} indica que o modelo atribui probabilidades maiores à ação verdadeira com maior frequência (maior confiança no acerto).
+    \item \textbf{Linha vertical tracejada ($x = 1/27 = 3{,}7\%$):} representa o acaso uniforme. A altura da curva nessa linha, $F(0{,}037)$, mede a fração de janelas em que o modelo deu à ação correta probabilidade \textbf{inferior ao chute aleatório}.
+    \item \textbf{Ponto em $F(x) = 0{,}5$:} indica a \textbf{mediana} da probabilidade atribuída à ação verdadeira.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Resumo quantitativo da análise de CDF por ação (seed~0 no S2, 1.944 janelas; fonte: \texttt{resumo\_cdf\_por\_acao.json}).}
+\label{tab:cdf-resumo}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{4.6cm}}
+\toprule
+\textbf{Indicador (Teste S2, 1.944 janelas)} & \textbf{RF + Doppler} & \textbf{Rede Temporal (CNN + GRU)} \\
+\midrule
+Acurácia \textit{top-1} por janela & \textbf{18,9\%} & 14,0\% \\
+Mediana global de $p_{\text{certa}}$ & \textbf{7,7\%} ($\approx 2{,}1\times$ acaso) & 7,3\% ($\approx 2{,}0\times$ acaso) \\
+Janelas com $p_{\text{certa}} \le 3{,}7\%$ (abaixo do chute) & \textbf{12,6\%} & 17,6\% \\
+Ações em que o modelo tem maior mediana & \textbf{15 de 27} & 12 de 27 \\
+Fração de palpites na classe ``ímã'' \texttt{A01} (ideal: 3,7\%) & 4,7\% & \textbf{17,3\%} \\
+Ações com acerto \textit{top-1} igual a 0,0\% & 3 (\texttt{A02, A13, A21}) & \textbf{8} (\texttt{A07, A14, A15, A17, A19, A21, A22, A24}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Principais achados revelados pela CDF (Figura~\ref{fig:cdf-por-acao} na página seguinte):}
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{O RF~+~Doppler raramente descarta a resposta certa:} em \textbf{87,4\%} das janelas de teste, a ação verdadeira recebe probabilidade acima do acaso; em \texttt{A16} (afundo direita), \texttt{A15} (afundo esquerda) e \texttt{A22} (chutar p/ esquerda), \textbf{100\% das 72 janelas} ficam acima de 3,7\% (medianas de 15,0\%, 11,0\% e 11,0\%). Mesmo em ações em que o acerto \textit{top-1} foi nulo (\texttt{A02, A13, A21}), as medianas de $p_{\text{certa}}$ ficam em 6,3\%, 6,0\% e 5,8\%, com 85\% a 89\% das janelas acima do chute — provando que o erro decorre de competição entre poucas classes plausíveis, não de ruído aleatório.
+    \item \textbf{Top-5 mais fáceis vs mais difíceis (mediana do RF~+~Doppler):} as ações de maior separabilidade são \texttt{A16} (15,0\%), \texttt{A15} (11,0\%), \texttt{A22} (11,0\%), \texttt{A12} (10,3\%) e \texttt{A09} (10,0\%); as mais próximas do chute são \texttt{A04} torção esquerda (4,5\%, acerto 8,3\%), \texttt{A21} arremessar direita (5,8\%), \texttt{A05} torção direita (5,8\%), \texttt{A27} curvar-se (6,0\%) e \texttt{A25} extensão do corpo direita (6,0\%).
+    \item \textbf{Diagnóstico do colapso parcial da Rede Temporal:} a rede CNN~+~GRU atinge caudas mais altas em poucas janelas (12 de 1.944 janelas ultrapassam $p_{\text{certa}} > 50\%$, contra zero no RF), mas à custa de forte concentração de palpites em poucas classes atratoras: \texttt{A01} recebe \textbf{17,3\%} de todos os palpites (mediana 19\%, acerto 68,1\%), \texttt{A25} recebe 14,1\%, \texttt{A08} 11,6\%, \texttt{A18} 10,7\% e \texttt{A16} 10,0\%. Consequentemente, a rede drena probabilidade de quase todo o restante do dicionário, zerando o acerto \textit{top-1} em 8 ações.
+\end{enumerate}
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.98\linewidth,height=0.86\textheight,keepaspectratio]{resultado_4_cdf_por_acao.png}
+    \caption{CDF empírica da probabilidade atribuída à ação correta por janela de 3~s no teste S2 (seed~0, 1.944 janelas por modelo). À esquerda: agregado global, guia de leitura e sumário numérico; à direita: 27 painéis ordenados da maior para a menor mediana do RF~+~Doppler (azul) em contraste com a Rede Temporal CNN~+~GRU (laranja).}
+    \label{fig:cdf-por-acao}
+\end{figure}
+\end{landscape}
+
+% ============================================================================
+\section{Ablação de Pré-processamento, Subportadoras OFDM e Análise P1/P2 (Tarefas d/e)}
+\label{sec:ablacao-ofdm}
+% ============================================================================
+
+Para responder integralmente às exigências das Tarefas~(d) e~(e) sem o vício metodológico da ablação legada da rede v1 (em que subportadoras eram zeradas apenas durante a inferência de uma rede treinada com todas as 114), esta seção consolida os experimentos controlados executados por \path{scripts/analise_ablacao_ofdm.py} (resultados em \path{artifacts/resultados/ablacao_ofdm.json}) sobre o protocolo S2 com \textbf{retreino completo} (Random Forest com 300 árvores, \textit{seeds} 0, 1 e 2; 864 sequências de treino e 216 de teste = 1.944 janelas).
+
+\subsection{Ablação de Pré-processamento e Calibração de Fase (Tarefa d)}
+
+Avaliou-se a contribuição incremental de cada componente de pré-processamento no protocolo S2 (Tabela~\ref{tab:ablacao-preproc}):
+\begin{itemize}[leftmargin=1.4em]
+    \item \texttt{so\_amplitude} (684 atr.): apenas média e desvio padrão da amplitude em dB;
+    \item \texttt{amp\_fase\_crua} (1.368 atr.): amplitude + fase bruta envolvida em $\pm\pi$ (sem \path{sanitizar_fase});
+    \item \texttt{base\_sanitizada} (1.368 atr.): amplitude + fase sanitizada por blocos de 20~MHz (\texttt{base});
+    \item \texttt{base\_doppler} (1.821 atr.): \texttt{base} somada aos espectros \texttt{dop\_amp} e \texttt{dop\_cm}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Ablação de pré-processamento no protocolo S2 (Random Forest, \textit{seeds} 0--2; acaso = 3,7\%).}
+\label{tab:ablacao-preproc}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l r c c c c}
+\toprule
+\textbf{Configuração} & \textbf{Dim.} & \textbf{Janela (\%)} & \textbf{F1 Jan.} & \textbf{Sequência (\%)} & \textbf{F1 Seq.} \\
+\midrule
+\texttt{so\_amplitude} & 684 & 14,7 $\pm$ 0,2 & 0,144 & 17,6 $\pm$ 2,0 & 0,172 \\
+\texttt{amp\_fase\_crua} & 1.368 & 14,0 $\pm$ 0,2 & 0,139 & 17,3 $\pm$ 0,7 & 0,171 \\
+\texttt{base\_sanitizada} & 1.368 & 15,4 $\pm$ 0,8 & 0,145 & 17,6 $\pm$ 2,0 & 0,161 \\
+\textbf{\texttt{base\_doppler}} & \textbf{1.821} & \textbf{19,0 $\pm$ 0,3} & \textbf{0,176} & \textbf{23,9 $\pm$ 1,5} & \textbf{0,216} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Achado principal (Tarefa~d):} incluir a fase bruta (\texttt{amp\_fase\_crua}) degrada a acurácia por janela abaixo do uso exclusivo da amplitude (14,0\% contra 14,7\%), comprovando que os saltos de $2\pi$ e a rampa aleatória de PDD/CFO/SFO atuam como ruído para as divisões das árvores. A sanitização linear por blocos de 20~MHz (\texttt{base\_sanitizada}) recupera e supera ligeiramente a amplitude pura por janela (15,4\%), enquanto a adição de ritmo Doppler e multiplicação conjugada entre antenas (\texttt{base\_doppler}) produz o salto decisivo de $+3{,}6$~pp por janela e $+6{,}3$~pp por sequência sobre \texttt{base\_sanitizada}.
+
+\subsection{Ablação Válida de Subportadoras OFDM (Tarefa e)}
+
+Aplicando cada máscara espectral simultaneamente no treino e no teste do modelo \textbf{RF~+~Doppler} no S2 (\textit{seeds} 0--2), avaliaram-se cinco cenários (Tabela~\ref{tab:ablacao-ofdm} e Figura~\ref{fig:ablacao-ofdm}, Painéis~A e~B):
+\begin{itemize}[leftmargin=1.4em]
+    \item \texttt{todas\_114} (114 subportadoras, 1.821 atr.): espectro completo de 40~MHz;
+    \item \texttt{sem\_bordas} (94 subportadoras, $[5..51] \cup [62..108]$, 1.581 atr.): remove 5 subportadoras de cada extremidade dos dois blocos de 20~MHz;
+    \item \texttt{bloco\_a\_0\_56} (57 subportadoras, índices 0--56, 1.137 atr.): apenas o primeiro bloco de 20~MHz;
+    \item \texttt{bloco\_b\_57\_113} (57 subportadoras, índices 57--113, 1.137 atr.): apenas o segundo bloco de 20~MHz;
+    \item \texttt{decimado\_1\_2} (57 subportadoras alternadas $0, 2, \dots, 112$, 1.137 atr.): metade das subportadoras distribuídas por toda a banda de 40~MHz.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Ablação válida de subportadoras OFDM com retreino no protocolo S2 (RF~+~Doppler, \textit{seeds} 0--2).}
+\label{tab:ablacao-ofdm}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l c r c c}
+\toprule
+\textbf{Cenário Espectral} & \textbf{Subp.} & \textbf{Dim.} & \textbf{Acurácia Janela (\%)} & \textbf{Acurácia Sequência (\%)} \\
+\midrule
+\texttt{todas\_114} & 114 & 1.821 & 19,0 $\pm$ 0,3 & 23,9 $\pm$ 1,5 \\
+\texttt{sem\_bordas} & 94 & 1.581 & 18,9 $\pm$ 1,0 & 23,8 $\pm$ 3,5 \\
+\texttt{bloco\_a\_0\_56} & 57 & 1.137 & 15,3 $\pm$ 0,8 & 18,1 $\pm$ 1,7 \\
+\texttt{bloco\_b\_57\_113} & 57 & 1.137 & 18,0 $\pm$ 0,3 & 21,0 $\pm$ 1,8 \\
+\textbf{\texttt{decimado\_1\_2}} & \textbf{57} & \textbf{1.137} & \textbf{19,1 $\pm$ 0,6} & \textbf{24,4 $\pm$ 1,4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{resultado_5_ablacao_ofdm.png}
+    \caption{Ablação controlada de pré-processamento (Painel~A), subportadoras OFDM com retreino (Painel~B) e comparação entre protocolos P1 e P2 na seed~0 (Painel~C).}
+    \label{fig:ablacao-ofdm}
+\end{figure}
+
+\textbf{Interpretação física da ablação OFDM:}
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Redundância espectral em 40~MHz:} dizimar 50\% das subportadoras ao longo da banda inteira (\texttt{decimado\_1\_2}, 57 subportadoras) mantém integralmente o desempenho (\textbf{19,1\%} janela / \textbf{24,4\%} sequência), provando que subportadoras adjacentes possuem forte correlação no canal \textit{indoor} e que os espectros Doppler (\texttt{dop\_amp}, \texttt{dop\_cm}) promediados em frequência preservam o ritmo do movimento mesmo com metade da densidade espectral.
+    \item \textbf{Bordas vs largura de banda:} remover as 20 subportadoras de borda (\texttt{sem\_bordas}, 94 subportadoras) mantém o acerto inalterado (18,9\% / 23,8\%), confirmando que as pontas de cada bloco de 20~MHz não agregam ganho discriminativo líquido. Por outro lado, restringir o sinal a apenas metade da banda (20~MHz) degrada o modelo, sobretudo no Bloco~A (\texttt{bloco\_a\_0\_56}: $-3{,}7$~pp janela e $-5{,}8$~pp sequência) em contraste com o Bloco~B (\texttt{bloco\_b\_57\_113}: 18,0\% / 21,0\%), revelando assimetria de seletividade em frequência ao longo do canal de 40~MHz.
+\end{enumerate}
+
+\subsection{Análise Complementar: Protocolo P1 vs P2 e Pares Contralaterais}
+
+Avaliando as predições da seed~0 no S2 (\path{artifacts/resultados/probabilidades/}) por subconjunto de protocolo (Figura~\ref{fig:ablacao-ofdm}, Painel~C) e pelos 9 pares contralaterais simétricos (Tabela~\ref{tab:p1p2-contralateral}), emergem dois comportamentos estruturais:
+
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Forte vantagem de P2 (reabilitação) sobre P1 (atividades diárias):} no \textbf{RF~+~Doppler}, as 13 ações de reabilitação em posição fixa (P2: 936 janelas / 104 sequências) alcançam \textbf{26,8\%} por janela e \textbf{37,5\%} por sequência, quase o triplo das 14 atividades diárias livres (P1: 1.008 janelas / 112 sequências, \textbf{11,6\%} janela e \textbf{13,4\%} sequência). O mesmo padrão ocorre na \textbf{Rede Temporal} (P2: \textbf{21,2\%} janela / \textbf{25,0\%} sequência contra P1: \textbf{7,3\%} / \textbf{8,0\%}). Exercícios de reabilitação como agachamentos, afundos e saltos envolvem translações amplas e repetitivas de massa corporal, enquanto gestos livres de P1 induzem menor perturbação global e maior variabilidade espacial.
+    \item \textbf{Confusões entre pares contralaterais:} a taxa média de troca entre os 9 pares esquerda/direita é de \textbf{13,8\%} por janela (\textbf{16,0\%} por sequência) no RF~+~Doppler e \textbf{10,0\%} janela (\textbf{10,4\%} sequência) na Rede Temporal (menor na rede porque ela desvia muitas predições para as classes ``ímã'' \texttt{A01} e \texttt{A25}). No RF~+~Doppler, os pares com maior troca mútua por janela são \texttt{A17}$\leftrightarrow$\texttt{A18} acenar mão (\textbf{27,8\%}; com \texttt{A17}$\rightarrow$\texttt{A18} em 40,3\% das janelas), \texttt{A15}$\leftrightarrow$\texttt{A16} afundo lateral (\textbf{27,8\%}; \texttt{A15}$\rightarrow$\texttt{A16} em 34,7\%), \texttt{A09}$\leftrightarrow$\texttt{A10} afundo frente (\textbf{19,4\%}; \texttt{A10}$\rightarrow$\texttt{A09} em 34,7\%) e \texttt{A13}$\leftrightarrow$\texttt{A14} levantar mão (\textbf{14,6\%}); já chutes (\texttt{A22}$\leftrightarrow$\texttt{A23}: 9,7\% jan / 12,5\% seq) e arremessos (\texttt{A20}$\leftrightarrow$\texttt{A21}: 5,6\% jan / 6,25\% seq) trocam menos entre si (embora \texttt{A20}/\texttt{A21} sejam confundidos com \texttt{A15}/\texttt{A16} em 22,2\% e 29,2\% das janelas), refletindo a resolução angular azimutal limitada de 3 antenas RX em um único roteador. Na Rede Temporal, as maiores confusões por janela são \texttt{A17}$\rightarrow$\texttt{A18} (55,6\%), \texttt{A15}$\rightarrow$\texttt{A16} (47,2\%), \texttt{A09}$\rightarrow$\texttt{A01} (43,1\%) e \texttt{A04}$\rightarrow$\texttt{A01} (37,5\%).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Desempenho em P1 vs P2 e principais trocas contralaterais no teste S2 (seed~0).}
+\label{tab:p1p2-contralateral}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c}
+\toprule
+\textbf{Métrica / Subconjunto (S2, seed~0)} & \textbf{RF + Doppler} & \textbf{Rede Temporal (CNN + GRU)} \\
+\midrule
+P1 — 14 atividades diárias (janela / sequência) & 11,6\% / 13,4\% & 7,3\% / 8,0\% \\
+P2 — 13 exercícios de reabilitação (janela / sequência) & \textbf{26,8\% / 37,5\%} & 21,2\% / 25,0\% \\
+Média de troca contralateral nos 9 pares (janela / sequência) & 13,8\% / 16,0\% & 10,0\% / 10,4\% \\
+Par contralateral mais confundido (taxa de troca em janela) & \texttt{A17}$\leftrightarrow$\texttt{A18} e \texttt{A15}$\leftrightarrow$\texttt{A16} (27,8\%) & \texttt{A17}$\leftrightarrow$\texttt{A18} (29,2\%) \\
+Maior confusão direcional observada (em 72 janelas) & \texttt{A17}$\rightarrow$\texttt{A18} (40,3\%) & \texttt{A17}$\rightarrow$\texttt{A18} (55,6\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Nota sobre a ablação legada (CNN v1):} no histórico inicial do projeto (\path{docs/relatorio_rede_neural.md}), registrou-se uma ablação sobre a CNN v1 (5,74\% e MPJPE 243,42~mm com 114 subportadoras; 4,85\% / 251,81~mm com 96 subportadoras centrais; 4,23\% / 316,23~mm com 57 subportadoras pares). Como documentado no \texttt{README.md}, aquele ensaio zerava subportadoras apenas no teste em uma rede treinada com 114 entradas, medindo sobretudo a resposta da rede a uma distribuição de entrada nunca vista durante o treino — motivo pelo qual a análise acima substitui o ensaio legado por retreino controlado.
+
+% ============================================================================
+\section{Conclusões, Limitações e Trabalhos Futuros}
+\label{sec:conclusoes}
+% ============================================================================
+
+O projeto cumpriu integralmente as cinco tarefas especificadas para a disciplina AICT~I com rigor metodológico e transparência estatística:
+
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Qualidade de dados e engenharia sem vazamento:} a migração documentada do Wi-Pose (sem fase, 2D, 10,6\% duplicados) para o MM-Fi viabilizou calibração real de fase e avaliação \textit{cross-subject} honesta (S2), apoiada por empacotamento íntegro (1.080/1.080 sequências) e suíte automatizada com 179 testes passando (2 originais \texttt{.mat} pulados).
+    \item \textbf{Descoberta da assinatura biométrica:} o sinal CSI carrega forte identidade individual (77,7\% de acurácia por sujeito no S1), explicando por que modelos sem normalização ficam piores com pessoas conhecidas (5,2\%) do que com pessoas inéditas (14,5\%).
+    \item \textbf{Impacto da calibração de fase e do Doppler:} a ablação controlada provou que a fase crua prejudica o classificador (14,0\% vs 14,7\% só amplitude), a sanitização por blocos de 20~MHz recupera o sinal (15,4\%) e a inclusão de espectros de Welch em amplitude e multiplicação conjugada entre antenas (\texttt{base + dop\_amp + dop\_cm}) eleva o S2 para \textbf{19,0~$\pm$~0,3\%} por janela e \textbf{23,8~$\pm$~1,1\%} por sequência (5 \textit{seeds}, $\sim$6,4$\times$ o acaso), com ganho pareado positivo ($+5{,}6$~pp) e vantagem sobre as redes neurais avaliadas.
+    \item \textbf{Diagnóstico fino via CDF por ação, OFDM e P1/P2:} a CDF demonstrou que o RF~+~Doppler raramente descarta a ação certa (87,4\% das janelas acima do acaso), enquanto a rede temporal CNN~+~GRU sofre colapso parcial em classes atratoras como \texttt{A01} (17,3\% dos palpites). A ablação OFDM com retreino revelou robustez à dizimação $1{:}2$ (19,1\% janela / 24,4\% sequência) contra queda ao restringir para um único bloco de 20~MHz (15,3\% no Bloco~A), além de acurácia muito superior nos exercícios estruturados de reabilitação P2 (37,5\% por sequência no RF~+~Doppler) frente às ações diárias livres P1 (13,4\%) e trocas contralaterais médias de 13,8\% atribuíveis à linha de base limitada de 3 antenas RX.
+\end{enumerate}
+
+\paragraph{Limitações e Trabalhos Futuros:} o teste S2 conta com apenas 8 voluntários (e a validação com 4), gerando intervalos de confiança largos por gravação ($\sim \pm 5$~pp); os espectros de Doppler assumem amostragem uniforme a 100~Hz não garantida pelo formato publicado do MM-Fi; e o conjunto de 1.080 sequências ainda restringe redes profundas puras treinadas do zero sobre sinais brutos. Como extensões naturais destacam-se: (i) retreinar a rede temporal com os 32 sujeitos completos após fixar a regularização ou aplicar pré-treino auto-supervisionado; (ii) incorporar perdas balanceadas (\textit{focal loss} ou reponderação por classe) para eliminar o viés na classe \texttt{A01}; e (iii) avaliar transferência para o protocolo \textit{cross-environment} S3 e fusão multimodal com \textit{mmWave}.
+
+\begin{thebibliography}{9}
+
+\bibitem{mmfi}
+J.~Yang, H.~Huang, Y.~Zhou, X.~Chen, Y.~Xu, S.~Yuan, H.~Zou, C.~X.~Lu, and L.~Xie,
+``MM-Fi: Multi-Modal Non-Intrusive 4D Human Dataset for Versatile Wireless Sensing,''
+\textit{Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track}, 2023.
+
+\bibitem{wipose}
+W.~Jiang, C.~Xue, C.~Miao, S.~Wang, S.~Lin, C.~Tian, S.~Murali, H.~Hu, Z.~Liu, and L.~Su,
+``Towards 3D Human Pose Construction Using WiFi,''
+\textit{Proc. ACM MobiCom}, 2020.
+
+\bibitem{winect}
+Y.~Ren, Z.~Wang, S.~Tan, Y.~Chen, and J.~Yang,
+``Winect: 3D Human Pose Tracking for Free-form Activity Using Commodity WiFi,''
+\textit{Proc. ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT)}, vol.~5, no.~4, 2021.
+
+\bibitem{metafi}
+Y.~Zhou, H.~Huang, S.~Yuan, H.~Zou, L.~Xie, and J.~Yang,
+``MetaFi++: WiFi-Enabled Transformer-Based Human Pose Estimation for Metaverse Avatar Simulation,''
+\textit{IEEE Internet of Things Journal}, vol.~10, no.~16, 2023.
+
+\bibitem{csiformer}
+S.~Zhou et al.,
+``CSI-Former: Pay More Attention to Pose Estimation with WiFi,''
+\textit{Entropy (MDPI)}, 2023.
+
+\end{thebibliography}
+
+\end{document}

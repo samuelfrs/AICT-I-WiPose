@@ -22,7 +22,7 @@ Processar sinais de rádio (CSI de WiFi a 5 GHz no padrão IEEE 802.11n) e infer
 | **b** | Manipulação das estruturas de dados — carregar o CSI e plotar gráficos | ✅ Concluída | [`src/mmfi.py`](src/mmfi.py), [`scripts/inspecionar_mmfi.py`](scripts/inspecionar_mmfi.py) e versão leve em `dataset/MMFi_leve` |
 | **c** | Classificação de movimentos — modelos de ML e Deep Learning | ✅ Concluída | Baseline RF/SVM ([`scripts/treinar_baseline.py`](scripts/treinar_baseline.py)), rede temporal ([`scripts/treinar_rede_temporal.py`](scripts/treinar_rede_temporal.py)) e Rede Neural Multi-Head ([`src/rede_neural.py`](src/rede_neural.py), [`scripts/treinar_rede.py`](scripts/treinar_rede.py)) |
 | **d** | Pré-processamento e calibração — filtragem espacial/temporal e offsets de fase | ✅ Concluída | Sanitização de fase por regressão linear em [`src/mmfi.py`](src/mmfi.py) e normalização min-max |
-| **e** | Análise crítica — matrizes de confusão e impacto de subportadoras ruidosas | 🟡 Em andamento | Matrizes de confusão, acerto por ação e CDF por ação em [`artifacts/figuras/`](artifacts/figuras/); a ablação de subportadoras da v1 não vale como análise (ver abaixo) |
+| **e** | Análise crítica — matrizes de confusão e impacto de subportadoras ruidosas | ✅ Concluída | Matrizes de confusão, acerto por ação, CDF por ação ([`resultado_4_cdf_por_acao.png`](artifacts/figuras/resultado_4_cdf_por_acao.png)), ablação OFDM com retreino, P1 vs P2 e trocas contralaterais ([`scripts/analise_ablacao_ofdm.py`](scripts/analise_ablacao_ofdm.py), [`resultado_5_ablacao_ofdm.png`](artifacts/figuras/resultado_5_ablacao_ofdm.png)) |
 
 ---
 
@@ -72,7 +72,11 @@ O projeto implementou duas abordagens complementares de aprendizado de máquina 
 |:---:|:---:|:---:|
 | ![Assinatura](artifacts/figuras/resultado_2_assinatura_pessoa.png) | ![Fase](artifacts/figuras/sinal_1_fase_sanitizada.png) | ![Doppler](artifacts/figuras/sinal_2_doppler.png) |
 
-Explicação completa no [resumo do projeto](docs/resumo-do-projeto.md). Para regerar: `python scripts/gerar_figuras_resultados.py`.
+**Ablação de pré-processamento, subportadoras OFDM (com retreino) e P1 vs P2 (Tarefas d/e):**
+
+![Ablação OFDM e P1/P2](artifacts/figuras/resultado_5_ablacao_ofdm.png)
+
+Explicação completa no [resumo do projeto](docs/resumo-do-projeto.md) e no relatório consolidado em [`apresentacao/relatorio.pdf`](apresentacao/relatorio.pdf). Para regerar os gráficos principais: `python scripts/gerar_figuras_resultados.py`; para regerar a ablação OFDM: `python scripts/analise_ablacao_ofdm.py`.
 
 ---
 
@@ -137,7 +141,15 @@ python scripts/gerar_figuras_resultados.py --apenas-cdf
 
 A rede temporal carrega ~4,4 GB em RAM (~45 s); com a CPU dividida entre os treinos, foram medidos 43–45 min por seed. `rodar_rede_neural.py` roda 3 execuções de cada versão (`--versoes`, `--execucoes` para reduzir) e só escreve em `artifacts/resultados/`; medidos aqui, com a CPU dividida: v2 5–12 min por execução (incluindo ~3 min de cache na primeira) e v1 ~107 min (a seção da rede neural cita ~16 min sozinha, não medido aqui). No ML-04 a v1 rodou 1 vez, por tempo.
 
-### 6. Inspecionar Amostras Individuais do MM-Fi (Tarefa b)
+### 6. Ablação de Pré-processamento, Subportadoras OFDM e P1/P2 (Tarefas d/e)
+
+```powershell
+python scripts/analise_ablacao_ofdm.py
+```
+
+Gera `artifacts/resultados/ablacao_ofdm.json` e `artifacts/figuras/resultado_5_ablacao_ofdm.png` (protocolo S2, 3 seeds, com retreino completo para subportadoras OFDM e análise P1/P2 + trocas contralaterais sobre os `.npz` da seed 0).
+
+### 7. Inspecionar Amostras Individuais do MM-Fi (Tarefa b)
 
 ```powershell
 python scripts/inspecionar_mmfi.py --sujeito S18 --acao A22 --quadro 120
@@ -150,7 +162,9 @@ python scripts/inspecionar_mmfi.py --acao A12 --movimento
 
 | Documento | Descrição |
 |---|---|
-| [`docs/guia_apresentacao_professor.md`](docs/guia_apresentacao_professor.md) | **Roteiro completo de apresentação para o professor**, com pitch cronometrado (5-8 min), explicação de cada figura e guia de defesa contra perguntas difíceis (Q&A). |
+| [`apresentacao/relatorio.tex`](apresentacao/relatorio.tex) / [`relatorio.pdf`](apresentacao/relatorio.pdf) | **Relatório técnico consolidado em LaTeX (25 páginas)** cobrindo revisão bibliográfica (Wi-Pose × Winect × MM-Fi), física do CSI, calibração de fase, protocolos S1/S2, assinatura de pessoa, atributos Doppler, comparação dos 5 modelos, CDF por ação e ablação OFDM/P1-P2. |
+| [`apresentacao/slides.tex`](apresentacao/slides.tex) / [`slides.pdf`](apresentacao/slides.pdf) | **Apresentação em Beamer 16:9 (15 slides)** com os gráficos principais, painel completo das CDFs por ação e resultados da ablação OFDM. |
+| [`docs/guia_apresentacao_professor.md`](docs/guia_apresentacao_professor.md) | *(Legado v1 — 20/10/2026)* Roteiro de apresentação da CNN v1 (desatualizado em relação ao ML-04). |
 | [`docs/contexto_antigravity.md`](docs/contexto_antigravity.md) | **Documento de passagem de bastão (Handover)** para instâncias do Antigravity ou novos pesquisadores continuarem o trabalho em outra máquina. |
 | [`docs/relatorio_rede_neural.md`](docs/relatorio_rede_neural.md) | **Relatório técnico completo em Markdown**, detalhando formulação de RF, equações de canal, arquitetura e análise das matrizes de confusão. |
 | [`docs/relatorio_rede_neural.tex`](docs/relatorio_rede_neural.tex) | **Artigo científico formal em LaTeX** formatado em duas colunas (padrão IEEE / SBrT), com equações, tabelas e citações, pronto para compilação em PDF. |
@@ -164,31 +178,47 @@ python scripts/inspecionar_mmfi.py --acao A12 --movimento
 
 ```
 AICT-I-WiPose/
+├── apresentacao/
+│   ├── relatorio.tex                Relatório técnico consolidado em LaTeX (capa UFC, AICT I)
+│   ├── relatorio.pdf                Relatório compilado (25 páginas)
+│   ├── slides.tex                   Apresentação Beamer 16:9 em LaTeX
+│   ├── slides.pdf                   Slides compilados (15 slides)
+│   └── ufc.png                      Brasão da UFC utilizado nas capas
 ├── artifacts/
 │   ├── figuras/                     Figuras científicas versionadas (PNG)
-│   │   ├── matriz_confusao.png      Matriz de confusão da Rede Neural (27 ações)
-│   │   ├── ablacao_subportadoras.png Gráfico de impacto espectral OFDM
-│   │   ├── pose3d_predicao.png      Esqueleto 3D real vs estimado
-│   │   └── confusao_s*.png          Matrizes de confusão dos baselines RF/SVM
-│   ├── resultados/                  Métricas em JSON dos baselines RF e SVM
-│   │   └── probabilidades/          Probabilidades por janela do teste (.npz) e resumo da CDF por ação
-│   └── resultados_rede_neural.json  Métricas e histórico numérico da Rede Neural
+│   │   ├── resultado_1_comparacao_modelos.png
+│   │   ├── resultado_2_assinatura_pessoa.png
+│   │   ├── resultado_3_acerto_por_acao.png
+│   │   ├── resultado_4_cdf_por_acao.png
+│   │   ├── resultado_5_ablacao_ofdm.png
+│   │   ├── sinal_1_fase_sanitizada.png
+│   │   ├── sinal_2_doppler.png
+│   │   └── confusao_*.png           Matrizes de confusão (RF, SVM, Rede temporal)
+│   ├── resultados/                  Métricas em JSON dos experimentos e comparações
+│   │   ├── ablacao_ofdm.json        Ablação pré-processamento, OFDM e P1/P2 (Tarefas d/e)
+│   │   └── probabilidades/          Probabilidades por janela (.npz) e resumo_cdf_por_acao.json
+│   └── resultados_rede_neural.json  Métricas legadas da Rede Neural v1
+├── dataset/
+│   ├── README.md                    Documentação do pacote MMFi_leve.zip / MMFi_leve/
+│   └── MMFi_leve.zip                Pacote leve do MM-Fi (ignorado pelo git)
 ├── docs/
-│   ├── guia_apresentacao_professor.md Roteiro falado e guia de defesa para o professor
-│   ├── contexto_antigravity.md      Handover técnico para nova máquina / Antigravity
-│   ├── relatorio_rede_neural.md     Relatório técnico da rede neural
-│   ├── relatorio_rede_neural.tex    Artigo formal em LaTeX
-│   └── resumo-do-projeto.md         Resumo executivo do projeto
+│   ├── guia_apresentacao_professor.md Roteiro legado da v1
+│   ├── contexto_antigravity.md      Handover técnico legado da v1
+│   ├── relatorio_rede_neural.md     Relatório legado da rede neural v1
+│   ├── relatorio_rede_neural.tex    Artigo legado em LaTeX da v1
+│   └── resumo-do-projeto.md         Resumo executivo atualizado do projeto
 ├── scripts/
-│   ├── treinar_rede.py              Pipeline de treino e ablação da Rede Neural
+│   ├── treinar_rede.py              Pipeline de treino da Rede Neural v1
 │   ├── treinar_baseline.py          Treino dos baselines clássicos (RF e SVM)
 │   ├── selecionar_atributos.py      Escolha dos atributos por validação (ML-03)
 │   ├── treinar_rede_temporal.py     Treino da rede temporal própria (ML-04)
-│   ├── gerar_figuras_resultados.py  Gráficos de resultados (comparação, assinatura, por ação, CDF por ação, fase, Doppler)
-│   ├── rodar_rede_neural.py        Roda as redes neurais v1 e v2 em worktrees (ML-04)
+│   ├── analise_ablacao_ofdm.py      Ablação pré-processamento, OFDM e P1/P2 (Tarefas d/e)
+│   ├── gerar_figuras_resultados.py  Gráficos de resultados (comparação, assinatura, por ação, CDF, fase, Doppler)
+│   ├── rodar_rede_neural.py         Roda as redes neurais v1 e v2 em worktrees (ML-04)
 │   ├── comparar_modelos.py          Tabela de comparação dos modelos no S2 (ML-04)
 │   ├── inspecionar_mmfi.py          Inspeção e plot de amostras CSI/3D
-│   └── empacotar_mmfi.py            Conversor de dados para versão leve (.npz)
+│   ├── empacotar_mmfi.py            Conversor de dados para versão leve (.npz)
+│   └── verificar_pacote_mmfi.py     Validação de integridade das 1.080 sequências .npz
 ├── src/
 │   ├── rede_neural.py               Arquitetura CSISpatialSpectralTemporalNet
 │   ├── dataset_rede.py              Dataloader PyTorch vetorizado em RAM
@@ -203,7 +233,11 @@ AICT-I-WiPose/
 ├── tests/
 │   ├── test_rede_neural.py          Testes da rede neural e métricas
 │   ├── test_ml01.py                 Testes dos baselines clássicos
+│   ├── test_ml02.py                 Testes de normalização e assinatura de pessoa
+│   ├── test_ml03.py                 Testes dos atributos de Doppler
+│   ├── test_ml04.py                 Testes da rede temporal e comparação
 │   ├── test_cdf.py                  Testes das probabilidades gravadas e da CDF por ação
+│   ├── test_ablacao.py              Testes da ablação de pré-processamento, OFDM e P1/P2
 │   └── test_mmfi.py                 Testes do dataset e sanitização
 ├── tema.pdf                         Enunciado oficial da disciplina
 └── requirements.txt                 Dependências do projeto

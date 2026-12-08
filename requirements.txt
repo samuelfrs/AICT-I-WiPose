@@ -25,9 +25,9 @@ tqdm>=4.66
 pyyaml>=6.0
 
 # ═══════════════════════════════════════════════════════════════════
-# DEEP LEARNING — ainda NÃO usado por nenhum script deste repositório.
-# São ~2,5 GB de download. Instale só quando chegar a hora da CNN
-# (tarefa c, passo 5b do plano em docs/analise-inicial.md).
+# DEEP LEARNING — usado pela rede temporal própria (src/rede_temporal.py,
+# scripts/treinar_rede_temporal.py) e pela rede multi-head (src/rede_neural.py,
+# src/dataset_rede.py, scripts/treinar_rede.py).
 #
 # NOTA: por padrão o PyPI entrega o torch CPU-only no Windows. Para usar
 # GPU NVIDIA, instale pelo índice CUDA do PyTorch ANTES do resto:

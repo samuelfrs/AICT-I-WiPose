@@ -1,0 +1,1812 @@
+{
+ "protocolo": "s2",
+ "modelo": "rf (n_estimators=300)",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "janela": 30,
+ "passo": 30,
+ "acaso": 0.037037037037037035,
+ "n_sequencias": {
+  "treino": 864,
+  "teste": 216
+ },
+ "ablacao_preprocessamento": {
+  "so_amplitude": {
+   "n_atributos": 684,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.14814814814814814,
+      "ic95": [
+       0.11574074074074074,
+       0.18108281893004108
+      ],
+      "f1_macro": 0.14523056370306062
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.16666666666666666,
+      "ic95": [
+       0.12037037037037036,
+       0.2175925925925926
+      ],
+      "f1_macro": 0.15830546567847334
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.1455761316872428,
+      "ic95": [
+       0.11419753086419752,
+       0.17953960905349786
+      ],
+      "f1_macro": 0.14288226140745608
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.19907407407407407,
+      "ic95": [
+       0.14814814814814814,
+       0.25462962962962965
+      ],
+      "f1_macro": 0.19640082101898407
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.14866255144032922,
+      "ic95": [
+       0.11522633744855967,
+       0.1831275720164609
+      ],
+      "f1_macro": 0.14538312197731748
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.16203703703703703,
+      "ic95": [
+       0.11574074074074074,
+       0.21296296296296297
+      ],
+      "f1_macro": 0.1612803839893623
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.14746227709190673,
+     "desvio": 0.0016535752333664243,
+     "f1_media": 0.1444986490292781,
+     "f1_desvio": 0.0014019094887850446
+    },
+    "por_sequencia": {
+     "media": 0.1759259259259259,
+     "desvio": 0.02018008770157719,
+     "f1_media": 0.17199555689560656,
+     "f1_desvio": 0.021187855541275953
+    }
+   }
+  },
+  "amp_fase_crua": {
+   "n_atributos": 1368,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.13786008230452676,
+      "ic95": [
+       0.10699588477366255,
+       0.1702803497942386
+      ],
+      "f1_macro": 0.13673646211767837
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.18055555555555555,
+      "ic95": [
+       0.12962962962962962,
+       0.2361111111111111
+      ],
+      "f1_macro": 0.17761967590193312
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.14094650205761317,
+      "ic95": [
+       0.1111111111111111,
+       0.17335390946502058
+      ],
+      "f1_macro": 0.138742410557581
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.16666666666666666,
+      "ic95": [
+       0.11574074074074074,
+       0.2175925925925926
+      ],
+      "f1_macro": 0.16128409805740385
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.1419753086419753,
+      "ic95": [
+       0.1110982510288066,
+       0.17490997942386824
+      ],
+      "f1_macro": 0.14160979495621617
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.1712962962962963,
+      "ic95": [
+       0.12037037037037036,
+       0.2222222222222222
+      ],
+      "f1_macro": 0.17260582829549292
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.14026063100137173,
+     "desvio": 0.0021416316866935425,
+     "f1_media": 0.1390295558771585,
+     "f1_desvio": 0.002449322878819611
+    },
+    "por_sequencia": {
+     "media": 0.1728395061728395,
+     "desvio": 0.007071876072462718,
+     "f1_media": 0.17050320075160996,
+     "f1_desvio": 0.008368306747478271
+    }
+   }
+  },
+  "base_sanitizada": {
+   "n_atributos": 1368,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.14506172839506173,
+      "ic95": [
+       0.11419753086419752,
+       0.17746913580246915
+      ],
+      "f1_macro": 0.13691786806456405
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.1527777777777778,
+      "ic95": [
+       0.10648148148148148,
+       0.2037037037037037
+      ],
+      "f1_macro": 0.13578699403919148
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.1574074074074074,
+      "ic95": [
+       0.12755915637860085,
+       0.1918724279835391
+      ],
+      "f1_macro": 0.14755066083759324
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.18981481481481483,
+      "ic95": [
+       0.1388888888888889,
+       0.24537037037037038
+      ],
+      "f1_macro": 0.1722147843492873
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.15895061728395063,
+      "ic95": [
+       0.12654320987654322,
+       0.19342849794238676
+      ],
+      "f1_macro": 0.14912124924470002
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.18518518518518517,
+      "ic95": [
+       0.13425925925925927,
+       0.2361111111111111
+      ],
+      "f1_macro": 0.1740787287541001
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.15380658436213993,
+     "desvio": 0.007612473552957174,
+     "f1_media": 0.14452992604895243,
+     "f1_desvio": 0.006638844557180326
+    },
+    "por_sequencia": {
+     "media": 0.17592592592592593,
+     "desvio": 0.020180087701577185,
+     "f1_media": 0.16069350238085964,
+     "f1_desvio": 0.021589793665439398
+    }
+   }
+  },
+  "base_doppler": {
+   "n_atributos": 1821,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.18930041152263374,
+      "ic95": [
+       0.15380658436213993,
+       0.22685185185185186
+      ],
+      "f1_macro": 0.17636812512592143
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.25,
+      "ic95": [
+       0.19444444444444445,
+       0.3055555555555556
+      ],
+      "f1_macro": 0.2297584817885641
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.18724279835390947,
+      "ic95": [
+       0.1527777777777778,
+       0.2242798353909465
+      ],
+      "f1_macro": 0.17097923396987338
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.24537037037037038,
+      "ic95": [
+       0.18981481481481483,
+       0.30092592592592593
+      ],
+      "f1_macro": 0.2186382651707961
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.19393004115226337,
+      "ic95": [
+       0.15689300411522633,
+       0.23148148148148148
+      ],
+      "f1_macro": 0.17939003292165212
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.2222222222222222,
+      "ic95": [
+       0.16666666666666666,
+       0.2777777777777778
+      ],
+      "f1_macro": 0.19878142312782837
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.19015775034293556,
+     "desvio": 0.0034250659045675807,
+     "f1_media": 0.17557913067248232,
+     "f1_desvio": 0.004260547962114596
+    },
+    "por_sequencia": {
+     "media": 0.2391975308641975,
+     "desvio": 0.014882177100297779,
+     "f1_media": 0.21572605669572953,
+     "f1_desvio": 0.0156925224062084
+    }
+   }
+  }
+ },
+ "ablacao_subportadoras": {
+  "todas_114": {
+   "n_atributos": 1821,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.18930041152263374,
+      "ic95": [
+       0.15380658436213993,
+       0.22685185185185186
+      ],
+      "f1_macro": 0.17636812512592143
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.25,
+      "ic95": [
+       0.19444444444444445,
+       0.3055555555555556
+      ],
+      "f1_macro": 0.2297584817885641
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.18724279835390947,
+      "ic95": [
+       0.1527777777777778,
+       0.2242798353909465
+      ],
+      "f1_macro": 0.17097923396987338
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.24537037037037038,
+      "ic95": [
+       0.18981481481481483,
+       0.30092592592592593
+      ],
+      "f1_macro": 0.2186382651707961
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.19393004115226337,
+      "ic95": [
+       0.15689300411522633,
+       0.23148148148148148
+      ],
+      "f1_macro": 0.17939003292165212
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.2222222222222222,
+      "ic95": [
+       0.16666666666666666,
+       0.2777777777777778
+      ],
+      "f1_macro": 0.19878142312782837
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.19015775034293556,
+     "desvio": 0.0034250659045675807,
+     "f1_media": 0.17557913067248232,
+     "f1_desvio": 0.004260547962114596
+    },
+    "por_sequencia": {
+     "media": 0.2391975308641975,
+     "desvio": 0.014882177100297779,
+     "f1_media": 0.21572605669572953,
+     "f1_desvio": 0.0156925224062084
+    }
+   },
+   "n_subportadoras": 114,
+   "indices_subportadoras": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+   ]
+  },
+  "sem_bordas": {
+   "n_atributos": 1581,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.17901234567901234,
+      "ic95": [
+       0.1440200617283951,
+       0.21656378600823045
+      ],
+      "f1_macro": 0.1664541118434384
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.19907407407407407,
+      "ic95": [
+       0.14814814814814814,
+       0.25462962962962965
+      ],
+      "f1_macro": 0.1827871326438005
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.19855967078189302,
+      "ic95": [
+       0.16358024691358025,
+       0.2356095679012345
+      ],
+      "f1_macro": 0.18375064965119353
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.26851851851851855,
+      "ic95": [
+       0.21296296296296297,
+       0.3287037037037037
+      ],
+      "f1_macro": 0.24521503926388688
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.19032921810699588,
+      "ic95": [
+       0.1558641975308642,
+       0.2268647119341563
+      ],
+      "f1_macro": 0.17945397245028327
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.24537037037037038,
+      "ic95": [
+       0.18518518518518517,
+       0.3055555555555556
+      ],
+      "f1_macro": 0.23407383472570953
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.18930041152263374,
+     "desvio": 0.009814189314989164,
+     "f1_media": 0.17655291131497175,
+     "f1_desvio": 0.009005813223517746
+    },
+    "por_sequencia": {
+     "media": 0.23765432098765435,
+     "desvio": 0.0353593803623136,
+     "f1_media": 0.2206920022111323,
+     "f1_desvio": 0.033295885065991314
+    }
+   },
+   "n_subportadoras": 94,
+   "indices_subportadoras": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+   ]
+  },
+  "bloco_a_0_56": {
+   "n_atributos": 1137,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.15432098765432098,
+      "ic95": [
+       0.12294238683127572,
+       0.1882716049382716
+      ],
+      "f1_macro": 0.14460747303606636
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.19907407407407407,
+      "ic95": [
+       0.14814814814814814,
+       0.25
+      ],
+      "f1_macro": 0.18570802810052894
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.16049382716049382,
+      "ic95": [
+       0.13064557613168726,
+       0.1934156378600823
+      ],
+      "f1_macro": 0.14841015748593134
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.16666666666666666,
+      "ic95": [
+       0.12037037037037036,
+       0.2175925925925926
+      ],
+      "f1_macro": 0.14480198938689937
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.1440329218106996,
+      "ic95": [
+       0.11521347736625517,
+       0.17541152263374485
+      ],
+      "f1_macro": 0.1348068110784615
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.17592592592592593,
+      "ic95": [
+       0.125,
+       0.22685185185185186
+      ],
+      "f1_macro": 0.15348196185829485
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.1529492455418381,
+     "desvio": 0.008315744617957562,
+     "f1_media": 0.14260814720015305,
+     "f1_desvio": 0.0070185993060594585
+    },
+    "por_sequencia": {
+     "media": 0.18055555555555555,
+     "desvio": 0.016692367016036987,
+     "f1_media": 0.16133065978190772,
+     "f1_desvio": 0.021552901083898988
+    }
+   },
+   "n_subportadoras": 57,
+   "indices_subportadoras": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  "bloco_b_57_113": {
+   "n_atributos": 1137,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.17695473251028807,
+      "ic95": [
+       0.14299125514403294,
+       0.2139917695473251
+      ],
+      "f1_macro": 0.16443621186072777
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.2175925925925926,
+      "ic95": [
+       0.16203703703703703,
+       0.27314814814814814
+      ],
+      "f1_macro": 0.19154700298491145
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.18261316872427982,
+      "ic95": [
+       0.1476208847736626,
+       0.22120627572016452
+      ],
+      "f1_macro": 0.17152232316378396
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.18981481481481483,
+      "ic95": [
+       0.1388888888888889,
+       0.24537037037037038
+      ],
+      "f1_macro": 0.16963676413280815
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.1815843621399177,
+      "ic95": [
+       0.14506172839506173,
+       0.2181198559670781
+      ],
+      "f1_macro": 0.16921884057411005
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.2222222222222222,
+      "ic95": [
+       0.16666666666666666,
+       0.2777777777777778
+      ],
+      "f1_macro": 0.19801654345857994
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.1803840877914952,
+     "desvio": 0.0030141282289518024,
+     "f1_media": 0.1683924585328739,
+     "f1_desvio": 0.003614612539178077
+    },
+    "por_sequencia": {
+     "media": 0.20987654320987656,
+     "desvio": 0.01752749489444528,
+     "f1_media": 0.18640010352543315,
+     "f1_desvio": 0.014873496535090841
+    }
+   },
+   "n_subportadoras": 57,
+   "indices_subportadoras": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+   ]
+  },
+  "decimado_1_2": {
+   "n_atributos": 1137,
+   "execucoes": [
+    {
+     "seed": 0,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.19804526748971193,
+      "ic95": [
+       0.16152263374485595,
+       0.2366255144032922
+      ],
+      "f1_macro": 0.18237273963335812
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.25925925925925924,
+      "ic95": [
+       0.2037037037037037,
+       0.3148148148148148
+      ],
+      "f1_macro": 0.24380245790332888
+     }
+    },
+    {
+     "seed": 1,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.19032921810699588,
+      "ic95": [
+       0.15534979423868311,
+       0.2273662551440329
+      ],
+      "f1_macro": 0.17729602654147877
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.24074074074074073,
+      "ic95": [
+       0.18518518518518517,
+       0.2962962962962963
+      ],
+      "f1_macro": 0.22551720233152994
+     }
+    },
+    {
+     "seed": 2,
+     "por_janela": {
+      "n": 1944,
+      "acuracia": 0.18569958847736626,
+      "ic95": [
+       0.14866255144032922,
+       0.22376543209876543
+      ],
+      "f1_macro": 0.16996487346009184
+     },
+     "por_sequencia": {
+      "n": 216,
+      "acuracia": 0.23148148148148148,
+      "ic95": [
+       0.17592592592592593,
+       0.28703703703703703
+      ],
+      "f1_macro": 0.21087122393165278
+     }
+    }
+   ],
+   "resumo": {
+    "por_janela": {
+     "media": 0.19135802469135801,
+     "desvio": 0.00623680846346818,
+     "f1_media": 0.17654454654497623,
+     "f1_desvio": 0.006237974621804659
+    },
+    "por_sequencia": {
+     "media": 0.24382716049382716,
+     "desvio": 0.014143752144925425,
+     "f1_media": 0.22673029472217054,
+     "f1_desvio": 0.016499098084001174
+    }
+   },
+   "n_subportadoras": 57,
+   "indices_subportadoras": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112
+   ]
+  }
+ },
+ "analise_p1_p2": {
+  "rf_doppler": {
+   "P1_diarias": {
+    "n_acoes": 14,
+    "acoes": [
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A13",
+     "A14",
+     "A17",
+     "A18",
+     "A19",
+     "A20",
+     "A21",
+     "A22",
+     "A23",
+     "A27"
+    ],
+    "por_janela": {
+     "n": 1008,
+     "acuracia": 0.11607142857142858
+    },
+    "por_sequencia": {
+     "n": 112,
+     "acuracia": 0.13392857142857142
+    }
+   },
+   "P2_reabilitacao": {
+    "n_acoes": 13,
+    "acoes": [
+     "A01",
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "A11",
+     "A12",
+     "A15",
+     "A16",
+     "A24",
+     "A25",
+     "A26"
+    ],
+    "por_janela": {
+     "n": 936,
+     "acuracia": 0.26816239316239315
+    },
+    "por_sequencia": {
+     "n": 104,
+     "acuracia": 0.375
+    }
+   }
+  },
+  "rede_temporal": {
+   "P1_diarias": {
+    "n_acoes": 14,
+    "acoes": [
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A13",
+     "A14",
+     "A17",
+     "A18",
+     "A19",
+     "A20",
+     "A21",
+     "A22",
+     "A23",
+     "A27"
+    ],
+    "por_janela": {
+     "n": 1008,
+     "acuracia": 0.07341269841269842
+    },
+    "por_sequencia": {
+     "n": 112,
+     "acuracia": 0.08035714285714286
+    }
+   },
+   "P2_reabilitacao": {
+    "n_acoes": 13,
+    "acoes": [
+     "A01",
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "A11",
+     "A12",
+     "A15",
+     "A16",
+     "A24",
+     "A25",
+     "A26"
+    ],
+    "por_janela": {
+     "n": 936,
+     "acuracia": 0.21153846153846154
+    },
+    "por_sequencia": {
+     "n": 104,
+     "acuracia": 0.25
+    }
+   }
+  }
+ },
+ "confusoes_contralaterais": {
+  "rf_doppler": {
+   "pares": [
+    {
+     "par": "A04<->A05",
+     "acao_a": "A04",
+     "acao_b": "A05",
+     "descricao": "torção (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.08333333333333333,
+      "acerto_b": 0.1388888888888889,
+      "a_como_b": 0.09722222222222222,
+      "b_como_a": 0.041666666666666664,
+      "taxa_troca_contralateral": 0.06944444444444445
+     },
+     "por_sequencia": {
+      "acerto_a": 0.125,
+      "acerto_b": 0.125,
+      "a_como_b": 0.0,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0
+     }
+    },
+    {
+     "par": "A07<->A08",
+     "acao_a": "A07",
+     "acao_b": "A08",
+     "descricao": "extensão de membro (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.25,
+      "acerto_b": 0.1388888888888889,
+      "a_como_b": 0.013888888888888888,
+      "b_como_a": 0.18055555555555555,
+      "taxa_troca_contralateral": 0.09722222222222222
+     },
+     "por_sequencia": {
+      "acerto_a": 0.375,
+      "acerto_b": 0.25,
+      "a_como_b": 0.0,
+      "b_como_a": 0.25,
+      "taxa_troca_contralateral": 0.125
+     }
+    },
+    {
+     "par": "A09<->A10",
+     "acao_a": "A09",
+     "acao_b": "A10",
+     "descricao": "afundo frente (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.4583333333333333,
+      "acerto_b": 0.19444444444444445,
+      "a_como_b": 0.041666666666666664,
+      "b_como_a": 0.3472222222222222,
+      "taxa_troca_contralateral": 0.19444444444444445
+     },
+     "por_sequencia": {
+      "acerto_a": 0.5,
+      "acerto_b": 0.125,
+      "a_como_b": 0.0,
+      "b_como_a": 0.625,
+      "taxa_troca_contralateral": 0.3125
+     }
+    },
+    {
+     "par": "A13<->A14",
+     "acao_a": "A13",
+     "acao_b": "A14",
+     "descricao": "levantar mão (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.16666666666666666,
+      "a_como_b": 0.25,
+      "b_como_a": 0.041666666666666664,
+      "taxa_troca_contralateral": 0.14583333333333334
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.125,
+      "a_como_b": 0.375,
+      "b_como_a": 0.125,
+      "taxa_troca_contralateral": 0.25
+     }
+    },
+    {
+     "par": "A15<->A16",
+     "acao_a": "A15",
+     "acao_b": "A16",
+     "descricao": "afundo lateral (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.2638888888888889,
+      "acerto_b": 0.5555555555555556,
+      "a_como_b": 0.3472222222222222,
+      "b_como_a": 0.20833333333333334,
+      "taxa_troca_contralateral": 0.2777777777777778
+     },
+     "por_sequencia": {
+      "acerto_a": 0.375,
+      "acerto_b": 0.75,
+      "a_como_b": 0.375,
+      "b_como_a": 0.125,
+      "taxa_troca_contralateral": 0.25
+     }
+    },
+    {
+     "par": "A17<->A18",
+     "acao_a": "A17",
+     "acao_b": "A18",
+     "descricao": "acenar mão (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.18055555555555555,
+      "acerto_b": 0.16666666666666666,
+      "a_como_b": 0.4027777777777778,
+      "b_como_a": 0.1527777777777778,
+      "taxa_troca_contralateral": 0.2777777777777778
+     },
+     "por_sequencia": {
+      "acerto_a": 0.25,
+      "acerto_b": 0.125,
+      "a_como_b": 0.5,
+      "b_como_a": 0.125,
+      "taxa_troca_contralateral": 0.3125
+     }
+    },
+    {
+     "par": "A20<->A21",
+     "acao_a": "A20",
+     "acao_b": "A21",
+     "descricao": "arremessar (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.05555555555555555,
+      "acerto_b": 0.0,
+      "a_como_b": 0.013888888888888888,
+      "b_como_a": 0.09722222222222222,
+      "taxa_troca_contralateral": 0.05555555555555555
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.0,
+      "a_como_b": 0.0,
+      "b_como_a": 0.125,
+      "taxa_troca_contralateral": 0.0625
+     }
+    },
+    {
+     "par": "A22<->A23",
+     "acao_a": "A22",
+     "acao_b": "A23",
+     "descricao": "chutar (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.2777777777777778,
+      "acerto_b": 0.1111111111111111,
+      "a_como_b": 0.06944444444444445,
+      "b_como_a": 0.125,
+      "taxa_troca_contralateral": 0.09722222222222222
+     },
+     "por_sequencia": {
+      "acerto_a": 0.5,
+      "acerto_b": 0.125,
+      "a_como_b": 0.0,
+      "b_como_a": 0.25,
+      "taxa_troca_contralateral": 0.125
+     }
+    },
+    {
+     "par": "A24<->A25",
+     "acao_a": "A24",
+     "acao_b": "A25",
+     "descricao": "extensão do corpo (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.18055555555555555,
+      "acerto_b": 0.19444444444444445,
+      "a_como_b": 0.027777777777777776,
+      "b_como_a": 0.027777777777777776,
+      "taxa_troca_contralateral": 0.027777777777777776
+     },
+     "por_sequencia": {
+      "acerto_a": 0.25,
+      "acerto_b": 0.25,
+      "a_como_b": 0.0,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0
+     }
+    }
+   ],
+   "media_troca_janela": 0.13811728395061726,
+   "media_troca_sequencia": 0.1597222222222222
+  },
+  "rede_temporal": {
+   "pares": [
+    {
+     "par": "A04<->A05",
+     "acao_a": "A04",
+     "acao_b": "A05",
+     "descricao": "torção (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.013888888888888888,
+      "acerto_b": 0.09722222222222222,
+      "a_como_b": 0.06944444444444445,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.034722222222222224
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.0,
+      "a_como_b": 0.125,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0625
+     }
+    },
+    {
+     "par": "A07<->A08",
+     "acao_a": "A07",
+     "acao_b": "A08",
+     "descricao": "extensão de membro (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.2916666666666667,
+      "a_como_b": 0.2361111111111111,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.11805555555555555
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.5,
+      "a_como_b": 0.25,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.125
+     }
+    },
+    {
+     "par": "A09<->A10",
+     "acao_a": "A09",
+     "acao_b": "A10",
+     "descricao": "afundo frente (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.09722222222222222,
+      "acerto_b": 0.027777777777777776,
+      "a_como_b": 0.013888888888888888,
+      "b_como_a": 0.027777777777777776,
+      "taxa_troca_contralateral": 0.020833333333333332
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.125,
+      "a_como_b": 0.0,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0
+     }
+    },
+    {
+     "par": "A13<->A14",
+     "acao_a": "A13",
+     "acao_b": "A14",
+     "descricao": "levantar mão (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.013888888888888888,
+      "acerto_b": 0.0,
+      "a_como_b": 0.013888888888888888,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.006944444444444444
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.0,
+      "a_como_b": 0.0,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0
+     }
+    },
+    {
+     "par": "A15<->A16",
+     "acao_a": "A15",
+     "acao_b": "A16",
+     "descricao": "afundo lateral (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.4861111111111111,
+      "a_como_b": 0.4722222222222222,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.2361111111111111
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.5,
+      "a_como_b": 0.625,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.3125
+     }
+    },
+    {
+     "par": "A17<->A18",
+     "acao_a": "A17",
+     "acao_b": "A18",
+     "descricao": "acenar mão (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.4861111111111111,
+      "a_como_b": 0.5555555555555556,
+      "b_como_a": 0.027777777777777776,
+      "taxa_troca_contralateral": 0.2916666666666667
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.625,
+      "a_como_b": 0.625,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.3125
+     }
+    },
+    {
+     "par": "A20<->A21",
+     "acao_a": "A20",
+     "acao_b": "A21",
+     "descricao": "arremessar (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.013888888888888888,
+      "acerto_b": 0.0,
+      "a_como_b": 0.0,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.0,
+      "a_como_b": 0.0,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0
+     }
+    },
+    {
+     "par": "A22<->A23",
+     "acao_a": "A22",
+     "acao_b": "A23",
+     "descricao": "chutar (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.1111111111111111,
+      "a_como_b": 0.09722222222222222,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.04861111111111111
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.125,
+      "a_como_b": 0.0,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.0
+     }
+    },
+    {
+     "par": "A24<->A25",
+     "acao_a": "A24",
+     "acao_b": "A25",
+     "descricao": "extensão do corpo (esq. / dir.)",
+     "por_janela": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.4166666666666667,
+      "a_como_b": 0.2638888888888889,
+      "b_como_a": 0.027777777777777776,
+      "taxa_troca_contralateral": 0.14583333333333334
+     },
+     "por_sequencia": {
+      "acerto_a": 0.0,
+      "acerto_b": 0.375,
+      "a_como_b": 0.25,
+      "b_como_a": 0.0,
+      "taxa_troca_contralateral": 0.125
+     }
+    }
+   ],
+   "media_troca_janela": 0.10030864197530866,
+   "media_troca_sequencia": 0.10416666666666667
+  }
+ },
+ "top_confusoes_janela": {
+  "rf_doppler": [
+   {
+    "real": "A17",
+    "real_nome": "acenar mão esquerda",
+    "predita": "A18",
+    "predita_nome": "acenar mão direita",
+    "contagem_janelas": 29,
+    "fracao_da_real": 0.4027777777777778
+   },
+   {
+    "real": "A10",
+    "real_nome": "afundo (frente-direita)",
+    "predita": "A09",
+    "predita_nome": "afundo (frente-esquerda)",
+    "contagem_janelas": 25,
+    "fracao_da_real": 0.3472222222222222
+   },
+   {
+    "real": "A15",
+    "real_nome": "afundo (esquerda)",
+    "predita": "A16",
+    "predita_nome": "afundo (direita)",
+    "contagem_janelas": 25,
+    "fracao_da_real": 0.3472222222222222
+   },
+   {
+    "real": "A21",
+    "real_nome": "arremessar (p/ direita)",
+    "predita": "A16",
+    "predita_nome": "afundo (direita)",
+    "contagem_janelas": 21,
+    "fracao_da_real": 0.2916666666666667
+   },
+   {
+    "real": "A04",
+    "real_nome": "torção (esquerda)",
+    "predita": "A27",
+    "predita_nome": "curvar-se",
+    "contagem_janelas": 18,
+    "fracao_da_real": 0.25
+   },
+   {
+    "real": "A06",
+    "real_nome": "marcha estacionária",
+    "predita": "A19",
+    "predita_nome": "pegar objeto",
+    "contagem_janelas": 18,
+    "fracao_da_real": 0.25
+   },
+   {
+    "real": "A13",
+    "real_nome": "levantar mão esquerda",
+    "predita": "A14",
+    "predita_nome": "levantar mão direita",
+    "contagem_janelas": 18,
+    "fracao_da_real": 0.25
+   },
+   {
+    "real": "A22",
+    "real_nome": "chutar (p/ esquerda)",
+    "predita": "A16",
+    "predita_nome": "afundo (direita)",
+    "contagem_janelas": 18,
+    "fracao_da_real": 0.25
+   },
+   {
+    "real": "A20",
+    "real_nome": "arremessar (p/ esquerda)",
+    "predita": "A15",
+    "predita_nome": "afundo (esquerda)",
+    "contagem_janelas": 16,
+    "fracao_da_real": 0.2222222222222222
+   },
+   {
+    "real": "A11",
+    "real_nome": "extensão de membro (ambos)",
+    "predita": "A08",
+    "predita_nome": "extensão de membro (dir.)",
+    "contagem_janelas": 15,
+    "fracao_da_real": 0.20833333333333334
+   }
+  ],
+  "rede_temporal": [
+   {
+    "real": "A17",
+    "real_nome": "acenar mão esquerda",
+    "predita": "A18",
+    "predita_nome": "acenar mão direita",
+    "contagem_janelas": 40,
+    "fracao_da_real": 0.5555555555555556
+   },
+   {
+    "real": "A15",
+    "real_nome": "afundo (esquerda)",
+    "predita": "A16",
+    "predita_nome": "afundo (direita)",
+    "contagem_janelas": 34,
+    "fracao_da_real": 0.4722222222222222
+   },
+   {
+    "real": "A09",
+    "real_nome": "afundo (frente-esquerda)",
+    "predita": "A01",
+    "predita_nome": "alongar e relaxar",
+    "contagem_janelas": 31,
+    "fracao_da_real": 0.4305555555555556
+   },
+   {
+    "real": "A04",
+    "real_nome": "torção (esquerda)",
+    "predita": "A01",
+    "predita_nome": "alongar e relaxar",
+    "contagem_janelas": 27,
+    "fracao_da_real": 0.375
+   },
+   {
+    "real": "A11",
+    "real_nome": "extensão de membro (ambos)",
+    "predita": "A03",
+    "predita_nome": "expansão do peito (vertical)",
+    "contagem_janelas": 27,
+    "fracao_da_real": 0.375
+   },
+   {
+    "real": "A02",
+    "real_nome": "expansão do peito (horizontal)",
+    "predita": "A08",
+    "predita_nome": "extensão de membro (dir.)",
+    "contagem_janelas": 25,
+    "fracao_da_real": 0.3472222222222222
+   },
+   {
+    "real": "A14",
+    "real_nome": "levantar mão direita",
+    "predita": "A18",
+    "predita_nome": "acenar mão direita",
+    "contagem_janelas": 25,
+    "fracao_da_real": 0.3472222222222222
+   },
+   {
+    "real": "A16",
+    "real_nome": "afundo (direita)",
+    "predita": "A25",
+    "predita_nome": "extensão do corpo (dir.)",
+    "contagem_janelas": 25,
+    "fracao_da_real": 0.3472222222222222
+   },
+   {
+    "real": "A13",
+    "real_nome": "levantar mão esquerda",
+    "predita": "A08",
+    "predita_nome": "extensão de membro (dir.)",
+    "contagem_janelas": 24,
+    "fracao_da_real": 0.3333333333333333
+   },
+   {
+    "real": "A23",
+    "real_nome": "chutar (p/ direita)",
+    "predita": "A25",
+    "predita_nome": "extensão do corpo (dir.)",
+    "contagem_janelas": 24,
+    "fracao_da_real": 0.3333333333333333
+   }
+  ]
+ },
+ "versoes": {
+  "sklearn": "1.9.1",
+  "scipy": "1.17.0",
+  "numpy": "2.4.1",
+  "python": "3.14.2"
+ },
+ "tempo_total_s": 569.9,
+ "data": "2026-12-08 19:29:18"
+}

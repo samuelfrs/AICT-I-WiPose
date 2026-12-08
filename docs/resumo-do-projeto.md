@@ -460,9 +460,17 @@ exatamente o resultado versionado; a rede temporal reproduziu a época e a
 acurácia, com 18 células diferentes na matriz de confusão por janela (PyTorch
 2.14.0 aqui, 2.14.1 na execução original).
 
+### Ablação de pré-processamento, subportadoras OFDM e P1/P2 (Tarefas d e e)
+
+Para fechar as lacunas das tarefas (d) e (e) sem o erro metodológico da v1 (que zerava subportadoras só na inferência), `scripts/analise_ablacao_ofdm.py` executa no protocolo S2/P3 (Random Forest, 3 seeds `0..2`) e salva em `artifacts/resultados/ablacao_ofdm.json` + `artifacts/figuras/resultado_5_ablacao_ofdm.png`:
+
+- **Pré-processamento (Tarefa d):** só amplitude (`14,7%` jan / `17,6%` seq); amplitude + fase crua (`14,0%` / `17,3%` — a fase sem sanitização piora o modelo); base sanitizada (`15,4%` / `17,6%`); base + Doppler (`19,0%` / `23,9%`).
+- **Subportadoras OFDM com retreino (Tarefa e):** todas 114 (`19,0%` / `23,9%`); sem bordas, 94 subs (`18,9%` / `23,8%`); Bloco A `0..56` (`15,3%` / `18,1%`); Bloco B `57..113` (`18,0%` / `21,0%`); dizimado `1:2` com 57 subs alternadas ao longo dos 40 MHz (`19,1%` / `24,4%`, preservando o desempenho por redundância espectral).
+- **P1 vs P2 e trocas contralaterais (seed 0 no S2):** ações de reabilitação P2 atingem `26,8%` jan / `37,5%` seq no `RF + Doppler` (`21,2%` / `25,0%` na rede temporal), mais que o dobro de P1 (`11,6%` / `13,4%` no RF). Nos 9 pares simétricos esquerda/direita, a troca contralateral média no RF é de `13,8%` jan / `16,0%` seq (`A17↔A18` e `A15↔A16` em `27,8%`).
+
 ---
 
-## 4. O que falta fazer
+## 4. O que foi concluído
 
 1. ~~Tirar a "assinatura" da pessoa do sinal~~ — testado (ML-02, acima): a
    assinatura sai, mas o resultado com pessoas novas não melhora. Fica como
@@ -474,13 +482,14 @@ acurácia, com 18 células diferentes na matriz de confusão por janela (PyTorch
    a rede temporal (convolucional + recorrente) e as duas versões da rede neural (v1 e v2)
    tiveram números menores que o RF + Doppler no S2 (diferença não testada de
    forma pareada).
-4. **Terminar a análise (e):** a CDF por ação já está feita (ML-04, acima);
-   falta ver quais ações se confundem (ex.: chutar com a
-   perna esquerda × direita), se a fase limpa ajuda, quais antenas e
-   frequências atrapalham.
-5. **Terminar a tarefa (d):** comparar técnicas de limpeza do sinal.
-6. **Escrever a revisão dos artigos (a).**
-7. **Juntar tudo no relatório.**
+4. ~~Terminar a análise (e)~~ — feito: CDF por ação (`resultado_4_cdf_por_acao.png`),
+   ablação válida de subportadoras OFDM com retreino, análise P1 vs P2 e trocas
+   contralaterais (`scripts/analise_ablacao_ofdm.py`, `resultado_5_ablacao_ofdm.png`).
+5. ~~Terminar a tarefa (d)~~ — feito: comparação isolada de só amplitude × fase crua ×
+   fase sanitizada por bloco de 20 MHz × Doppler.
+6. ~~Escrever a revisão dos artigos (a) e juntar tudo no relatório e slides~~ — feito em
+   [`apresentacao/relatorio.tex`](../apresentacao/relatorio.tex) (`relatorio.pdf`, 25 páginas) e
+   [`apresentacao/slides.tex`](../apresentacao/slides.tex) (`slides.pdf`, 15 slides).
 
 **Em uma frase:** o trabalho é ensinar o computador a "ver" movimentos pelo
 WiFi; o maior número até aqui é o do modelo simples com Doppler (RF +

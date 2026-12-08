@@ -50,6 +50,7 @@ artifacts/.mplcache/
 # versao leve gerada por scripts/empacotar_mmfi.py entram no repositorio.
 MMFi_Dataset/
 MMFi_leve/
+dataset/*.zip
 *.npy
 *.npz
 !artifacts/resultados/probabilidades/*.npz

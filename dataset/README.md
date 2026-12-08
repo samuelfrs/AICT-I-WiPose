@@ -1,71 +1,71 @@
-# Diretório do Dataset Wi-Pose
+# Diretório do Dataset (MM-Fi)
 
-## Como instalar
+> **Nota histórica — migração do Wi-Pose para o MM-Fi:**
+> O projeto iniciou usando o dataset **Wi-Pose** (`dataset/Wi-Pose/Train/` e `Test/` em `.mat` HDF5), cujos achados de formato estão documentados em [`docs/analise-inicial.md`](../docs/analise-inicial.md) e atendidos pelo módulo legado [`src/dados.py`](../src/dados.py). A partir de setembro/2026 o projeto migrou para o **[MM-Fi](https://github.com/ybhbingo/MMFi_dataset)** (NeurIPS 2023), pois o Wi-Pose distribuía apenas amplitude (sem fase) e poses 2D. A justificativa completa está em [`docs/analise-mmfi.md`](../docs/analise-mmfi.md).
 
-Baixe o `Wi-Pose.rar` (~1,5 GB compactado, **2,4 GB extraído**) e extraia de modo
-que fiquem existindo estes dois diretórios:
+---
 
+## Dataset Atual: MM-Fi (Versão Leve `MMFi_leve`)
+
+O código principal ([`src/mmfi.py`](../src/mmfi.py)) suporta dois layouts automaticamente:
+1. A árvore original do MM-Fi (`MMFi_Dataset/E01..E04/S01..S40/A01..A27/wifi-csi/frameNNN.mat` + `ground_truth.npy`, ~100 GB).
+2. A **versão leve** (`MMFi_leve/E01..E04/S01..S40/A01..A27.npz`, ~6,21 GB extraídos), gerada por [`scripts/empacotar_mmfi.py`](../scripts/empacotar_mmfi.py) mantendo apenas WiFi CSI, mmWave e pose 3D.
+
+### Como configurar com `MMFi_leve.zip`
+
+Se você possui o arquivo `dataset/MMFi_leve.zip` (~6,21 GB), extraia-o dentro de `dataset/` de modo que exista a estrutura:
+
+```text
+dataset/MMFi_leve/
+├── LEIAME.md
+├── E01/S01/A01.npz ... A27.npz
+├── ...
+└── E04/S40/A01.npz ... A27.npz   (1.080 sequências ao todo)
 ```
-dataset/Wi-Pose/Train/    132.847 arquivos .mat
-dataset/Wi-Pose/Test/      33.753 arquivos .mat
-```
 
-O código procura exatamente esse caminho. Se preferir guardar o dataset em outro
-lugar — **recomendado, se este repositório estiver dentro de uma pasta
-sincronizada como OneDrive ou Dropbox** —, extraia onde quiser e aponte a
-variável de ambiente:
+`src/mmfi.caminho_dataset()` detecta `dataset/MMFi_leve/` automaticamente quando presente no repositório (e tanto `MMFi_leve/` quanto `dataset/*.zip` são ignorados pelo `.gitignore`).
+
+Caso prefira armazenar o dataset em outro diretório (recomendado se o repositório estiver em pasta sincronizada em nuvem), aponte a variável de ambiente `MMFI_DATASET`:
+
+```powershell
+# PowerShell
+$env:MMFI_DATASET = "C:\datasets\MMFi_leve"
+```
 
 ```cmd
-set WIPOSE_DATASET=C:\datasets\wipose\Wi-Pose
+:: Prompt de Comando (cmd)
+set MMFI_DATASET=C:\datasets\MMFi_leve
 ```
 
-São 166 mil arquivos pequenos: numa pasta sincronizada, o cliente de nuvem tenta
-subir todos eles, o que trava a máquina e consome a cota. Vale a pena tirar da
-sincronização.
+### Verificação de integridade e testes
 
-Para conferir se deu certo:
+1. Verifique todas as 1.080 sequências `.npz`:
 
-```
-.venv/Scripts/python.exe scripts/inspecionar.py
+```powershell
+python scripts/verificar_pacote_mmfi.py --pacote dataset/MMFi_leve
 ```
 
-### Download
+2. Inspecione uma amostra CSI + pose 3D:
 
-- **Repositório oficial:** [NjtechCVLab/Wi-PoseDataset](https://github.com/NjtechCVLab/Wi-PoseDataset)
-- **Google Drive:** [link](https://drive.google.com/file/d/1WL6bJ-rSVdsclRt9RFc0l5hhtXYmfNg9/view?usp=sharing)
-- **Baidu Netdisk:** [link](https://pan.baidu.com/s/14TbkIRPQN1DktDir9N2Y3A) (senha: `wqeq`)
+```powershell
+python scripts/inspecionar_mmfi.py --sujeito S18 --acao A22 --quadro 120
+```
+
+3. Execute a suíte de testes (os testes `@precisa_dataset` passam a rodar automaticamente; apenas os 2 testes `@precisa_original` continuam pulados quando se usa a versão leve `.npz`):
+
+```powershell
+python -m pytest -v
+```
+
+### Características críticas dos dados no MM-Fi
+
+- **CSI (`csi_amp`, `csi_fase`)**: forma `(297, 3, 114, 10)` — 297 quadros, 3 antenas RX, 114 subportadoras (canal de 40 MHz em 5 GHz, dividido em dois blocos de 20 MHz na subportadora 57), 10 amostras temporais por quadro (~100 Hz).
+- **`csi_amp` está em dB** (faixa ~7 a ~51) e contém `-inf` (`log10(0)`) em ~3–6% dos quadros, já tratados por `src/mmfi.py`.
+- **`csi_fase` é crua**, envolvida em $[-\pi, \pi]$, sanitizada por bloco de 20 MHz em `src/mmfi.sanitizar_fase`.
+- **Pose 3D (`pose`)**: `(297, 17, 3)` em **metros**, padrão **Human3.6M** (não COCO), com o eixo **`y` crescendo para baixo** (cabeça tem `y` negativo).
 
 ---
 
-## ⚠️ O README oficial está desatualizado
+## Referência Histórica: Wi-Pose (legado)
 
-O repositório oficial descreve **três** variáveis dentro de cada `.mat`
-(`csi_serial`, `jointsVector`, `jointsMatrix`). **O arquivo distribuído não é
-assim.** Verificamos abrindo os arquivos:
-
-| O README oficial diz | O arquivo realmente tem |
-| --- | --- |
-| `csi_serial`, forma `5 × 30 × 3 × 3` | **`CSI`**, forma `(3, 3, 30, 5)` ao ler com `h5py` |
-| `jointsVector`, `18 × 4` no formato `(x, y, c, c)` | **`SkeletonPoints`**, vetor de 54 em blocos `[18 y][18 x][18 c]` |
-| `jointsMatrix` | **não existe** |
-
-Três diferenças importantes, todas confirmadas no dado:
-
-1. **Os arquivos são MATLAB v7.3 (HDF5).** `scipy.io.loadmat` **não abre** — é
-   preciso usar `h5py`.
-2. **O CSI é amplitude real, não número complexo.** O dataset **não traz a fase**
-   do sinal.
-3. **No esqueleto, `y` vem antes de `x`** — ao contrário do que "(x, y, c)"
-   sugere. Confirmado anatomicamente: a distância pescoço→quadril (vertical numa
-   pessoa em pé) é maior no primeiro bloco em 99,4% dos casos.
-
-**Não escreva código contra os nomes do README oficial.** Use
-[`src/dados.py`](../src/dados.py), que já trata tudo isso e devolve o CSI como
-`(9, 30, 5)` e as juntas como `(18, 3)` na ordem `(x, y, confiança)`.
-
-Detalhes completos em [`docs/analise-inicial.md`](../docs/analise-inicial.md).
-
----
-
-Os arquivos do dataset **não são versionados** (veja a `.gitignore`). Cada
-integrante da equipe baixa a própria cópia.
+Para executar os scripts legados de Wi-Pose ([`src/dados.py`](../src/dados.py), [`scripts/inspecionar.py`](../scripts/inspecionar.py)), extraia o antigo `Wi-Pose.rar` em `dataset/Wi-Pose/Train/` e `dataset/Wi-Pose/Test/` (ou defina `WIPOSE_DATASET`). Cada `.mat` do Wi-Pose é MATLAB v7.3 (HDF5), lido com `h5py`, contendo apenas amplitude `(9, 30, 5)` sem fase e `SkeletonPoints` 2D com `y` antes de `x`.
