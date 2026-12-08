@@ -12,6 +12,7 @@ Saída em ``artifacts/figuras/``:
 - ``sinal_2_doppler.png``                  — "ritmo" do sinal em quatro ações (ML-03; lê o cache de atributos)
 - ``resultado_4_cdf_por_acao.png``         — CDF da probabilidade da ação certa, por ação
   (lê ``artifacts/resultados/probabilidades/*.npz``; grava também ``resumo_cdf_por_acao.json`` lá)
+- ``resultado_5_experimentos_finais.png``  — Doppler por modelo, limpeza da fase e subportadoras (ML-05)
 
 Uso::
 
@@ -101,13 +102,25 @@ NOMES_CURTOS = {
 def figura_comparacao() -> Path:
     comp = _ler("comparacao_modelos.json")
     linhas = [l for l in comp["linhas"] if l.get("executado") and l["modelo"] in NOMES_CURTOS]
+    # SVM e MLP com e sem Doppler, dos experimentos finais (ML-05), seeds 0-2
+    fonte = RESULTADOS / "experimentos_finais.json"
+    if fonte.is_file():
+        for m in _ler("experimentos_finais.json").get("modelos", []):
+            nome = "SVM" if m["modelo"].startswith("SVM") else "MLP (scikit-learn)"
+            for chave_m, sufixo in (("base", " base"), ("base_doppler", " + Doppler")):
+                r = m[chave_m]["resumo"]
+                rot = nome + sufixo
+                NOMES_CURTOS.setdefault(rot, rot)
+                linhas.append({"modelo": rot, "unidade": "janela de 3 s",
+                               "n_execucoes": len(r["por_janela"]["valores"]),
+                               "por_janela": r["por_janela"], "por_sequencia": r["por_sequencia"]})
 
     def chave(l):
         seq = l.get("por_sequencia") or {}
         return seq.get("media") if seq.get("media") is not None else -1
     linhas.sort(key=chave)  # de baixo para cima no gráfico horizontal
 
-    fig, ax = plt.subplots(figsize=(9.2, 4.8))
+    fig, ax = plt.subplots(figsize=(9.6, 0.62 * len(linhas) + 1.0))
     y = np.arange(len(linhas))
     h = 0.36
     for i, l in enumerate(linhas):
@@ -136,16 +149,16 @@ def figura_comparacao() -> Path:
     ax.set_xlim(0, 0.30)
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{100 * v:.0f}%"))
     ax.grid(axis="x", color=GRADE, lw=0.8, zorder=0)
-    _linha_acaso(ax, ACASO_ACAO, "chute: 3,7%")
+    _linha_acaso(ax, ACASO_ACAO, "acaso: 3,7%")
     ax.set_xlabel("acerto no teste com 8 pessoas novas (S2, 27 ações)")
     ax.set_title("Qual modelo reconhece melhor a ação de pessoas novas?")
-    ax.legend(handles=[matplotlib.patches.Patch(color=AZUL, label="por pedaço de 3 s (ou quadro)"),
+    ax.legend(handles=[matplotlib.patches.Patch(color=AZUL, label="por janela de 3 s (ou quadro)"),
                        matplotlib.patches.Patch(color=LARANJA, label="por gravação inteira (~30 s)")],
               loc="lower right", frameon=False, fontsize=8.5)
     fig.text(0.0, -0.03,
              "Média ± desvio entre execuções (seeds) — o ± mede só a sorte do treino, não a incerteza "
              "de ter 8 pessoas no teste.\nA rede temporal treina com 28 pessoas (4 ficam para a validação); "
-             "as demais com 32. Fonte: artifacts/resultados/comparacao_modelos.json",
+             "as demais com 32. SVM e MLP: seeds 0–2 (experimentos_finais.json); o resto: comparacao_modelos.json",
              fontsize=7.5, color=TINTA_2, ha="left", va="top")
     return _salvar(fig, "resultado_1_comparacao_modelos.png")
 
@@ -177,7 +190,7 @@ def figura_assinatura() -> Path:
     ax1.set_ylim(0, 0.20)
     ax1.set_title("Acerto da ação")
     ax1.set_xlabel("normalização de cada gravação")
-    _linha_acaso(ax1, ACASO_ACAO, "chute: 3,7%", horizontal=False)
+    _linha_acaso(ax1, ACASO_ACAO, "acaso: 3,7%", horizontal=False)
     ax1.legend(frameon=False, fontsize=8.5, loc="upper right")
 
     ax2.bar(x, pessoa, width=0.5, color=AQUA, zorder=2)
@@ -187,7 +200,7 @@ def figura_assinatura() -> Path:
     ax2.set_ylim(0, 0.9)
     ax2.set_title("Quanto o sinal identifica a pessoa")
     ax2.set_xlabel("normalização de cada gravação")
-    _linha_acaso(ax2, ACASO_PESSOA, "chute: 2,5%", horizontal=False)
+    _linha_acaso(ax2, ACASO_PESSOA, "acaso: 2,5%", horizontal=False)
     ax2.legend(frameon=False, fontsize=8.5, loc="upper right")
 
     ax1.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.05))
@@ -199,7 +212,7 @@ def figura_assinatura() -> Path:
     fig.suptitle("O sinal reconhece quem está na sala melhor do que o que a pessoa faz",
                  x=0.0, ha="left", fontweight="bold", fontsize=12.5, y=1.02)
     fig.text(0.0, -0.04,
-             "Random Forest, seed 0, acerto por pedaço de 3 s. Sem normalizar, o sinal identifica a pessoa em 78% "
+             "Random Forest, seed 0, acerto por janela de 3 s. Sem normalizar, o sinal identifica a pessoa em 78% "
              "e o S1 fica pior que o S2: o modelo 'cola pela pessoa'.\nCom z-score a assinatura some (17%) e o S1 "
              "sobe — mas o S2 não melhora. Fonte: artifacts/resultados/baseline_s{1,2}_rf_j30_p30_seed0*.json",
              fontsize=7.5, color=TINTA_2, ha="left", va="top")
@@ -231,8 +244,8 @@ def figura_por_acao() -> Path:
     ax.set_xlim(0, max(0.75, acerto.max() + 0.08))
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{100 * v:.0f}%"))
     ax.grid(axis="x", color=GRADE, lw=0.8, zorder=0)
-    _linha_acaso(ax, ACASO_ACAO, "chute: 3,7%")
-    ax.set_xlabel("acerto por pedaço de 3 s (72 pedaços por ação: 8 pessoas × 9)")
+    _linha_acaso(ax, ACASO_ACAO, "acaso: 3,7%")
+    ax.set_xlabel("acerto por janela de 3 s (72 janelas por ação: 8 pessoas × 9)")
     ax.set_title("Random Forest + Doppler: o que ele acerta e o que erra (pessoas novas)")
     total = conf.sum()
     fig.text(0.0, -0.01,
@@ -421,12 +434,12 @@ def figura_cdf_por_acao(fontes=FONTES_CDF, pasta: Path = PROBABILIDADES,
                         limite_x: float = 0.5) -> Path:
     """CDF da probabilidade dada à ação certa, um painel por ação (pedido do professor).
 
-    Cada curva diz, para uma ação, em que fração dos pedaços de 3 s o modelo deu
+    Cada curva diz, para uma ação, em que fração dos janelas de 3 s o modelo deu
     à ação certa probabilidade ≤ x. Curva mais **à direita e mais baixa** = o
-    modelo dá mais confiança à resposta certa. A linha tracejada é o chute (1/27).
+    modelo dá mais confiança à resposta certa. A linha tracejada é o acaso (1/27).
 
     A figura se explica sozinha: à esquerda, o painel "Todas as ações" anotado
-    (chute, mediana, janelas abaixo do chute), um quadro "Como ler" e um quadro
+    (acaso, mediana, janelas abaixo do acaso), um quadro "Como ler" e um quadro
     "Resultados" escrito a partir dos números; à direita, as 27 ações, da mais
     fácil para a mais difícil (mediana do 1º modelo), cada uma com a mediana de
     cada modelo. O eixo x vai até ``limite_x``: as probabilidades da ação certa
@@ -486,19 +499,19 @@ def figura_cdf_por_acao(fontes=FONTES_CDF, pasta: Path = PROBABILIDADES,
     ax_t.axhline(0.5, color=TINTA_2, lw=0.7, ls=":", zorder=1)
     caixa = dict(boxstyle="round,pad=0.3", fc=FUNDO, ec=GRADE, lw=0.8)
     seta = dict(arrowstyle="-|>", color=TINTA, lw=0.9, shrinkA=2, shrinkB=4)
-    ax_t.annotate("chute: 1/27 = 3,7%", xy=(acaso, 0.95), xytext=(0.09, 0.95),
+    ax_t.annotate("acaso: 1/27 = 3,7%", xy=(acaso, 0.95), xytext=(0.09, 0.95),
                   fontsize=8.5, va="center", arrowprops=seta, bbox=caixa)
     alturas = [float((todas[m["nome"]] <= acaso).mean()) for m in modelos]
     for m, h in zip(modelos, alturas):
         ax_t.plot(acaso, h, "s", ms=6.5, color=m["cor"], mec=FUNDO, mew=1.2, zorder=4)
-    ax_t.annotate("ação certa ABAIXO do chute\n(altura da curva no tracejado):\n"
+    ax_t.annotate("ação certa ABAIXO do acaso\n(altura da curva no tracejado):\n"
                   + "  ·  ".join(f"{_curto(m)} {_v(h)}" for m, h in zip(modelos, alturas))
                   + " das janelas",
                   xy=(acaso, max(alturas)), xytext=(0.15, 0.2),
                   fontsize=8.5, arrowprops=seta, bbox=caixa)
     ax_t.annotate("mediana (bolinha na linha de 50%):\n"
                   + "  ·  ".join(f"{_curto(m)} {_v(v)}" for m, v in zip(modelos, meds))
-                  + f"\n≈ {np.mean(meds) / acaso:.0f}× o chute",
+                  + f"\n≈ {np.mean(meds) / acaso:.0f}× o acaso",
                   xy=(max(meds), 0.5), xytext=(0.2, 0.52),
                   fontsize=8.5, arrowprops=seta, bbox=caixa)
 
@@ -513,8 +526,8 @@ def figura_cdf_por_acao(fontes=FONTES_CDF, pasta: Path = PROBABILIDADES,
               "  ações. O gráfico usa só a dada à ação CERTA (eixo x).\n"
               "• A curva (CDF) diz que fração das janelas ficou com probabilidade ≤ x.\n"
               "  Curva que sobe tarde (mais à direita) = modelo mais confiante.\n"
-              "• Tracejado = chute (3,7%). Quadrado = janelas em que a ação certa\n"
-              "  recebeu menos que o chute. Bolinha na linha de 50% = mediana.",
+              "• Tracejado = acaso (3,7%). Quadrado = janelas em que a ação certa\n"
+              "  recebeu menos que o acaso. Bolinha na linha de 50% = mediana.",
               fontsize=8.6, va="top", linespacing=1.45, transform=ax_l.transAxes)
 
     # ---- quadro "Resultados" (escrito a partir dos números) --------------------
@@ -526,10 +539,10 @@ def figura_cdf_por_acao(fontes=FONTES_CDF, pasta: Path = PROBABILIDADES,
         return "  ·  ".join(f"{_curto(m)} {valor(m)}" for m in modelos)
 
     linhas = [
-        f"• Acerto por janela: {juntar(lambda m: _v(m['acuracia_janela']))} (chute 3,7%).",
+        f"• Acerto por janela: {juntar(lambda m: _v(m['acuracia_janela']))} (acaso 3,7%).",
         "• Mediana da prob. da ação certa: "
         f"{juntar(lambda m: _v(float(np.median(todas[m['nome']]))))}.",
-        "• Ação certa abaixo do chute: "
+        "• Ação certa abaixo do acaso: "
         f"{juntar(lambda m: _v(float((todas[m['nome']] <= acaso).mean())))} das janelas.",
     ]
     if len(modelos) > 1:
@@ -547,7 +560,7 @@ def figura_cdf_por_acao(fontes=FONTES_CDF, pasta: Path = PROBABILIDADES,
                           f"  {ima} vai longe, mas as outras ações perdem probabilidade.")
     linhas.append(f"• Mais fáceis ({_curto(modelos[0])}): " + ", ".join(ordem[:5]) + ".")
     linhas.append(f"• Mais difíceis ({_curto(modelos[0])}): " + ", ".join(ordem[::-1][:5])
-                  + " (perto do chute).")
+                  + " (perto do acaso).")
     ax_r.text(0.0, 0.86, "\n".join(linhas), fontsize=8.6, va="top", linespacing=1.45,
               transform=ax_r.transAxes)
 
@@ -596,14 +609,14 @@ def figura_cdf_por_acao(fontes=FONTES_CDF, pasta: Path = PROBABILIDADES,
                  label=f"{m['nome']} ({_curto(m)}): acerto {_pct(m['acuracia_janela'])}")
              for m in modelos]
     alcas.append(matplotlib.lines.Line2D([], [], color=TINTA_2, lw=1, ls=(0, (4, 3)),
-                                         label="chute (1/27 = 3,7%)"))
+                                         label="acaso (1/27 = 3,7%)"))
     alcas.append(matplotlib.lines.Line2D([], [], color=TINTA_2, lw=0, marker="o", ms=6,
                                          label="mediana"))
     fig.suptitle("CDF por ação: quanta probabilidade o modelo dá à ação certa "
                  "(pessoas novas, protocolo S2)",
                  x=0.035, ha="left", fontweight="bold", fontsize=15, y=0.985)
     fig.text(0.035, 0.935, "Quanto mais à direita a curva, mais confiança o modelo tem na "
-             "ação certa. Curva colada no tracejado = o modelo não sabe mais que um chute.",
+             "ação certa. Curva colada no tracejado = o modelo não sabe mais que o acaso.",
              fontsize=10, color=TINTA_2, ha="left")
     fig.legend(handles=alcas, loc="lower left", bbox_to_anchor=(0.03, 0.875),
                ncol=len(alcas), frameon=False, fontsize=9.5)
@@ -628,14 +641,85 @@ def figura_cdf_por_acao(fontes=FONTES_CDF, pasta: Path = PROBABILIDADES,
     return _salvar(fig, "resultado_4_cdf_por_acao.png")
 
 
+# ---------------------------------------------------------------------------
+# 5. Experimentos finais (ML-05): Doppler por modelo, fase e subportadoras
+# ---------------------------------------------------------------------------
+
+def _rotulo_sub(v: str) -> str:
+    return (v.replace(" (menor amplitude média no treino)", "").replace(" (menor amplitude no treino)", "")
+             .replace(" em desvanecimento", " mais fracos").replace("controle, 5 sorteios", "controle, média de 5"))
+
+
+def figura_experimentos_finais(slide: bool = False) -> Path:
+    """Diferenças pareadas (pp, por janela) com IC 95% por bootstrap de PESSOAS.
+
+    ``slide=True``: versão mais baixa e com letra maior, sem nota de rodapé.
+    """
+    k = 1.45 if slide else 1.0
+    r = _ler("experimentos_finais.json")
+    paineis = [
+        ("Ganho do Doppler em cada modelo (com − sem)",
+         [(m["modelo"].split(" (")[0] if m["modelo"].startswith("MLP") else m["modelo"], m["ganho_doppler"], 1)
+          for m in r["modelos"]] + [("Random Forest", r["pessoas"]["ganho"], 1)]),
+        ("Limpeza da fase: variante − fase sanitizada (RF sem Doppler)",
+         [(v["variante"].replace(" (produto conjugado)", "").replace("diferença de fase entre antenas",
+                                                                       "diferença de fase entre antenas"),
+           v["contra_sanitizada"], -1) for v in r["fase"]["variantes"]]),
+        ("Subportadoras: variante − todas as 114 (RF + Doppler, retreinado)",
+         [(_rotulo_sub(v["variante"]), v["contra_completo"], 1) for v in r["subportadoras"]["variantes"]]),
+    ]
+    if "subportadoras_sem_doppler" in r and not slide:
+        paineis.append(("Subportadoras: variante − todas as 114 (RF SEM Doppler, retreinado)",
+                        [(_rotulo_sub(v["variante"]), v["contra_completo"], 1)
+                         for v in r["subportadoras_sem_doppler"]["variantes"]]))
+    alturas = [len(l) for _, l in paineis]
+    if slide:
+        paineis[1] = ("Limpeza da fase: variante − sanitizada", paineis[1][1])
+        paineis[2] = ("Subportadoras: variante − todas as 114", paineis[2][1])
+    fig, axs = plt.subplots(len(paineis), 1, figsize=(12, 7.4) if slide else (11, 2.2 + 0.62 * sum(alturas)),
+                            sharex=True,
+                            gridspec_kw={"height_ratios": alturas, "hspace": 0.5 if slide else 0.55})
+    for ax, (titulo, linhas) in zip(axs, paineis):
+        for i, (rotulo, comp, sinal) in enumerate(linhas):
+            b = comp["por_janela"]["pessoas"]
+            d = 100 * sinal * b["diferenca"]
+            lo, hi = sorted(100 * sinal * np.array(b["ic95"]))
+            sig = lo > 0 or hi < 0
+            cor = AZUL if sig else "#9a9893"
+            ax.plot([lo, hi], [i, i], color=cor, lw=2.4 * k, solid_capstyle="round", zorder=2)
+            ax.plot(d, i, "o", ms=10 * k, color=cor, mec=FUNDO, mew=2, zorder=3)
+            ax.annotate(f"{d:+.1f}".replace(".", ","), (hi, i), xytext=(8, 0), textcoords="offset points",
+                        va="center", fontsize=12 * k, color=TINTA, fontweight="bold" if sig else "normal")
+        ax.set_yticks(range(len(linhas)), [l[0] for l in linhas], fontsize=12.5 * k, color=TINTA)
+        ax.set_ylim(len(linhas) - 0.5, -0.5)
+        ax.axvline(0, color=TINTA_2, lw=1.2, zorder=1)
+        ax.grid(axis="x", color=GRADE, lw=0.8, zorder=0)
+        ax.set_title(titulo, fontsize=14 * k)
+        ax.tick_params(axis="x", labelsize=12 * k)
+    axs[-1].set_xlim(-6.5, 7.5)
+    axs[-1].set_xlabel("diferença de acerto por janela de 3 s (pontos percentuais)", fontsize=12.5 * k)
+    if slide:
+        return _salvar(fig, "resultado_5_experimentos_finais_slide.png")
+    axs[-1].text(-0.47, -0.42, "Teste S2 (8 pessoas novas, 1.944 janelas), média das seeds 0–2, as mesmas janelas "
+                 "para os dois lados.\nBarra = IC 95% por bootstrap das 8 pessoas; em azul, o intervalo não "
+                 "inclui zero.", transform=axs[-1].transAxes, fontsize=10.5, color=TINTA_2, ha="left", va="top")
+    return _salvar(fig, "resultado_5_experimentos_finais.png")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--sem-sinal", action="store_true",
                         help="Não gera as figuras que leem o dataset (fase e Doppler).")
     parser.add_argument("--apenas-cdf", action="store_true",
                         help="Gera só a CDF por ação (lê artifacts/resultados/probabilidades/).")
+    parser.add_argument("--apenas-experimentos", action="store_true",
+                        help="Gera só a figura dos experimentos finais (lê experimentos_finais.json).")
     args = parser.parse_args()
     FIGURAS.mkdir(parents=True, exist_ok=True)
+    if args.apenas_experimentos:
+        figura_experimentos_finais()
+        figura_experimentos_finais(slide=True)
+        return 0
     if args.apenas_cdf:
         figura_cdf_por_acao()
         return 0
@@ -646,6 +730,11 @@ def main() -> int:
         figura_cdf_por_acao()
     except FileNotFoundError as erro:
         print(f"    (CDF por ação pulada: {erro})")
+    try:
+        figura_experimentos_finais()
+        figura_experimentos_finais(slide=True)
+    except FileNotFoundError as erro:
+        print(f"    (experimentos finais pulados: {erro})")
     if not args.sem_sinal:
         figura_fase()
         figura_doppler()
