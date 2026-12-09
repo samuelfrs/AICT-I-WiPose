@@ -54,3 +54,4 @@ dataset/*.zip
 *.npy
 *.npz
 !artifacts/resultados/probabilidades/*.npz
+!baseline_remotion/baseline_estatica.npz

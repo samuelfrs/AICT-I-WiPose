@@ -122,7 +122,7 @@ A matriz de confusão normalizada gerada no teste independente (`artifacts/figur
    * Observou-se confusão entre arremessar para a esquerda (`A20`) e arremessar para a direita (`A21`), bem como entre chutes espelhados (`A22` vs `A23`).
    * **Causa Física:** Em um arranjo de apenas 3 antenas receptoras com espaçamento linear de meia onda ($\approx 2{,}9\text{ cm}$ em 5 GHz), a resolução angular no azimute é restrita, dificultando a discriminação de trajetórias espelhadas quando o membro contralateral realiza movimento em contrapeso.
 
-![Matriz de Confusão](artifacts/figuras/matriz_confusao.png)
+![Matriz de Confusão](../artifacts/figuras/matriz_confusao.png)
 
 ---
 
@@ -137,7 +137,7 @@ Conforme demandado explicitamente pela Tarefa (e) do enunciado, realizamos a abl
 | **Apenas 50% Centrais** | 58 (51%) | 3,98% | 269,65 mm | Perda de metade da banda; acurácia cai próximo ao acaso (3,7%) |
 | **Amostragem Intercalada (Pares)**| 57 (50%) | 4,23% | **316,23 mm** | **Degradação severa (+72,81 mm)** no erro de reconstrução |
 
-![Ablação de Subportadoras](artifacts/figuras/ablacao_subportadoras.png)
+![Ablação de Subportadoras](../artifacts/figuras/ablacao_subportadoras.png)
 
 #### Conclusões Físicas da Ablação:
 1. **Papel Crítico da Densidade Espectral na Reconstrução de Pose:**
@@ -152,7 +152,7 @@ Conforme demandado explicitamente pela Tarefa (e) do enunciado, realizamos a abl
 
 A figura `artifacts/figuras/pose3d_predicao.png` ilustra a comparação tridimensional entre o esqueleto real anotado (Human3.6M) e a predição gerada pela cabeça de pose da rede neural:
 
-![Pose 3D: Real vs Estimada](artifacts/figuras/pose3d_predicao.png)
+![Pose 3D: Real vs Estimada](../artifacts/figuras/pose3d_predicao.png)
 
 * O modelo aprendeu satisfatoriamente a topologia corporal, alinhamento dos membros superiores e inferiores e profundidade média da pessoa na sala ($z \approx 3{,}0\text{ m}$).
 * Conforme alertado na revisão metodológica, pequenos desvios de rotação global ocorrem devido à ausência de informação visual absoluta no sinal WiFi, o que é consistente com os resultados de ponta da literatura.

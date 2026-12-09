@@ -488,8 +488,8 @@ Para fechar as lacunas das tarefas (d) e (e) sem o erro metodológico da v1 (que
 5. ~~Terminar a tarefa (d)~~ — feito: comparação isolada de só amplitude × fase crua ×
    fase sanitizada por bloco de 20 MHz × Doppler.
 6. ~~Escrever a revisão dos artigos (a) e juntar tudo no relatório e slides~~ — feito em
-   [`apresentacao/relatorio.tex`](../apresentacao/relatorio.tex) (`relatorio.pdf`, 25 páginas) e
-   [`apresentacao/slides.tex`](../apresentacao/slides.tex) (`slides.pdf`, 15 slides).
+   [`docs/apresentacao-final/relatorio.tex`](apresentacao-final/relatorio.tex) ([`relatorio.pdf`](apresentacao-final/relatorio.pdf), [`relatorio/index.html`](apresentacao-final/relatorio/index.html)) e
+   [`docs/apresentacao-final/slides/index.html`](apresentacao-final/slides/index.html) ([`slides.pdf`](apresentacao-final/slides.pdf)).
 
 **Em uma frase:** o trabalho é ensinar o computador a "ver" movimentos pelo
 WiFi; o maior número até aqui é o do modelo simples com Doppler (RF +

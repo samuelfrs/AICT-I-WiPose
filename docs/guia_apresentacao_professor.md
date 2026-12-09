@@ -99,11 +99,11 @@ Abra as figuras em `artifacts/figuras/` e aponte os detalhes:
 
 Se o professor pedir para ver o código ou documentação durante a reunião:
 
-* **Para mostrar o código da Rede Neural:** abra [`src/rede_neural.py`](file:///c:/Users/Samuel/Desktop/AICT-I-WiPose/src/rede_neural.py).
-* **Para mostrar como os dados entram:** abra [`src/dataset_rede.py`](file:///c:/Users/Samuel/Desktop/AICT-I-WiPose/src/dataset_rede.py).
+* **Para mostrar o código da Rede Neural:** abra [`src/rede_neural.py`](../src/rede_neural.py).
+* **Para mostrar como os dados entram:** abra [`src/dataset_rede.py`](../src/dataset_rede.py).
 * **Para mostrar os testes automatizados passando:** execute no terminal:
   ```powershell
   python -m pytest tests/ -v
   ```
   *(Os 35 testes passam em menos de 10 segundos na frente dele).*
-* **Para mostrar o relatório acadêmico:** abra [`docs/relatorio_rede_neural.md`](file:///c:/Users/Samuel/Desktop/AICT-I-WiPose/docs/relatorio_rede_neural.md) ou entregue o PDF compilado de [`docs/relatorio_rede_neural.tex`](file:///c:/Users/Samuel/Desktop/AICT-I-WiPose/docs/relatorio_rede_neural.tex).
+* **Para mostrar o relatório acadêmico:** abra [`docs/relatorio_rede_neural.md`](relatorio_rede_neural.md) ou entregue o PDF compilado de [`docs/relatorio_rede_neural.tex`](relatorio_rede_neural.tex).
