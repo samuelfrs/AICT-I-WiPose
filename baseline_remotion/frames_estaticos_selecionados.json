@@ -1,0 +1,2002 @@
+[
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 89,
+    "deslocamento_max_mm": 0.881,
+    "deslocamento_medio_mm": 0.236,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 243,
+    "deslocamento_max_mm": 0.9,
+    "deslocamento_medio_mm": 0.175,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 222,
+    "deslocamento_max_mm": 1.107,
+    "deslocamento_medio_mm": 0.296,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 176,
+    "deslocamento_max_mm": 1.234,
+    "deslocamento_medio_mm": 0.34,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 88,
+    "deslocamento_max_mm": 1.607,
+    "deslocamento_medio_mm": 0.308,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 155,
+    "deslocamento_max_mm": 1.623,
+    "deslocamento_medio_mm": 0.4,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 153,
+    "deslocamento_max_mm": 1.712,
+    "deslocamento_medio_mm": 0.272,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 154,
+    "deslocamento_max_mm": 1.712,
+    "deslocamento_medio_mm": 0.282,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 242,
+    "deslocamento_max_mm": 2.055,
+    "deslocamento_medio_mm": 0.327,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 177,
+    "deslocamento_max_mm": 2.075,
+    "deslocamento_medio_mm": 0.523,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 174,
+    "deslocamento_max_mm": 2.081,
+    "deslocamento_medio_mm": 0.542,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 175,
+    "deslocamento_max_mm": 2.081,
+    "deslocamento_medio_mm": 0.463,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 90,
+    "deslocamento_max_mm": 2.251,
+    "deslocamento_medio_mm": 0.55,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 134,
+    "deslocamento_max_mm": 2.442,
+    "deslocamento_medio_mm": 0.546,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A18",
+    "quadro": 294,
+    "deslocamento_max_mm": 2.483,
+    "deslocamento_medio_mm": 0.525,
+    "altura_m": 1.456
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 112,
+    "deslocamento_max_mm": 2.622,
+    "deslocamento_medio_mm": 0.576,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 111,
+    "deslocamento_max_mm": 2.656,
+    "deslocamento_medio_mm": 0.67,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 221,
+    "deslocamento_max_mm": 2.734,
+    "deslocamento_medio_mm": 0.657,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A17",
+    "quadro": 200,
+    "deslocamento_max_mm": 2.798,
+    "deslocamento_medio_mm": 0.805,
+    "altura_m": 1.388
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A14",
+    "quadro": 253,
+    "deslocamento_max_mm": 2.799,
+    "deslocamento_medio_mm": 1.125,
+    "altura_m": 1.523
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 113,
+    "deslocamento_max_mm": 2.857,
+    "deslocamento_medio_mm": 0.72,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 206,
+    "deslocamento_max_mm": 2.906,
+    "deslocamento_medio_mm": 0.881,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 110,
+    "deslocamento_max_mm": 3.02,
+    "deslocamento_medio_mm": 0.689,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 166,
+    "deslocamento_max_mm": 3.02,
+    "deslocamento_medio_mm": 1.051,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S27",
+    "acao": "A14",
+    "quadro": 85,
+    "deslocamento_max_mm": 3.038,
+    "deslocamento_medio_mm": 1.251,
+    "altura_m": 1.507
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A17",
+    "quadro": 137,
+    "deslocamento_max_mm": 3.039,
+    "deslocamento_medio_mm": 0.942,
+    "altura_m": 1.388
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 265,
+    "deslocamento_max_mm": 3.067,
+    "deslocamento_medio_mm": 0.973,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S12",
+    "acao": "A14",
+    "quadro": 9,
+    "deslocamento_max_mm": 3.109,
+    "deslocamento_medio_mm": 0.953,
+    "altura_m": 1.593
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 198,
+    "deslocamento_max_mm": 3.13,
+    "deslocamento_medio_mm": 0.789,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 199,
+    "deslocamento_max_mm": 3.13,
+    "deslocamento_medio_mm": 0.605,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 144,
+    "deslocamento_max_mm": 3.184,
+    "deslocamento_medio_mm": 0.988,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A17",
+    "quadro": 290,
+    "deslocamento_max_mm": 3.211,
+    "deslocamento_medio_mm": 0.644,
+    "altura_m": 1.388
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 133,
+    "deslocamento_max_mm": 3.247,
+    "deslocamento_medio_mm": 0.604,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A17",
+    "quadro": 73,
+    "deslocamento_max_mm": 3.276,
+    "deslocamento_medio_mm": 0.928,
+    "altura_m": 1.388
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 132,
+    "deslocamento_max_mm": 3.445,
+    "deslocamento_medio_mm": 0.712,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 4,
+    "deslocamento_max_mm": 3.467,
+    "deslocamento_medio_mm": 1.308,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 99,
+    "deslocamento_max_mm": 3.487,
+    "deslocamento_medio_mm": 1.602,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A14",
+    "quadro": 158,
+    "deslocamento_max_mm": 3.522,
+    "deslocamento_medio_mm": 1.16,
+    "altura_m": 1.458
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 187,
+    "deslocamento_max_mm": 3.532,
+    "deslocamento_medio_mm": 0.874,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S31",
+    "acao": "A13",
+    "quadro": 257,
+    "deslocamento_max_mm": 3.7,
+    "deslocamento_medio_mm": 2.062,
+    "altura_m": 1.328
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A18",
+    "quadro": 16,
+    "deslocamento_max_mm": 3.728,
+    "deslocamento_medio_mm": 1.804,
+    "altura_m": 1.548
+  },
+  {
+    "sujeito": "S11",
+    "acao": "A14",
+    "quadro": 212,
+    "deslocamento_max_mm": 3.792,
+    "deslocamento_medio_mm": 1.508,
+    "altura_m": 1.359
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 186,
+    "deslocamento_max_mm": 3.795,
+    "deslocamento_medio_mm": 1.261,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S32",
+    "acao": "A13",
+    "quadro": 267,
+    "deslocamento_max_mm": 3.831,
+    "deslocamento_medio_mm": 1.307,
+    "altura_m": 1.501
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 217,
+    "deslocamento_max_mm": 3.835,
+    "deslocamento_medio_mm": 1.434,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 92,
+    "deslocamento_max_mm": 3.836,
+    "deslocamento_medio_mm": 1.657,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A17",
+    "quadro": 95,
+    "deslocamento_max_mm": 4.008,
+    "deslocamento_medio_mm": 1.778,
+    "altura_m": 1.388
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 220,
+    "deslocamento_max_mm": 4.043,
+    "deslocamento_medio_mm": 0.997,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A17",
+    "quadro": 214,
+    "deslocamento_max_mm": 4.182,
+    "deslocamento_medio_mm": 1.574,
+    "altura_m": 1.516
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 200,
+    "deslocamento_max_mm": 4.186,
+    "deslocamento_medio_mm": 0.729,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A14",
+    "quadro": 19,
+    "deslocamento_max_mm": 4.194,
+    "deslocamento_medio_mm": 1.579,
+    "altura_m": 1.551
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 186,
+    "deslocamento_max_mm": 4.201,
+    "deslocamento_medio_mm": 1.883,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A18",
+    "quadro": 222,
+    "deslocamento_max_mm": 4.236,
+    "deslocamento_medio_mm": 0.942,
+    "altura_m": 1.566
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 25,
+    "deslocamento_max_mm": 4.251,
+    "deslocamento_medio_mm": 1.535,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 109,
+    "deslocamento_max_mm": 4.286,
+    "deslocamento_medio_mm": 1.118,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 227,
+    "deslocamento_max_mm": 4.302,
+    "deslocamento_medio_mm": 1.578,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 228,
+    "deslocamento_max_mm": 4.302,
+    "deslocamento_medio_mm": 1.482,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 57,
+    "deslocamento_max_mm": 4.306,
+    "deslocamento_medio_mm": 1.733,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 244,
+    "deslocamento_max_mm": 4.311,
+    "deslocamento_medio_mm": 0.566,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A18",
+    "quadro": 167,
+    "deslocamento_max_mm": 4.322,
+    "deslocamento_medio_mm": 1.876,
+    "altura_m": 1.645
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 261,
+    "deslocamento_max_mm": 4.335,
+    "deslocamento_medio_mm": 1.363,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 37,
+    "deslocamento_max_mm": 4.355,
+    "deslocamento_medio_mm": 2.498,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 287,
+    "deslocamento_max_mm": 4.402,
+    "deslocamento_medio_mm": 1.792,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 288,
+    "deslocamento_max_mm": 4.402,
+    "deslocamento_medio_mm": 1.781,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 100,
+    "deslocamento_max_mm": 4.419,
+    "deslocamento_medio_mm": 1.805,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 117,
+    "deslocamento_max_mm": 4.48,
+    "deslocamento_medio_mm": 1.56,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A14",
+    "quadro": 44,
+    "deslocamento_max_mm": 4.53,
+    "deslocamento_medio_mm": 1.691,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 223,
+    "deslocamento_max_mm": 4.549,
+    "deslocamento_medio_mm": 1.778,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 266,
+    "deslocamento_max_mm": 4.559,
+    "deslocamento_medio_mm": 1.477,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 231,
+    "deslocamento_max_mm": 4.576,
+    "deslocamento_medio_mm": 1.437,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 294,
+    "deslocamento_max_mm": 4.608,
+    "deslocamento_medio_mm": 1.696,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 286,
+    "deslocamento_max_mm": 4.636,
+    "deslocamento_medio_mm": 1.662,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S12",
+    "acao": "A14",
+    "quadro": 27,
+    "deslocamento_max_mm": 4.678,
+    "deslocamento_medio_mm": 1.808,
+    "altura_m": 1.593
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A14",
+    "quadro": 245,
+    "deslocamento_max_mm": 4.712,
+    "deslocamento_medio_mm": 1.354,
+    "altura_m": 1.533
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A13",
+    "quadro": 222,
+    "deslocamento_max_mm": 4.772,
+    "deslocamento_medio_mm": 1.75,
+    "altura_m": 1.438
+  },
+  {
+    "sujeito": "S04",
+    "acao": "A14",
+    "quadro": 195,
+    "deslocamento_max_mm": 4.848,
+    "deslocamento_medio_mm": 1.599,
+    "altura_m": 1.5
+  },
+  {
+    "sujeito": "S16",
+    "acao": "A14",
+    "quadro": 281,
+    "deslocamento_max_mm": 4.915,
+    "deslocamento_medio_mm": 2.081,
+    "altura_m": 1.573
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 210,
+    "deslocamento_max_mm": 4.932,
+    "deslocamento_medio_mm": 1.778,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A14",
+    "quadro": 43,
+    "deslocamento_max_mm": 5.007,
+    "deslocamento_medio_mm": 1.939,
+    "altura_m": 1.523
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 188,
+    "deslocamento_max_mm": 5.016,
+    "deslocamento_medio_mm": 2.141,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A13",
+    "quadro": 265,
+    "deslocamento_max_mm": 5.292,
+    "deslocamento_medio_mm": 1.568,
+    "altura_m": 1.507
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 69,
+    "deslocamento_max_mm": 5.314,
+    "deslocamento_medio_mm": 2.312,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S11",
+    "acao": "A13",
+    "quadro": 194,
+    "deslocamento_max_mm": 5.35,
+    "deslocamento_medio_mm": 1.911,
+    "altura_m": 1.403
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 125,
+    "deslocamento_max_mm": 5.377,
+    "deslocamento_medio_mm": 2.175,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S04",
+    "acao": "A14",
+    "quadro": 232,
+    "deslocamento_max_mm": 5.398,
+    "deslocamento_medio_mm": 2.806,
+    "altura_m": 1.5
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A17",
+    "quadro": 144,
+    "deslocamento_max_mm": 5.406,
+    "deslocamento_medio_mm": 2.88,
+    "altura_m": 1.516
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 118,
+    "deslocamento_max_mm": 5.408,
+    "deslocamento_medio_mm": 1.652,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A14",
+    "quadro": 288,
+    "deslocamento_max_mm": 5.435,
+    "deslocamento_medio_mm": 2.168,
+    "altura_m": 1.478
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 116,
+    "deslocamento_max_mm": 5.457,
+    "deslocamento_medio_mm": 1.896,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 273,
+    "deslocamento_max_mm": 5.555,
+    "deslocamento_medio_mm": 2.481,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 272,
+    "deslocamento_max_mm": 5.561,
+    "deslocamento_medio_mm": 2.088,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S04",
+    "acao": "A14",
+    "quadro": 194,
+    "deslocamento_max_mm": 5.573,
+    "deslocamento_medio_mm": 2.144,
+    "altura_m": 1.5
+  },
+  {
+    "sujeito": "S08",
+    "acao": "A14",
+    "quadro": 166,
+    "deslocamento_max_mm": 5.586,
+    "deslocamento_medio_mm": 2.329,
+    "altura_m": 1.555
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 294,
+    "deslocamento_max_mm": 5.596,
+    "deslocamento_medio_mm": 2.088,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A14",
+    "quadro": 134,
+    "deslocamento_max_mm": 5.662,
+    "deslocamento_medio_mm": 2.571,
+    "altura_m": 1.551
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A18",
+    "quadro": 189,
+    "deslocamento_max_mm": 5.671,
+    "deslocamento_medio_mm": 2.951,
+    "altura_m": 1.428
+  },
+  {
+    "sujeito": "S11",
+    "acao": "A17",
+    "quadro": 147,
+    "deslocamento_max_mm": 5.68,
+    "deslocamento_medio_mm": 1.797,
+    "altura_m": 1.435
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A14",
+    "quadro": 91,
+    "deslocamento_max_mm": 5.72,
+    "deslocamento_medio_mm": 2.571,
+    "altura_m": 1.551
+  },
+  {
+    "sujeito": "S32",
+    "acao": "A14",
+    "quadro": 257,
+    "deslocamento_max_mm": 5.761,
+    "deslocamento_medio_mm": 1.998,
+    "altura_m": 1.565
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A14",
+    "quadro": 89,
+    "deslocamento_max_mm": 5.781,
+    "deslocamento_medio_mm": 1.966,
+    "altura_m": 1.533
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 138,
+    "deslocamento_max_mm": 5.784,
+    "deslocamento_medio_mm": 2.571,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 139,
+    "deslocamento_max_mm": 5.784,
+    "deslocamento_medio_mm": 1.866,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 225,
+    "deslocamento_max_mm": 5.804,
+    "deslocamento_medio_mm": 2.06,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 226,
+    "deslocamento_max_mm": 5.804,
+    "deslocamento_medio_mm": 1.732,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 76,
+    "deslocamento_max_mm": 5.832,
+    "deslocamento_medio_mm": 1.653,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S27",
+    "acao": "A14",
+    "quadro": 86,
+    "deslocamento_max_mm": 5.846,
+    "deslocamento_medio_mm": 1.611,
+    "altura_m": 1.507
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A14",
+    "quadro": 151,
+    "deslocamento_max_mm": 5.857,
+    "deslocamento_medio_mm": 1.938,
+    "altura_m": 1.533
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 41,
+    "deslocamento_max_mm": 5.873,
+    "deslocamento_medio_mm": 1.94,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 250,
+    "deslocamento_max_mm": 5.896,
+    "deslocamento_medio_mm": 1.691,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S17",
+    "acao": "A14",
+    "quadro": 113,
+    "deslocamento_max_mm": 5.897,
+    "deslocamento_medio_mm": 1.978,
+    "altura_m": 1.57
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 242,
+    "deslocamento_max_mm": 5.912,
+    "deslocamento_medio_mm": 2.359,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S32",
+    "acao": "A13",
+    "quadro": 17,
+    "deslocamento_max_mm": 5.929,
+    "deslocamento_medio_mm": 2.348,
+    "altura_m": 1.501
+  },
+  {
+    "sujeito": "S18",
+    "acao": "A14",
+    "quadro": 211,
+    "deslocamento_max_mm": 5.945,
+    "deslocamento_medio_mm": 2.15,
+    "altura_m": 1.405
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 240,
+    "deslocamento_max_mm": 5.969,
+    "deslocamento_medio_mm": 2.368,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A14",
+    "quadro": 158,
+    "deslocamento_max_mm": 5.976,
+    "deslocamento_medio_mm": 1.796,
+    "altura_m": 1.636
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A14",
+    "quadro": 159,
+    "deslocamento_max_mm": 5.976,
+    "deslocamento_medio_mm": 2.08,
+    "altura_m": 1.636
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 228,
+    "deslocamento_max_mm": 5.987,
+    "deslocamento_medio_mm": 1.171,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 98,
+    "deslocamento_max_mm": 6.002,
+    "deslocamento_medio_mm": 2.876,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 99,
+    "deslocamento_max_mm": 6.002,
+    "deslocamento_medio_mm": 2.265,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 115,
+    "deslocamento_max_mm": 6.031,
+    "deslocamento_medio_mm": 2.52,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A13",
+    "quadro": 252,
+    "deslocamento_max_mm": 6.036,
+    "deslocamento_medio_mm": 2.45,
+    "altura_m": 1.6
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 34,
+    "deslocamento_max_mm": 6.07,
+    "deslocamento_medio_mm": 2.43,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S06",
+    "acao": "A13",
+    "quadro": 114,
+    "deslocamento_max_mm": 6.073,
+    "deslocamento_medio_mm": 2.241,
+    "altura_m": 1.479
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A14",
+    "quadro": 19,
+    "deslocamento_max_mm": 6.088,
+    "deslocamento_medio_mm": 2.66,
+    "altura_m": 1.523
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A17",
+    "quadro": 23,
+    "deslocamento_max_mm": 6.096,
+    "deslocamento_medio_mm": 2.632,
+    "altura_m": 1.52
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 251,
+    "deslocamento_max_mm": 6.107,
+    "deslocamento_medio_mm": 2.04,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A13",
+    "quadro": 174,
+    "deslocamento_max_mm": 6.11,
+    "deslocamento_medio_mm": 1.779,
+    "altura_m": 1.529
+  },
+  {
+    "sujeito": "S09",
+    "acao": "A13",
+    "quadro": 270,
+    "deslocamento_max_mm": 6.114,
+    "deslocamento_medio_mm": 1.984,
+    "altura_m": 1.441
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A13",
+    "quadro": 1,
+    "deslocamento_max_mm": 6.116,
+    "deslocamento_medio_mm": 1.884,
+    "altura_m": 1.529
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A18",
+    "quadro": 255,
+    "deslocamento_max_mm": 6.145,
+    "deslocamento_medio_mm": 2.875,
+    "altura_m": 1.548
+  },
+  {
+    "sujeito": "S12",
+    "acao": "A14",
+    "quadro": 28,
+    "deslocamento_max_mm": 6.175,
+    "deslocamento_medio_mm": 2.065,
+    "altura_m": 1.593
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 140,
+    "deslocamento_max_mm": 6.188,
+    "deslocamento_medio_mm": 1.524,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 141,
+    "deslocamento_max_mm": 6.188,
+    "deslocamento_medio_mm": 2.016,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A14",
+    "quadro": 86,
+    "deslocamento_max_mm": 6.198,
+    "deslocamento_medio_mm": 2.329,
+    "altura_m": 1.533
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 214,
+    "deslocamento_max_mm": 6.222,
+    "deslocamento_medio_mm": 2.568,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 215,
+    "deslocamento_max_mm": 6.222,
+    "deslocamento_medio_mm": 3.081,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A13",
+    "quadro": 183,
+    "deslocamento_max_mm": 6.226,
+    "deslocamento_medio_mm": 2.066,
+    "altura_m": 1.441
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 261,
+    "deslocamento_max_mm": 6.247,
+    "deslocamento_medio_mm": 1.884,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A13",
+    "quadro": 250,
+    "deslocamento_max_mm": 6.257,
+    "deslocamento_medio_mm": 1.465,
+    "altura_m": 1.649
+  },
+  {
+    "sujeito": "S27",
+    "acao": "A13",
+    "quadro": 212,
+    "deslocamento_max_mm": 6.266,
+    "deslocamento_medio_mm": 1.784,
+    "altura_m": 1.504
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A13",
+    "quadro": 146,
+    "deslocamento_max_mm": 6.291,
+    "deslocamento_medio_mm": 1.384,
+    "altura_m": 1.529
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A18",
+    "quadro": 46,
+    "deslocamento_max_mm": 6.298,
+    "deslocamento_medio_mm": 1.642,
+    "altura_m": 1.548
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 262,
+    "deslocamento_max_mm": 6.302,
+    "deslocamento_medio_mm": 1.996,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A14",
+    "quadro": 23,
+    "deslocamento_max_mm": 6.321,
+    "deslocamento_medio_mm": 2.917,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 230,
+    "deslocamento_max_mm": 6.324,
+    "deslocamento_medio_mm": 1.637,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S32",
+    "acao": "A13",
+    "quadro": 144,
+    "deslocamento_max_mm": 6.325,
+    "deslocamento_medio_mm": 2.331,
+    "altura_m": 1.501
+  },
+  {
+    "sujeito": "S32",
+    "acao": "A13",
+    "quadro": 145,
+    "deslocamento_max_mm": 6.325,
+    "deslocamento_medio_mm": 2.509,
+    "altura_m": 1.501
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 39,
+    "deslocamento_max_mm": 6.328,
+    "deslocamento_medio_mm": 2.548,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 40,
+    "deslocamento_max_mm": 6.328,
+    "deslocamento_medio_mm": 2.349,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 187,
+    "deslocamento_max_mm": 6.344,
+    "deslocamento_medio_mm": 2.384,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S12",
+    "acao": "A14",
+    "quadro": 85,
+    "deslocamento_max_mm": 6.366,
+    "deslocamento_medio_mm": 2.15,
+    "altura_m": 1.593
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A13",
+    "quadro": 162,
+    "deslocamento_max_mm": 6.377,
+    "deslocamento_medio_mm": 2.846,
+    "altura_m": 1.667
+  },
+  {
+    "sujeito": "S04",
+    "acao": "A14",
+    "quadro": 109,
+    "deslocamento_max_mm": 6.38,
+    "deslocamento_medio_mm": 3.332,
+    "altura_m": 1.5
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A14",
+    "quadro": 18,
+    "deslocamento_max_mm": 6.407,
+    "deslocamento_medio_mm": 2.903,
+    "altura_m": 1.539
+  },
+  {
+    "sujeito": "S12",
+    "acao": "A13",
+    "quadro": 281,
+    "deslocamento_max_mm": 6.422,
+    "deslocamento_medio_mm": 2.34,
+    "altura_m": 1.506
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A18",
+    "quadro": 256,
+    "deslocamento_max_mm": 6.427,
+    "deslocamento_medio_mm": 3.683,
+    "altura_m": 1.548
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A18",
+    "quadro": 81,
+    "deslocamento_max_mm": 6.43,
+    "deslocamento_medio_mm": 2.731,
+    "altura_m": 1.453
+  },
+  {
+    "sujeito": "S04",
+    "acao": "A14",
+    "quadro": 233,
+    "deslocamento_max_mm": 6.481,
+    "deslocamento_medio_mm": 2.614,
+    "altura_m": 1.5
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A13",
+    "quadro": 85,
+    "deslocamento_max_mm": 6.527,
+    "deslocamento_medio_mm": 2.47,
+    "altura_m": 1.649
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A17",
+    "quadro": 244,
+    "deslocamento_max_mm": 6.529,
+    "deslocamento_medio_mm": 3.06,
+    "altura_m": 1.619
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A17",
+    "quadro": 22,
+    "deslocamento_max_mm": 6.532,
+    "deslocamento_medio_mm": 2.678,
+    "altura_m": 1.52
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A14",
+    "quadro": 33,
+    "deslocamento_max_mm": 6.533,
+    "deslocamento_medio_mm": 2.432,
+    "altura_m": 1.636
+  },
+  {
+    "sujeito": "S09",
+    "acao": "A14",
+    "quadro": 204,
+    "deslocamento_max_mm": 6.533,
+    "deslocamento_medio_mm": 2.969,
+    "altura_m": 1.465
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A14",
+    "quadro": 187,
+    "deslocamento_max_mm": 6.544,
+    "deslocamento_medio_mm": 2.446,
+    "altura_m": 1.394
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 167,
+    "deslocamento_max_mm": 6.552,
+    "deslocamento_medio_mm": 2.444,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A17",
+    "quadro": 40,
+    "deslocamento_max_mm": 6.552,
+    "deslocamento_medio_mm": 2.091,
+    "altura_m": 1.463
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 237,
+    "deslocamento_max_mm": 6.565,
+    "deslocamento_medio_mm": 1.53,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A17",
+    "quadro": 44,
+    "deslocamento_max_mm": 6.59,
+    "deslocamento_medio_mm": 2.7,
+    "altura_m": 1.516
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A17",
+    "quadro": 45,
+    "deslocamento_max_mm": 6.59,
+    "deslocamento_medio_mm": 2.262,
+    "altura_m": 1.516
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 72,
+    "deslocamento_max_mm": 6.607,
+    "deslocamento_medio_mm": 2.61,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A14",
+    "quadro": 44,
+    "deslocamento_max_mm": 6.626,
+    "deslocamento_medio_mm": 1.963,
+    "altura_m": 1.458
+  },
+  {
+    "sujeito": "S02",
+    "acao": "A18",
+    "quadro": 258,
+    "deslocamento_max_mm": 6.651,
+    "deslocamento_medio_mm": 2.271,
+    "altura_m": 1.506
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A18",
+    "quadro": 22,
+    "deslocamento_max_mm": 6.679,
+    "deslocamento_medio_mm": 2.009,
+    "altura_m": 1.456
+  },
+  {
+    "sujeito": "S31",
+    "acao": "A14",
+    "quadro": 243,
+    "deslocamento_max_mm": 6.679,
+    "deslocamento_medio_mm": 2.387,
+    "altura_m": 1.379
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 145,
+    "deslocamento_max_mm": 6.721,
+    "deslocamento_medio_mm": 1.471,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 146,
+    "deslocamento_max_mm": 6.721,
+    "deslocamento_medio_mm": 2.011,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 71,
+    "deslocamento_max_mm": 6.726,
+    "deslocamento_medio_mm": 3.231,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A18",
+    "quadro": 28,
+    "deslocamento_max_mm": 6.771,
+    "deslocamento_medio_mm": 4.016,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S17",
+    "acao": "A13",
+    "quadro": 86,
+    "deslocamento_max_mm": 6.804,
+    "deslocamento_medio_mm": 2.529,
+    "altura_m": 1.567
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A17",
+    "quadro": 224,
+    "deslocamento_max_mm": 6.809,
+    "deslocamento_medio_mm": 3.838,
+    "altura_m": 1.388
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A13",
+    "quadro": 24,
+    "deslocamento_max_mm": 6.817,
+    "deslocamento_medio_mm": 1.785,
+    "altura_m": 1.6
+  },
+  {
+    "sujeito": "S31",
+    "acao": "A14",
+    "quadro": 284,
+    "deslocamento_max_mm": 6.85,
+    "deslocamento_medio_mm": 2.928,
+    "altura_m": 1.379
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 286,
+    "deslocamento_max_mm": 6.859,
+    "deslocamento_medio_mm": 2.518,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A17",
+    "quadro": 287,
+    "deslocamento_max_mm": 6.859,
+    "deslocamento_medio_mm": 3.204,
+    "altura_m": 1.368
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A14",
+    "quadro": 34,
+    "deslocamento_max_mm": 6.89,
+    "deslocamento_medio_mm": 2.747,
+    "altura_m": 1.636
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 80,
+    "deslocamento_max_mm": 6.892,
+    "deslocamento_medio_mm": 1.574,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S06",
+    "acao": "A14",
+    "quadro": 263,
+    "deslocamento_max_mm": 6.902,
+    "deslocamento_medio_mm": 3.342,
+    "altura_m": 1.548
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A18",
+    "quadro": 39,
+    "deslocamento_max_mm": 6.907,
+    "deslocamento_medio_mm": 2.677,
+    "altura_m": 1.645
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A14",
+    "quadro": 16,
+    "deslocamento_max_mm": 6.958,
+    "deslocamento_medio_mm": 3.815,
+    "altura_m": 1.533
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A14",
+    "quadro": 285,
+    "deslocamento_max_mm": 6.963,
+    "deslocamento_medio_mm": 2.71,
+    "altura_m": 1.478
+  },
+  {
+    "sujeito": "S32",
+    "acao": "A13",
+    "quadro": 193,
+    "deslocamento_max_mm": 6.966,
+    "deslocamento_medio_mm": 2.293,
+    "altura_m": 1.501
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 123,
+    "deslocamento_max_mm": 6.968,
+    "deslocamento_medio_mm": 2.697,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A13",
+    "quadro": 183,
+    "deslocamento_max_mm": 6.971,
+    "deslocamento_medio_mm": 2.711,
+    "altura_m": 1.507
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A14",
+    "quadro": 108,
+    "deslocamento_max_mm": 6.983,
+    "deslocamento_medio_mm": 2.808,
+    "altura_m": 1.533
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A18",
+    "quadro": 59,
+    "deslocamento_max_mm": 6.989,
+    "deslocamento_medio_mm": 3.121,
+    "altura_m": 1.645
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 237,
+    "deslocamento_max_mm": 7.001,
+    "deslocamento_medio_mm": 1.616,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 289,
+    "deslocamento_max_mm": 7.001,
+    "deslocamento_medio_mm": 2.563,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A17",
+    "quadro": 72,
+    "deslocamento_max_mm": 7.008,
+    "deslocamento_medio_mm": 3.054,
+    "altura_m": 1.512
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 115,
+    "deslocamento_max_mm": 7.017,
+    "deslocamento_medio_mm": 1.965,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S27",
+    "acao": "A13",
+    "quadro": 267,
+    "deslocamento_max_mm": 7.028,
+    "deslocamento_medio_mm": 1.922,
+    "altura_m": 1.504
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A13",
+    "quadro": 189,
+    "deslocamento_max_mm": 7.036,
+    "deslocamento_medio_mm": 2.193,
+    "altura_m": 1.667
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A13",
+    "quadro": 45,
+    "deslocamento_max_mm": 7.049,
+    "deslocamento_medio_mm": 1.844,
+    "altura_m": 1.483
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 129,
+    "deslocamento_max_mm": 7.075,
+    "deslocamento_medio_mm": 2.643,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 159,
+    "deslocamento_max_mm": 7.076,
+    "deslocamento_medio_mm": 1.575,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 160,
+    "deslocamento_max_mm": 7.076,
+    "deslocamento_medio_mm": 1.908,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S38",
+    "acao": "A14",
+    "quadro": 276,
+    "deslocamento_max_mm": 7.083,
+    "deslocamento_medio_mm": 2.976,
+    "altura_m": 1.47
+  },
+  {
+    "sujeito": "S34",
+    "acao": "A17",
+    "quadro": 36,
+    "deslocamento_max_mm": 7.104,
+    "deslocamento_medio_mm": 2.35,
+    "altura_m": 1.433
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 137,
+    "deslocamento_max_mm": 7.109,
+    "deslocamento_medio_mm": 1.982,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S38",
+    "acao": "A14",
+    "quadro": 228,
+    "deslocamento_max_mm": 7.12,
+    "deslocamento_medio_mm": 1.945,
+    "altura_m": 1.47
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A13",
+    "quadro": 127,
+    "deslocamento_max_mm": 7.146,
+    "deslocamento_medio_mm": 1.673,
+    "altura_m": 1.649
+  },
+  {
+    "sujeito": "S09",
+    "acao": "A14",
+    "quadro": 252,
+    "deslocamento_max_mm": 7.153,
+    "deslocamento_medio_mm": 2.596,
+    "altura_m": 1.465
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A17",
+    "quadro": 116,
+    "deslocamento_max_mm": 7.155,
+    "deslocamento_medio_mm": 2.848,
+    "altura_m": 1.512
+  },
+  {
+    "sujeito": "S08",
+    "acao": "A14",
+    "quadro": 81,
+    "deslocamento_max_mm": 7.165,
+    "deslocamento_medio_mm": 2.397,
+    "altura_m": 1.555
+  },
+  {
+    "sujeito": "S22",
+    "acao": "A17",
+    "quadro": 52,
+    "deslocamento_max_mm": 7.173,
+    "deslocamento_medio_mm": 2.151,
+    "altura_m": 1.388
+  },
+  {
+    "sujeito": "S24",
+    "acao": "A13",
+    "quadro": 17,
+    "deslocamento_max_mm": 7.187,
+    "deslocamento_medio_mm": 1.54,
+    "altura_m": 1.477
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A14",
+    "quadro": 210,
+    "deslocamento_max_mm": 7.208,
+    "deslocamento_medio_mm": 1.757,
+    "altura_m": 1.533
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 100,
+    "deslocamento_max_mm": 7.215,
+    "deslocamento_medio_mm": 2.026,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S36",
+    "acao": "A14",
+    "quadro": 101,
+    "deslocamento_max_mm": 7.215,
+    "deslocamento_medio_mm": 1.935,
+    "altura_m": 1.575
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 238,
+    "deslocamento_max_mm": 7.239,
+    "deslocamento_medio_mm": 2.306,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 239,
+    "deslocamento_max_mm": 7.239,
+    "deslocamento_medio_mm": 2.332,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A18",
+    "quadro": 155,
+    "deslocamento_max_mm": 7.255,
+    "deslocamento_medio_mm": 2.855,
+    "altura_m": 1.39
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A14",
+    "quadro": 271,
+    "deslocamento_max_mm": 7.257,
+    "deslocamento_medio_mm": 2.968,
+    "altura_m": 1.636
+  },
+  {
+    "sujeito": "S12",
+    "acao": "A13",
+    "quadro": 157,
+    "deslocamento_max_mm": 7.258,
+    "deslocamento_medio_mm": 2.519,
+    "altura_m": 1.506
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A14",
+    "quadro": 85,
+    "deslocamento_max_mm": 7.264,
+    "deslocamento_medio_mm": 2.693,
+    "altura_m": 1.636
+  },
+  {
+    "sujeito": "S09",
+    "acao": "A14",
+    "quadro": 145,
+    "deslocamento_max_mm": 7.287,
+    "deslocamento_medio_mm": 1.943,
+    "altura_m": 1.465
+  },
+  {
+    "sujeito": "S09",
+    "acao": "A14",
+    "quadro": 146,
+    "deslocamento_max_mm": 7.287,
+    "deslocamento_medio_mm": 2.553,
+    "altura_m": 1.465
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 211,
+    "deslocamento_max_mm": 7.294,
+    "deslocamento_medio_mm": 3.006,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A18",
+    "quadro": 282,
+    "deslocamento_max_mm": 7.298,
+    "deslocamento_medio_mm": 3.076,
+    "altura_m": 1.548
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A14",
+    "quadro": 84,
+    "deslocamento_max_mm": 7.298,
+    "deslocamento_medio_mm": 2.995,
+    "altura_m": 1.636
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 40,
+    "deslocamento_max_mm": 7.302,
+    "deslocamento_medio_mm": 2.601,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S27",
+    "acao": "A14",
+    "quadro": 221,
+    "deslocamento_max_mm": 7.313,
+    "deslocamento_medio_mm": 3.343,
+    "altura_m": 1.507
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A14",
+    "quadro": 240,
+    "deslocamento_max_mm": 7.313,
+    "deslocamento_medio_mm": 2.25,
+    "altura_m": 1.478
+  },
+  {
+    "sujeito": "S33",
+    "acao": "A14",
+    "quadro": 241,
+    "deslocamento_max_mm": 7.313,
+    "deslocamento_medio_mm": 1.027,
+    "altura_m": 1.478
+  },
+  {
+    "sujeito": "S39",
+    "acao": "A14",
+    "quadro": 248,
+    "deslocamento_max_mm": 7.325,
+    "deslocamento_medio_mm": 2.153,
+    "altura_m": 1.598
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 159,
+    "deslocamento_max_mm": 7.327,
+    "deslocamento_medio_mm": 2.554,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 160,
+    "deslocamento_max_mm": 7.327,
+    "deslocamento_medio_mm": 2.591,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S11",
+    "acao": "A17",
+    "quadro": 104,
+    "deslocamento_max_mm": 7.337,
+    "deslocamento_medio_mm": 2.597,
+    "altura_m": 1.435
+  },
+  {
+    "sujeito": "S13",
+    "acao": "A02",
+    "quadro": 91,
+    "deslocamento_max_mm": 7.337,
+    "deslocamento_medio_mm": 4.497,
+    "altura_m": 1.313
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A14",
+    "quadro": 112,
+    "deslocamento_max_mm": 7.347,
+    "deslocamento_medio_mm": 2.743,
+    "altura_m": 1.551
+  },
+  {
+    "sujeito": "S28",
+    "acao": "A18",
+    "quadro": 223,
+    "deslocamento_max_mm": 7.366,
+    "deslocamento_medio_mm": 3.253,
+    "altura_m": 1.576
+  },
+  {
+    "sujeito": "S21",
+    "acao": "A14",
+    "quadro": 44,
+    "deslocamento_max_mm": 7.37,
+    "deslocamento_medio_mm": 2.73,
+    "altura_m": 1.523
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 270,
+    "deslocamento_max_mm": 7.374,
+    "deslocamento_medio_mm": 1.976,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S23",
+    "acao": "A14",
+    "quadro": 271,
+    "deslocamento_max_mm": 7.374,
+    "deslocamento_medio_mm": 2.174,
+    "altura_m": 1.425
+  },
+  {
+    "sujeito": "S08",
+    "acao": "A17",
+    "quadro": 95,
+    "deslocamento_max_mm": 7.382,
+    "deslocamento_medio_mm": 3.676,
+    "altura_m": 1.553
+  },
+  {
+    "sujeito": "S29",
+    "acao": "A13",
+    "quadro": 68,
+    "deslocamento_max_mm": 7.406,
+    "deslocamento_medio_mm": 2.589,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S14",
+    "acao": "A13",
+    "quadro": 54,
+    "deslocamento_max_mm": 7.406,
+    "deslocamento_medio_mm": 3.954,
+    "altura_m": 1.667
+  },
+  {
+    "sujeito": "S37",
+    "acao": "A14",
+    "quadro": 86,
+    "deslocamento_max_mm": 7.429,
+    "deslocamento_medio_mm": 2.496,
+    "altura_m": 1.53
+  },
+  {
+    "sujeito": "S09",
+    "acao": "A14",
+    "quadro": 120,
+    "deslocamento_max_mm": 7.433,
+    "deslocamento_medio_mm": 2.352,
+    "altura_m": 1.465
+  },
+  {
+    "sujeito": "S19",
+    "acao": "A13",
+    "quadro": 165,
+    "deslocamento_max_mm": 7.444,
+    "deslocamento_medio_mm": 1.61,
+    "altura_m": 1.464
+  },
+  {
+    "sujeito": "S31",
+    "acao": "A14",
+    "quadro": 180,
+    "deslocamento_max_mm": 7.45,
+    "deslocamento_medio_mm": 2.98,
+    "altura_m": 1.379
+  }
+]

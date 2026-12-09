@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Apresentação final v2 — AICT I-WiPose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+@page { size: 15in 8.4375in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #e5e7eb; font-family: "Inter", system-ui, sans-serif; color: #111827; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide {
+  width: 15in; height: 8.4375in; padding: 0.72in 0.85in;
+  background: #f5f6f7; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  page-break-after: always; break-after: page;
+}
+.slide.dark { background: #0e1b2a; color: #eef2f6; justify-content: center; }
+.eyebrow { color: #2a78d6; font-size: 16pt; font-weight: 600; margin: 0 0 8px; font-family: "Space Grotesk", sans-serif; }
+.dark .eyebrow { color: #67a4f5; font-size: 17pt; margin-bottom: 22px; }
+h1 { font-family: "Space Grotesk", sans-serif; font-size: 46pt; line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.025em; }
+h2 { font-family: "Space Grotesk", sans-serif; font-size: 30pt; line-height: 1.12; margin: 0 0 24px; letter-spacing: -0.02em; color: #0f172a; }
+.dark h2 { color: #f8fafc; font-size: 40pt; margin-bottom: 18px; }
+.sub-cover { font-size: 18pt; color: #b8c4d4; max-width: 58ch; line-height: 1.4; margin: 0 0 34px; }
+.authors-box {
+  display: grid; grid-template-columns: max-content; gap: 7px 0;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+  border-left: 4px solid #67a4f5; border-radius: 10px;
+  padding: 16px 24px; width: fit-content; margin-bottom: 28px;
+}
+.authors-box .a-title { grid-column: 1 / -1; font-size: 12pt; text-transform: uppercase; letter-spacing: 0.08em; color: #67a4f5; font-weight: 700; margin-bottom: 2px; }
+.authors-box div { font-size: 14.5pt; color: #e2e8f0; }
+.authors-box span { color: #94a3b8; font-size: 13pt; margin-left: 6px; }
+.foot-cover { position: absolute; bottom: 0.65in; left: 0.85in; font-size: 14pt; color: #94a3b8; }
+.slide-num { position: absolute; bottom: 0.35in; right: 0.55in; font-size: 11pt; color: #64748b; font-variant-numeric: tabular-nums; }
+.dark .slide-num { color: #64748b; }
+
+.cols { display: grid; gap: 36px; align-items: start; flex: 1; min-height: 0; }
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-60-40 { grid-template-columns: 1.45fr 1fr; }
+.cols-55-45 { grid-template-columns: 1.25fr 1fr; }
+.cols-40-60 { grid-template-columns: 1fr 1.35fr; }
+.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+.card {
+  background: #ffffff; border: 1px solid #d8dee6; border-left: 5px solid #2a78d6;
+  border-radius: 10px; padding: 20px 24px;
+}
+.card.plain { border-left: 1px solid #d8dee6; }
+.card h3 { font-family: "Space Grotesk", sans-serif; color: #2a78d6; font-size: 16.5pt; margin: 0 0 10px; }
+.card ul, .card p { margin: 0; font-size: 14.5pt; line-height: 1.48; color: #1f2937; }
+.card ul { padding-left: 18px; }
+.card li { margin-bottom: 7px; }
+.card li:last-child { margin-bottom: 0; }
+
+.big-p { font-size: 16.5pt; line-height: 1.48; color: #1e293b; margin: 0 0 16px; }
+.muted { color: #475569; font-size: 14pt; line-height: 1.45; }
+.note-foot { position: absolute; bottom: 0.35in; left: 0.85in; font-size: 11.5pt; color: #64748b; }
+
+table { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid #d8dee6; border-radius: 8px; overflow: hidden; font-size: 14pt; }
+th, td { padding: 9px 14px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+th { background: #f8fafc; font-weight: 600; color: #475569; font-size: 13pt; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hi { background: #eef5fd; font-weight: 600; }
+tr.warn td.red { color: #c2410c; font-weight: 700; }
+.tag-ok { color: #0f766e; font-weight: 600; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 20px; }
+.kpi { background: #fff; border: 1px solid #d8dee6; border-radius: 10px; padding: 16px 20px; }
+.kpi b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 32pt; color: #0f172a; line-height: 1.05; }
+.kpi span { display: block; font-size: 13.5pt; color: #475569; margin-top: 6px; }
+
+.fig-wrap { background: #ffffff; border: 1px solid #d8dee6; border-radius: 10px; padding: 10px; display: flex; align-items: center; justify-content: center; }
+.fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+
+.grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+.mini-fig { background: #fff; border: 1px solid #d8dee6; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+.mini-fig img { width: 100%; height: 2.22in; object-fit: contain; }
+.mini-fig .cap { font-size: 11.5pt; color: #334155; text-align: center; margin-top: 4px; font-weight: 500; }
+
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 12px; align-items: center; margin: 18px 0 28px; }
+.step-box { background: #fff; border: 1px solid #d8dee6; border-top: 4px solid #2a78d6; border-radius: 10px; padding: 18px; height: 100%; }
+.step-box b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 16pt; margin-bottom: 8px; color: #0f172a; }
+.step-box span { font-size: 13.5pt; color: #475569; line-height: 1.4; display: block; }
+.arrow { font-size: 24pt; color: #2a78d6; font-weight: 700; }
+
+.cm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; margin-top: 6px; }
+.cm-card { background: #fff; border: 1px solid #d8dee6; border-radius: 10px; padding: 10px; text-align: center; }
+.cm-card img { width: 100%; height: 3.1in; object-fit: contain; }
+.cm-card b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 14pt; color: #0f172a; margin: 6px 0 2px; }
+.cm-card span { display: block; font-size: 11.5pt; color: #475569; line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: CAPA -->
+<section class="slide dark">
+  <p class="eyebrow">AICT I · UFC · Departamento de Engenharia de Teleinformática</p>
+  <h2>Reconhecer ações humanas pelo<br>sinal de WiFi, sem câmera</h2>
+  <p class="sub-cover">Classificação no dataset MM-Fi a partir do CSI: métodos em 3 s e extensão em 100 ms com Delay × Doppler e remoção de baseline estática</p>
+  <div class="authors-box">
+    <div class="a-title">Autores</div>
+    <div>Samuel Gadelha Farias <span>Matrícula 538625</span></div>
+    <div>Carlos Wagner Nóbrega Andriola <span>Matrícula 537757</span></div>
+    <div>Logan Oliveira de Andrade <span>Matrícula 538646</span></div>
+  </div>
+  <div class="foot-cover">Apresentação final v2 · dezembro de 2026</div>
+  <div class="slide-num">1 / 22</div>
+</section>
+
+<!-- SLIDE 2: O PROBLEMA -->
+<section class="slide">
+  <p class="eyebrow">O problema</p>
+  <h2>O corpo que se mexe muda o canal de WiFi; dá para ler a ação nessa mudança?</h2>
+  <div class="cols cols-55-45">
+    <div>
+      <p class="big-p">O receptor mede o <b>CSI (Channel State Information)</b>: para cada antena e cada subportadora (114 faixas estreitas no canal de 40 MHz), quanto o sinal chegou atenuado (amplitude) e atrasado (fase).</p>
+      <p class="big-p">Paredes e móveis deixam o canal parado; uma pessoa em movimento o faz variar.</p>
+      <p class="big-p"><b>Vantagem sobre a câmera:</b> ninguém é filmado (privacidade).</p>
+    </div>
+    <table>
+      <thead><tr><th>Tarefa</th><th>O que o enunciado pede</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td><b>a</b></td><td>Revisão: Wi-Pose × Winect</td><td class="tag-ok">Feita</td></tr>
+        <tr><td><b>b</b></td><td>Carregar o CSI e plotar</td><td class="tag-ok">Feita</td></tr>
+        <tr><td><b>c</b></td><td>Classificar as ações</td><td class="tag-ok">Feita (3 s e 100 ms)</td></tr>
+        <tr><td><b>d</b></td><td>Limpar fase e baseline estática</td><td class="tag-ok">Feita (fase + baseline)</td></tr>
+        <tr><td><b>e</b></td><td>Matrizes de confusão e subportadoras</td><td class="tag-ok">Feita</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note-foot">Em (d), além da sanitização de fase, a versão 2 implementa subtração de baseline estática por pose 3D.</div>
+  <div class="slide-num">2 / 22</div>
+</section>
+
+<!-- SLIDE 3: OS DADOS -->
+<section class="slide">
+  <p class="eyebrow">Os dados</p>
+  <h2>Trocamos o Wi-Pose pelo MM-Fi: ele tem fase, pessoas identificadas e teste oficial</h2>
+  <div class="kpi-row">
+    <div class="kpi"><b>40</b><span>pessoas em 4 salas</span></div>
+    <div class="kpi"><b>27</b><span>ações (1.080 gravações de ~30 s)</span></div>
+    <div class="kpi"><b>3 × 114</b><span>antenas × subportadoras, 5 GHz, 40 MHz, ~100 Hz</span></div>
+  </div>
+  <div class="cols cols-2">
+    <div class="card plain">
+      <h3>Por que migrar?</h3>
+      <p>O Wi-Pose distribuía só a amplitude (sem fase), pose 2D e sem identificação de voluntários. No MM-Fi, o protocolo oficial <b>S2</b> testa <b>8 pessoas inéditas</b> e treina com as outras <b>32</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Armadilhas que achamos</h3>
+      <ul>
+        <li>Valores <code>−∞</code> na amplitude em ~3% dos arquivos (tratado)</li>
+        <li>Fase crua, enrolada em ±π e com rampa linear (tratado)</li>
+        <li>Protocolo S1 oficial sorteia quadros e vaza (usamos S1 por gravação)</li>
+        <li>Sem classe "pessoa parada" (resolvido via pose 3D na v2)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">3 / 22</div>
+</section>
+
+<!-- SLIDE 4: REVISÃO BIBLIOGRÁFICA -->
+<section class="slide">
+  <p class="eyebrow">Revisão bibliográfica (a)</p>
+  <h2>Wi-Pose aprende um conjunto fechado; Winect usa a física para movimento livre</h2>
+  <div class="cols cols-2" style="margin-bottom:24px;">
+    <div class="card">
+      <h3>Wi-Pose (MobiCom 2020)</h3>
+      <p>CNN + LSTM aprendem a pose a partir do CSI; cinemática direta garante esqueleto possível. Usa Doppler (3DVP) para generalizar entre salas. 9 antenas + VICON.<br><br><b>Limite:</b> só reconhece o que treinou (16 ações).</p>
+    </div>
+    <div class="card">
+      <h3>Winect (IMWUT 2021)</h3>
+      <p>Calcula ângulo de chegada (MUSIC em arranjo L com 12 antenas), separa fontes (ICA) e aplica cinemática. Não depende de dicionário fechado.<br><br><b>Limite:</b> piora quando vários membros se movem juntos.</p>
+    </div>
+  </div>
+  <div class="card plain">
+    <p><b>Comparação justa no mesmo laboratório (Tabela 2 do Winect):</b> empatam em atividades treinadas (4,3 × 4,6 cm por junta); em movimento livre, o Wi-Pose degrada para <b>16,0 cm</b> enquanto o Winect mantém <b>4,6 cm</b>.</p>
+  </div>
+  <div class="slide-num">4 / 22</div>
+</section>
+
+<!-- SLIDE 5: MANIPULAÇÃO DOS DADOS -->
+<section class="slide">
+  <p class="eyebrow">Manipulação dos dados (b)</p>
+  <h2>Amplitude e fase por antena e subportadora, ao lado da pose de referência</h2>
+  <div class="cols cols-60-40">
+    <div class="fig-wrap" style="height:5.3in;">
+      <img src="figuras/mmfi_amostra.png" alt="Amostra MM-Fi">
+    </div>
+    <div class="card">
+      <h3>Como ler (agachamento, 1º quadro de 100 ms)</h3>
+      <ul>
+        <li><b>Cima, esquerda:</b> amplitude (dB) nas 114 subportadoras. Vales são cancelamentos por multipercurso em posições distintas por antena.</li>
+        <li><b>Cima, direita:</b> fase da antena 1 (pontilhado = crua, laranja = unwrap, azul = limpa). Tracejado = divisa dos blocos de 20 MHz.</li>
+        <li><b>Baixo, esquerda:</b> amplitude ao longo das 10 amostras (faixa escura na amostra 6 = queda de ganho AGC).</li>
+        <li><b>Baixo, direita:</b> esqueleto 3D Human3.6M (17 juntas).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">5 / 22</div>
+</section>
+
+<!-- SLIDE 6: PRÉ-PROCESSAMENTO -->
+<section class="slide">
+  <p class="eyebrow">Pré-processamento (d)</p>
+  <h2>Sanitização: tirar da fase a rampa que o próprio rádio coloca</h2>
+  <div class="fig-wrap" style="height:3.6in; margin-bottom:20px;">
+    <img src="figuras/sinal_1_fase_sanitizada.png" alt="Fase sanitizada">
+  </div>
+  <div class="cols cols-3">
+    <div class="card plain"><h3>1. Fase crua</h3><p>Saltos artificiais de 2π por estar envolvida em [−π, +π].</p></div>
+    <div class="card plain"><h3>2. Desenrolar por bloco</h3><p><code>unwrap</code> e ajuste linear separados para cada metade de 20 MHz (subportadora 57).</p></div>
+    <div class="card"><h3>3. Ganho na calibração</h3><p>Ajustar por metade reduz o desvio padrão do resíduo em <b>49% a 65%</b>.</p></div>
+  </div>
+  <div class="slide-num">6 / 22</div>
+</section>
+
+<!-- SLIDE 7: EFEITO DA FASE -->
+<section class="slide">
+  <p class="eyebrow">Pré-processamento (d) · efeito na classificação</p>
+  <h2>Limpar ou não a fase quase não mudou o acerto nas 27 ações</h2>
+  <div class="cols cols-55-45">
+    <div>
+      <table>
+        <thead><tr><th>Fase usada junto com a amplitude</th><th class="n">Gravação (30 s)</th><th class="n">Melhor / Pior</th></tr></thead>
+        <tbody>
+          <tr><td>Nenhuma (só amplitude)</td><td class="n">17,6%</td><td class="n">3 / 5</td></tr>
+          <tr><td>Fase crua, sem limpeza</td><td class="n">17,3%</td><td class="n">4 / 4</td></tr>
+          <tr class="hi"><td>Fase sanitizada (a nossa)</td><td class="n">17,6%</td><td class="n">referência</td></tr>
+          <tr><td>Diferença de fase entre antenas (prod. conj.)</td><td class="n">17,6%</td><td class="n">5 / 2</td></tr>
+        </tbody>
+      </table>
+      <p class="big-p" style="margin-top:18px;">Com média e desvio por janela de 3 s (RF sem Doppler), as 8 pessoas de teste se dividem ao acaso.</p>
+    </div>
+    <div class="card">
+      <h3>Como ler</h3>
+      <ul>
+        <li>Mesmo classificador (Random Forest, 300 árvores), mesmo teste S2.</li>
+        <li>Acaso entre 27 ações: <b>3,7%</b>.</li>
+        <li>O produto conjugado entre antenas do mesmo rádio cancela o erro de fase comum sem exigir linearidade.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">7 / 22</div>
+</section>
+
+<!-- SLIDE 8: ATRIBUTOS TEMPORAIS DOPPLER -->
+<section class="slide">
+  <p class="eyebrow">Atributos temporais</p>
+  <h2>O espectro de Doppler mostra em que ritmo o corpo se mexe</h2>
+  <div class="cols cols-60-40">
+    <div class="fig-wrap" style="height:5.1in;">
+      <img src="figuras/sinal_2_doppler.png" alt="Doppler 4 ações">
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Como ler</h3>
+        <ul>
+          <li><b>Eixo x:</b> frequência de oscilação do sinal (Hz), proporcional à velocidade do movimento.</li>
+          <li><b>Eixo y:</b> energia normalizada em escala log.</li>
+          <li>Média de 40 pessoas, 9 janelas de 3 s e 3 antenas.</li>
+        </ul>
+      </div>
+      <p class="big-p">Agachar e saltar (corpo inteiro) concentram mais energia em <b>1–4 Hz</b> do que mover só o braço.</p>
+      <p class="muted">Também extraímos o espectro bilateral da multiplicação conjugada entre pares de antenas (<code>dop_cm</code>).</p>
+    </div>
+  </div>
+  <div class="slide-num">8 / 22</div>
+</section>
+
+<!-- SLIDE 9: PIPELINE DE CLASSIFICAÇÃO -->
+<section class="slide">
+  <p class="eyebrow">Classificação (c)</p>
+  <h2>Do sinal à ação em 27 classes, avaliado só com pessoas novas</h2>
+  <div class="flow">
+    <div class="step-box"><b>Gravação</b><span>297 quadros de 100 ms (~30 s)</span></div>
+    <div class="arrow">→</div>
+    <div class="step-box"><b>9 janelas de 3 s</b><span>30 quadros cada, sem sobreposição</span></div>
+    <div class="arrow">→</div>
+    <div class="step-box"><b>1.821 atributos</b><span>1.368 base + 453 Doppler (amp + CM)</span></div>
+    <div class="arrow">→</div>
+    <div class="step-box"><b>Classificador</b><span>RF, SVM, MLP e Redes Neurais</span></div>
+  </div>
+  <div class="cols cols-2">
+    <div class="card">
+      <h3>Sem olhar o teste</h3>
+      <p>Teste S2 oficial: <b>8 pessoas inéditas</b> (216 gravações). Escolha de atributos e época feita em validação interna com 4 pessoas retiradas do treino (S04, S14, S24, S34).</p>
+    </div>
+    <div class="card plain">
+      <h3>Com incerteza</h3>
+      <p>Cada modelo rodou de 3 a 5 vezes com sementes diferentes. Comparações pareadas avaliam exatamente as mesmas gravações e as mesmas 8 pessoas.</p>
+    </div>
+  </div>
+  <div class="slide-num">9 / 22</div>
+</section>
+
+<!-- SLIDE 10: RESULTADOS 27 AÇÕES -->
+<section class="slide">
+  <p class="eyebrow">Resultados (27 ações)</p>
+  <h2>Os modelos com Doppler tiveram o maior acerto</h2>
+  <div class="cols cols-60-40">
+    <table>
+      <thead><tr><th>Modelo</th><th class="n">Janela (3 s)</th><th class="n">Gravação (30 s)</th><th class="n">Treinos</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>SVM + Doppler</td><td class="n">19,2%</td><td class="n">23,6%</td><td class="n">3</td></tr>
+        <tr class="hi"><td>Random Forest + Doppler</td><td class="n">19,0%</td><td class="n">23,8%</td><td class="n">5</td></tr>
+        <tr class="hi"><td>MLP + Doppler</td><td class="n">18,0%</td><td class="n">21,1%</td><td class="n">3</td></tr>
+        <tr><td>SVM (base)</td><td class="n">16,4%</td><td class="n">17,6%</td><td class="n">3</td></tr>
+        <tr><td>Rede neural v2 (MLP)</td><td class="n">15,6%</td><td class="n">18,2%</td><td class="n">3</td></tr>
+        <tr><td>Random Forest (base)</td><td class="n">15,5%</td><td class="n">18,1%</td><td class="n">5</td></tr>
+        <tr><td>MLP (base)</td><td class="n">14,6%</td><td class="n">16,8%</td><td class="n">3</td></tr>
+        <tr><td>Rede temporal (CNN + GRU)</td><td class="n">13,3%</td><td class="n">14,2%</td><td class="n">3</td></tr>
+        <tr><td>Rede neural v1 (100 ms)</td><td class="n">6,1%</td><td class="n">—</td><td class="n">1</td></tr>
+      </tbody>
+    </table>
+    <div class="card">
+      <h3>Como ler</h3>
+      <ul>
+        <li>Acaso entre 27 ações: <b>3,7%</b>.</li>
+        <li><b>Por janela:</b> o modelo vê 3 s e responde.</li>
+        <li><b>Por gravação:</b> média das probabilidades das 9 janelas.</li>
+        <li><b>Em azul:</b> modelos com atributos de Doppler (chegam a <b>6,4× o acaso</b>).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">10 / 22</div>
+</section>
+
+<!-- SLIDE 11: GANHO DO DOPPLER -->
+<section class="slide">
+  <p class="eyebrow">O que mais ajudou</p>
+  <h2>Dar o Doppler ao modelo melhorou o acerto nos três classificadores</h2>
+  <div class="cols cols-55-45">
+    <div>
+      <table>
+        <thead><tr><th>Classificador</th><th class="n">Sem Doppler</th><th class="n">Com Doppler</th><th class="n">Ganho</th><th class="n">Melhoram</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>Random Forest</td><td class="n">17,6%</td><td class="n">23,9%</td><td class="n">+6,3 pp</td><td class="n">7 de 8</td></tr>
+          <tr class="hi"><td>SVM</td><td class="n">17,6%</td><td class="n">23,6%</td><td class="n">+6,0 pp</td><td class="n">7 de 8</td></tr>
+          <tr><td>MLP</td><td class="n">16,8%</td><td class="n">21,1%</td><td class="n">+4,3 pp</td><td class="n">6 de 8</td></tr>
+        </tbody>
+      </table>
+      <p class="big-p" style="margin-top:20px;"><b>Random Forest e SVM:</b> melhora estatisticamente confiável (Wilcoxon p &lt; 0,02). O ganho não depende do classificador escolhido.</p>
+    </div>
+    <div class="card">
+      <h3>Como ler</h3>
+      <ul>
+        <li>Acerto por gravação (~30 s), mesmo teste S2, média de 3 seeds (0–2).</li>
+        <li><b>pp:</b> pontos percentuais.</li>
+        <li><b>Melhoram:</b> quantas das 8 pessoas de teste subiram com o Doppler.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">11 / 22</div>
+</section>
+
+<!-- SLIDE 12: ASSINATURA DA PESSOA -->
+<section class="slide">
+  <p class="eyebrow">Análise crítica (e)</p>
+  <h2>Os atributos reconhecem quem está na sala melhor do que o que a pessoa faz</h2>
+  <div class="cols cols-60-40">
+    <div class="fig-wrap" style="height:5.1in;">
+      <img src="figuras/resultado_2_assinatura_pessoa.png" alt="Assinatura da pessoa">
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Como ler</h3>
+        <ul>
+          <li><b>Esquerda:</b> acerto da ação (azul = S2 inéditas; laranja = S1 conhecidas).</li>
+          <li><b>Direita:</b> acerto em identificar qual das 40 pessoas é (acaso 2,5%).</li>
+          <li><b>Eixo x:</b> normalização por gravação (nenhuma, média, z-score).</li>
+        </ul>
+      </div>
+      <p class="big-p">Sem normalizar, acerta a pessoa em <b>77,7%</b>; com pessoas conhecidas (S1), a ação cai para <b>5,2%</b>. O z-score apaga a assinatura (16,5%), mas reduz o S2.</p>
+    </div>
+  </div>
+  <div class="slide-num">12 / 22</div>
+</section>
+
+<!-- SLIDE 13: MATRIZ DE CONFUSÃO 27 -->
+<section class="slide">
+  <p class="eyebrow">Análise crítica (e) · matriz de confusão</p>
+  <h2>Boa parte dos erros troca a ação pela sua versão espelhada</h2>
+  <div class="cols cols-55-45">
+    <div>
+      <table>
+        <thead><tr><th>Ação certa → resposta do modelo</th><th class="n">% das janelas</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>A17 acenar esq. → A18 acenar dir.</td><td class="n">40%</td></tr>
+          <tr class="hi"><td>A15 afundo esq. → A16 afundo dir.</td><td class="n">35%</td></tr>
+          <tr class="hi"><td>A10 afundo frente-dir. → A09 frente-esq.</td><td class="n">35%</td></tr>
+          <tr><td>A21 arremessar dir. → A16 afundo dir.</td><td class="n">29%</td></tr>
+          <tr class="hi"><td>A13 mão esq. → A14 mão dir.</td><td class="n">25%</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:10px;">Em azul: pares espelhados (esquerda ↔ direita).</p>
+    </div>
+    <div>
+      <div class="kpi" style="margin-bottom:16px;">
+        <b>17%</b>
+        <span>dos erros nas 18 ações com lado vão para o espelho (~4% se fossem ao acaso).</span>
+      </div>
+      <div class="card">
+        <h3>Por que acontece?</h3>
+        <p>Com apenas 3 antenas próximas em 1 roteador e atributos de potência sem direção explícita, movimentos simétricos produzem perfis espectrais quase idênticos.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">13 / 22</div>
+</section>
+
+<!-- SLIDE 14: CDF POR AÇÃO -->
+<section class="slide">
+  <p class="eyebrow">Análise crítica (e) · confiança do modelo</p>
+  <h2>CDF: quanta probabilidade o modelo dá à ação certa</h2>
+  <div class="cols cols-60-40">
+    <div class="fig-wrap" style="height:5.1in;">
+      <img src="figuras/resultado_4_cdf_por_acao.png" alt="CDF por ação">
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Como ler</h3>
+        <ul>
+          <li><b>Eixo x:</b> probabilidade dada à ação certa; <b>Eixo y:</b> fração acumulada das 1.944 janelas.</li>
+          <li>Curva mais à direita = maior confiança na resposta correta.</li>
+          <li><b>Azul:</b> RF + Doppler; <b>Laranja:</b> Rede temporal.</li>
+        </ul>
+      </div>
+      <p class="big-p">Na mediana, a ação certa recebe ~<b>2× o acaso</b>. O RF fica abaixo do acaso em apenas <b>12,6%</b> das janelas (vs 17,6% na rede temporal, enviesada para <code>A01</code>).</p>
+    </div>
+  </div>
+  <div class="slide-num">14 / 22</div>
+</section>
+
+<!-- SLIDE 15: ABLAÇÃO SUBPORTADORAS -->
+<section class="slide">
+  <p class="eyebrow">Análise crítica (e) · subportadoras OFDM</p>
+  <h2>Tirar subportadoras quase não muda com Doppler; sem ele, o 1º bloco piora</h2>
+  <div class="cols cols-55-45">
+    <table>
+      <thead><tr><th>Subportadoras usadas (retreino RF)</th><th class="n">C/ Doppler</th><th class="n">S/ Doppler</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>Todas as 114 (referência)</td><td class="n">23,9%</td><td class="n">17,6%</td></tr>
+        <tr><td>Sem as bordas (96 centrais)</td><td class="n">22,5%</td><td class="n">17,9%</td></tr>
+        <tr><td>Só as 57 centrais</td><td class="n">24,5%</td><td class="n">17,1%</td></tr>
+        <tr class="warn"><td>Só o 1º bloco de 20 MHz (0–56)</td><td class="n">22,1%</td><td class="n red">12,7% (8/8 pioram)</td></tr>
+        <tr><td>Só o 2º bloco de 20 MHz (57–113)</td><td class="n">21,6%</td><td class="n">17,0%</td></tr>
+        <tr><td>Sem os 25% mais fracos</td><td class="n">24,7%</td><td class="n">15,1%</td></tr>
+        <tr><td>Sem 25% sorteados (controle)</td><td class="n">23,2%</td><td class="n">17,2%</td></tr>
+      </tbody>
+    </table>
+    <div class="card">
+      <h3>Leitura física</h3>
+      <ul>
+        <li>Sem Doppler, perder o 2º bloco de 20 MHz reduz o acerto em todas as 8 pessoas (<code>p ≈ 0,008</code>).</li>
+        <li>Com Doppler de banda inteira, subportadoras vizinhas são redundantes no canal indoor.</li>
+        <li>Tirar os 25% pares mais fracos não gera ganho confiável (controle sorteado varia na mesma faixa).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">15 / 22</div>
+</section>
+
+<!-- SLIDE 16 (NOVO): DELAY-DOPPLER 100 MS NAS 4 CLASSES -->
+<section class="slide">
+  <p class="eyebrow">Extensão v2 (100 ms) · resposta ao impulso Delay × Doppler</p>
+  <h2>Impulsão Delay × Doppler em 100 ms nas 4 classes focais (média de 11.880 janelas)</h2>
+  <div class="grid-2x2">
+    <div class="mini-fig">
+      <img src="figuras/delay_doppler_100ms_A14_levantar_mao_direita.png" alt="A14 Delay-Doppler">
+      <div class="cap"><b>A14 — Levantar mão direita:</b> 4,45% energia dinâmica (±10 Hz: 116 × 10³)</div>
+    </div>
+    <div class="mini-fig">
+      <img src="figuras/delay_doppler_100ms_A13_levantar_mao_esquerda.png" alt="A13 Delay-Doppler">
+      <div class="cap"><b>A13 — Levantar mão esquerda:</b> 4,30% energia dinâmica (±10 Hz: 112 × 10³)</div>
+    </div>
+    <div class="mini-fig">
+      <img src="figuras/delay_doppler_100ms_A12_agachamento.png" alt="A12 Delay-Doppler">
+      <div class="cap"><b>A12 — Agachar:</b> 5,82% energia dinâmica (±10 Hz: 193 × 10³, ±20 Hz: 122 × 10³)</div>
+    </div>
+    <div class="mini-fig">
+      <img src="figuras/delay_doppler_100ms_A26_salto.png" alt="A26 Delay-Doppler">
+      <div class="cap"><b>A26 — Saltar:</b> 6,60% energia dinâmica (±10 Hz: 238 × 10³, ±20 Hz: 136 × 10³)</div>
+    </div>
+  </div>
+  <div class="note-foot">Transformada 2D sobre CSI complexo pós-sanitização: IFFT nas 114 subportadoras (Δτ = 25 ns) × FFT nas 10 amostras de 100 ms (Δf_D = 10 Hz).</div>
+  <div class="slide-num">16 / 22</div>
+</section>
+
+<!-- SLIDE 17 (NOVO): ESPECTROS DIFERENCIAIS -->
+<section class="slide">
+  <p class="eyebrow">Extensão v2 (100 ms) · espectro diferencial entre pares</p>
+  <h2>Saltar vs Agachar separa em ±10 Hz e ±25 ns; Mão dir. vs esq. quase se anula</h2>
+  <div class="cols cols-2" style="margin-bottom:16px; flex:0 0 auto;">
+    <div class="fig-wrap" style="height:2.45in;">
+      <img src="figuras/delay_doppler_100ms_diff_A14_vs_A13_maos.png" alt="Diferencial A14 vs A13">
+    </div>
+    <div class="fig-wrap" style="height:2.45in;">
+      <img src="figuras/delay_doppler_100ms_diff_A26_vs_A12_salto_agachar.png" alt="Diferencial A26 vs A12">
+    </div>
+  </div>
+  <div class="cols cols-2" style="flex:0 0 auto;">
+    <div class="card plain">
+      <h3>A14 (Mão dir.) − A13 (Mão esq.)</h3>
+      <ul>
+        <li>Diferença dinâmica global de apenas <b>+4,6% (+0,20 dB)</b> e pico de +4,65 × 10³.</li>
+        <li>A média entre 3 antenas RX e 40 sujeitos apaga a lateralidade, explicando a confusão mútua.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>A26 (Saltar) − A12 (Agachar)</h3>
+      <ul>
+        <li>Saltar tem <b>+13,0% (+0,53 dB)</b> mais energia dinâmica; em ±10 Hz sobe <b>+44,7 × 10³ (+0,91 dB)</b>.</li>
+        <li>No multipercurso dinâmico (τ = ±25 ns), o salto atinge <b>+1,17 a +1,67 dB</b> acima do agachamento.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">17 / 22</div>
+</section>
+
+<!-- SLIDE 18 (NOVO): BASELINE ESTÁTICA POR POSE 3D -->
+<section class="slide">
+  <p class="eyebrow">Extensão v2 · criação e remoção da baseline estática</p>
+  <h2>Construímos uma baseline parada com 250 quadros em pé filtrados por pose 3D</h2>
+  <div class="fig-wrap" style="height:3.1in; margin-bottom:18px;">
+    <img src="figuras/sinal_medio_baseline_estatica.png" alt="Sinal médio baseline estática">
+  </div>
+  <div class="cols cols-3">
+    <div class="card">
+      <h3>1. Seleção sem vazamento</h3>
+      <p>Como o MM-Fi não tem classe parada, filtramos <b>250 quadros em pé</b> (altura média <b>1,49 m</b>) apenas nos 32 sujeitos de treino/validação, com deslocamento máximo das juntas entre <b>0,88 e 7,45 mm / 100 ms</b>.</p>
+    </div>
+    <div class="card">
+      <h3>2. Sinal médio e remoção</h3>
+      <p>Calculamos a média complexa <code>H̄_est(m, k)</code> pós-sanitização e subtraímos de todas as janelas de 100 ms das 4 classes: <code>H_rem = H − H̄_est</code> (salvo em <code>baseline_remotion/</code>).</p>
+    </div>
+    <div class="card plain">
+      <h3>3. Protocolo de avaliação</h3>
+      <p>Divisão S2 estrita: <b>28 treino</b> (33.264 janelas), <b>4 validação</b> (4.752) e <b>8 teste inéditos</b> (9.504 janelas = 2.376/classe). Acaso em 4 classes = <b>25,0%</b>.</p>
+    </div>
+  </div>
+  <div class="slide-num">18 / 22</div>
+</section>
+
+<!-- SLIDE 19 (NOVO): RESULTADOS 4 MODELOS PÓS-REMOÇÃO -->
+<section class="slide">
+  <p class="eyebrow">Extensão v2 · classificação em 100 ms após remoção</p>
+  <h2>Todos os 4 algoritmos superam o acaso em 100 ms; RNN Bi-GRU lidera com 36,21%</h2>
+  <div class="cols cols-55-45">
+    <div>
+      <table>
+        <thead><tr><th>Algoritmo</th><th>Entrada (100 ms pós-remoção)</th><th class="n">Val. S2</th><th class="n">Teste S2</th><th class="n">F1-Macro</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>RNN (Bi-GRU)</td><td>Sequência 10 passos (6 × 114)</td><td class="n">29,69%</td><td class="n"><b>36,21%</b></td><td class="n">33,37%</td></tr>
+          <tr><td>MLP (PyTorch)</td><td>840 atributos padronizados</td><td class="n">33,71%</td><td class="n">34,96%</td><td class="n"><b>34,69%</b></td></tr>
+          <tr><td>Random Forest</td><td>840 atributos (tempo-freq + DD)</td><td class="n">33,31%</td><td class="n">34,95%</td><td class="n">32,57%</td></tr>
+          <tr><td>CNN 2D (PyTorch)</td><td>Tensor (6 × 114 × 10)</td><td class="n">28,64%</td><td class="n">34,59%</td><td class="n">33,70%</td></tr>
+        </tbody>
+      </table>
+      <div class="card" style="margin-top:16px;">
+        <h3>O que isso mostra?</h3>
+        <p>Mesmo numa janela de apenas <b>100 ms</b> (um único quadro), modelar a evolução nos 10 instantes com <b>RNN Bi-GRU</b> alcança <b>+11,2 pp acima do acaso (25%)</b>.</p>
+      </div>
+    </div>
+    <div class="fig-wrap" style="height:4.7in;">
+      <img src="figuras/comparacao_4_modelos.png" alt="Comparação 4 modelos">
+    </div>
+  </div>
+  <div class="slide-num">19 / 22</div>
+</section>
+
+<!-- SLIDE 20 (NOVO): AS 4 MATRIZES DE CONFUSÃO -->
+<section class="slide">
+  <p class="eyebrow">Extensão v2 · matrizes de confusão pós-remoção (teste S2, 100 ms)</p>
+  <h2>Corpo inteiro (A12, A26) se separa bem das mãos; A13 e A14 ainda se confundem</h2>
+  <div class="cm-grid">
+    <div class="cm-card">
+      <img src="figuras/matriz_confusao_rf.png" alt="Matriz RF">
+      <b>Random Forest · 34,95%</b>
+      <span>Forte em Saltar (61,1%) e Agachar (42,9%); baixo recall nas mãos (16,9% / 18,9%).</span>
+    </div>
+    <div class="cm-card">
+      <img src="figuras/matriz_confusao_mlp.png" alt="Matriz MLP">
+      <b>MLP · 34,96%</b>
+      <span>Maior equilíbrio entre classes (F1-macro 34,69%); troca 42,8% de A13 por A14.</span>
+    </div>
+    <div class="cm-card">
+      <img src="figuras/matriz_confusao_cnn.png" alt="Matriz CNN">
+      <b>CNN 2D · 34,59%</b>
+      <span>Maior recall em Mão direita (46,2%) e 44,2% em Agachar; confunde A13→A14 (41,6%).</span>
+    </div>
+    <div class="cm-card">
+      <img src="figuras/matriz_confusao_rnn.png" alt="Matriz RNN">
+      <b>RNN (Bi-GRU) · 36,21%</b>
+      <span>Melhor acurácia global; forte separação de Agachar (52,0%) e Saltar (58,8%).</span>
+    </div>
+  </div>
+  <div class="note-foot">Cada matriz avalia 9.504 janelas de 100 ms (2.376 por classe) nos 8 sujeitos inéditos do S2 após subtração da baseline estática.</div>
+  <div class="slide-num">20 / 22</div>
+</section>
+
+<!-- SLIDE 21: LIMITAÇÕES -->
+<section class="slide">
+  <p class="eyebrow">Limitações e próximos passos</p>
+  <h2>O que os números ainda não garantem, e como avançar</h2>
+  <div class="cols cols-2">
+    <div class="card plain">
+      <h3>Limitações observadas</h3>
+      <ul>
+        <li><b>Teste pequeno:</b> 8 pessoas no S2 (diferenças pequenas não são detectáveis).</li>
+        <li><b>Assinatura da pessoa/sala:</b> uma baseline estática <i>global</i> não remove totalmente os desvios de fundo específicos de cada uma das 4 salas.</li>
+        <li><b>Suavização no firmware:</b> o MM-Fi aplica média móvel no CSI, tornando a escala em Hz do Doppler aproximada.</li>
+        <li><b>Juntas congeladas:</b> 74,9% das poses 3D têm juntas fixas (filtradas no critério da baseline).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Próximos passos</h3>
+      <ul>
+        <li>Testar baseline estática <b>adaptada por ambiente/sessão</b> (ou estimação online em trechos de pausa).</li>
+        <li>Incorporar atributos direcionais (ângulo de chegada / produto conjugado com referência) para separar <code>A13</code> e <code>A14</code>.</li>
+        <li>Combinar janelas longas (3 s) com remoção de baseline estática em todas as 27 ações.</li>
+        <li>Avaliar validação cruzada por sujeito com mais pessoas de teste.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">21 / 22</div>
+</section>
+
+<!-- SLIDE 22: CONCLUSÃO -->
+<section class="slide dark">
+  <p class="eyebrow">Conclusão</p>
+  <h2>O ritmo do movimento (Doppler) e a remoção de baseline estruturam a leitura do CSI</h2>
+  <p class="sub-cover" style="max-width:66ch;">
+    Em 27 ações (30 s), <b>RF + Doppler</b> e <b>SVM + Doppler</b> lideram (~23,8%, 6× o acaso). Em janelas curtas de <b>100 ms</b>, os mapas <b>Delay × Doppler</b> e os <b>espectros diferenciais</b> explicam fisicamente por que saltar e agachar se separam bem (+13% de energia dinâmica, picos em ±10 Hz e ±25 ns) enquanto mão direita e esquerda são quase simétricas (+0,20 dB). Após subtrair a <b>baseline estática de 250 quadros em pé via pose 3D</b>, todos os quatro modelos superam o acaso (25%), com a <b>RNN Bi-GRU</b> liderando em <b>36,21%</b>.
+  </p>
+  <div class="foot-cover">
+    Samuel G. Farias (538625) · Carlos Wagner N. Andriola (537757) · Logan O. de Andrade (538646)
+  </div>
+  <div class="slide-num">22 / 22</div>
+</section>
+
+</body>
+</html>

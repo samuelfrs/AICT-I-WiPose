@@ -1,0 +1,625 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\graphicspath{{./}{relatorio/figuras/}}
+
+% Cores para o código Python
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{estiloPython}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4
+}
+\lstset{style=estiloPython}
+
+% Cores institucionais e do relatório
+\definecolor{ufcazul}{HTML}{1B4F72}
+\definecolor{destaque}{HTML}{2A78D6}
+\definecolor{laranja}{HTML}{EB6834}
+\definecolor{cinza}{HTML}{52514E}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=blue,
+  pdftitle={Reconhecer ações humanas pelo sinal de WiFi, sem câmera (Relatório Final v2)},
+  pdfauthor={Samuel Gadelha Farias; Carlos Wagner Nóbrega Andriola; Logan Oliveira de Andrade}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{\small\textcolor{cinza}{AICT I -- UFC/DETI}}
+\rhead{\small\textcolor{cinza}{Sensoriamento de Ações Humanas via Wi-Fi CSI (MM-Fi) -- v2}}
+\cfoot{\small\thepage}
+
+\begin{document}
+
+% ============================================================================
+% CAPA (Padrão UFC / DETI)
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\includegraphics[width=0.15\linewidth]{ufc.png}\\[0.5cm]
+
+{\large\textbf{UNIVERSIDADE FEDERAL DO CEARÁ}}\\[0.15cm]
+{\normalsize Centro de Tecnologia -- Departamento de Engenharia de Teleinformática (DETI)}\\[0.25cm]
+{\normalsize\textbf{SEMESTRE 2026.2}}
+
+\vfill
+
+\rule{\linewidth}{0.8pt}\vspace{0.45cm}
+{\LARGE\bfseries Reconhecer ações humanas pelo sinal de WiFi, sem câmera\par}\vspace{0.35cm}
+{\large Relatório Técnico Final (Versão 2): Revisão Bibliográfica, Calibração de Fase, Classificação de 27 Ações, Análise Crítica por CDF e Ablação OFDM, Extensão Delay$\times$Doppler em 100~ms e Remoção de Baseline Estática via Pose 3D\par}\vspace{0.35cm}
+\rule{\linewidth}{0.8pt}
+
+\vfill
+
+\begin{flushleft}
+\large
+\textbf{Alunos:}\\[0.2cm]
+Samuel Gadelha Farias -- Matrícula 538625\\
+Carlos Wagner Nóbrega Andriola -- Matrícula 537757\\
+Logan Oliveira de Andrade -- Matrícula 538646\\[0.6cm]
+\textbf{Curso:} Engenharia de Telecomunicações\\
+\textbf{Professor:} Yuri Carvalho Barbosa Silva\\
+\textbf{Disciplina:} Ações Integradas em Ciência e Tecnologia I (AICT I)
+\end{flushleft}
+
+\vfill
+
+{\normalsize Fortaleza -- Ceará\\Dezembro de 2026}
+
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\begin{abstract}
+Treinamos e comparamos classificadores que observam a Informação de Estado do Canal (\textit{Channel State Information} -- CSI, IEEE~802.11n em 5~GHz com 40~MHz de banda) do Wi-Fi e inferem qual de 27 ações corporais uma pessoa está executando, sem câmeras e sem sensores vestíveis. Inicialmente proposto sobre o conjunto \textit{Wi-Pose}, o projeto migrou de forma documentada para o dataset \textbf{MM-Fi} (NeurIPS~2023) após inspeção empírica revelar que o repositório distribuído do Wi-Pose não continha fase do sinal nem anotações tridimensionais (3D). No teste oficial \textit{cross-subject} S2 com 8 pessoas inéditas, os maiores acertos vieram dos modelos com \textbf{atributos de Doppler} (o ritmo do sinal): o Random Forest acertou \textbf{19,0\%} das janelas de 3~s e \textbf{23,8\%} das gravações ($\sim$6$\times$ o acaso de 3,7\%), empatado com o SVM (\textbf{19,2\%} / \textbf{23,6\%}). A análise dos erros aponta dois padrões: os atributos identificam a \textbf{pessoa} (ou sessão) em 77,7\% melhor do que a ação, e 17\% dos erros em ações com lateralidade trocam o movimento pela sua versão espelhada. Nesta \textbf{versão~2}, ampliamos a análise para janelas curtas de \textbf{100~ms} no domínio \textbf{Delay $\times$ Doppler} em quatro ações focais (levantar mão direita \texttt{A14}, levantar mão esquerda \texttt{A13}, agachar \texttt{A12} e saltar \texttt{A26}), construímos uma \textbf{baseline estática empírica com 250 quadros em pé} selecionados via esqueleto 3D (deslocamento máximo $\le 7{,}45\text{ mm}$ em 100~ms) e avaliamos \textbf{Random Forest}, \textbf{MLP}, \textbf{CNN~2D} e \textbf{RNN (Bi-GRU)} após remoção da baseline, alcançando até \textbf{36,21\%} no teste S2 (acaso de 25,0\%).
+\end{abstract}
+
+% ============================================================================
+\section{O que o Enunciado Pedia e o que Entregamos}
+\label{sec:tarefas}
+% ============================================================================
+
+O sinal de Wi-Fi atravessa a sala e se reflete nas paredes, nos móveis e nas pessoas. Quando alguém se mexe, o canal medido no receptor muda. Esse canal é o CSI: a amplitude e a fase de cada subportadora OFDM (cada uma das 114 faixas estreitas de frequência em que o canal de 40~MHz é dividido), em cada antena receptora. A pergunta central do projeto é se é possível reconhecer o movimento exclusivamente por essas variações de rádio, sem câmera e sem sensor no corpo. O enunciado (\texttt{tema.pdf}) sugere cinco tarefas, complementadas nesta versão~2 pela extensão de resposta ao impulso Delay $\times$ Doppler e remoção de baseline estática em 100~ms (Tabela~\ref{tab:status-tarefas}).
+
+\begin{table}[H]
+\centering
+\caption{Mapeamento das tarefas de \texttt{tema.pdf} e extensões entregues.}
+\label{tab:status-tarefas}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{c p{3.6cm} c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tarefa} & \textbf{O que pede} & \textbf{Situação} & \textbf{Onde está} \\
+\midrule
+\textbf{(a)} & Revisão bibliográfica: Wi-Pose $\times$ Winect & Concluída & Seção~\ref{sec:revisao}. \\
+\addlinespace[0.25em]
+\textbf{(b)} & Manipulação dos dados: carregar CSI e plotar amplitude e fase & Concluída & Seção~\ref{sec:manipulacao} (\path{src/mmfi.py}, \path{scripts/inspecionar_mmfi.py}). \\
+\addlinespace[0.25em]
+\textbf{(c)} & Classificação de movimentos com ML e Deep Learning & Concluída & Seções~\ref{sec:metodo}, \ref{sec:resultados} e~\ref{sec:extensao100ms} (janelas de 3~s e 100~ms). \\
+\addlinespace[0.25em]
+\textbf{(d)} & Pré-processamento: filtragem espacial/temporal e remoção de \textit{offsets} & Concluída (fase + baseline) & Seções~\ref{sec:preproc} e~\ref{sec:extensao100ms} (sanitização por blocos de 20~MHz, produto conjugado e baseline estática). \\
+\addlinespace[0.25em]
+\textbf{(e)} & Análise crítica: matrizes de confusão e subportadoras ruidosas & Concluída & Seções~\ref{sec:critica} e~\ref{sec:extensao100ms} (assinatura biométrica, CDF, ablação OFDM e espectros diferenciais). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Em~(d), além da sanitização linear de fase, tratamento de valores $-\infty$, normalização por gravação, multiplicação conjugada entre antenas (filtro espacial que cancela erro de fase comum) e remoção da média temporal antes do Doppler (passa-altas), esta versão~2 acrescenta a construção e subtração de uma \textbf{baseline estática empírica} a partir de 250 quadros parados em pé filtrados pelo esqueleto 3D (Seção~\ref{sec:baseline-3d}). Não foi aplicado filtro passa-baixas temporal adicional porque o próprio firmware já suaviza o CSI, nem correção dos saltos de ganho do receptor (AGC).
+
+% ============================================================================
+\section{Os Dados: Trocamos o Wi-Pose pelo MM-Fi}
+\label{sec:dados}
+% ============================================================================
+
+O enunciado indica o dataset \textit{Wi-Pose}. Ao inspecioná-lo, encontramos limitações que travavam metade das tarefas: ele distribui \textbf{apenas a amplitude} do CSI, sem a fase (esvaziando as tarefas~(b) e~(d)), e as anotações de pose são \textbf{2D} (AlphaPose), não 3D. Além disso, o dataset não identifica os voluntários, impossibilitando avaliação com pessoas inéditas. Com ciência do professor, migramos para o \textbf{MM-Fi} (Yang et al., NeurIPS~2023).
+
+Um detalhe importante de nomenclatura: o \textbf{dataset} chamado Wi-Pose (NjtechCVLab, publicado com o artigo CSI-Former em 2023) \textbf{não é o dado do artigo Wi-Pose} do MobiCom~2020, que pertence a outro grupo, utilizou referência VICON com 9 antenas e não teve seus dados disponibilizados. A revisão da Seção~\ref{sec:revisao} compara os métodos dos dois artigos seminais; todos os experimentos utilizam o MM-Fi (Tabela~\ref{tab:comparacao-datasets}).
+
+\begin{table}[H]
+\centering
+\caption{Comparação técnica entre o dataset Wi-Pose (NjtechCVLab) e o MM-Fi adotado.}
+\label{tab:comparacao-datasets}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{p{4.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Critério} & \textbf{Wi-Pose (NjtechCVLab)} & \textbf{MM-Fi (adotado)} \\
+\midrule
+Fase do CSI & Não distribuída & Crua, envolvida em $\pm\pi$ \\
+Subportadoras $\times$ antenas RX & $30 \times 3$ (3 TX) & $114 \times 3$ (1 TX), 5~GHz, 40~MHz \\
+Ações & 12 & 27 (14 do dia a dia P1, 13 de reabilitação P2) \\
+Pessoas & 12, não identificadas & 40, identificadas, em 4 salas (\texttt{E01}--\texttt{E04}) \\
+Teste com pessoas novas & Impossível & Protocolo oficial S2: 32 treino, 8 teste \\
+Gravações & 1.440, tamanhos irregulares & 1.080, todas com 297 quadros de 100~ms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cada quadro do MM-Fi tem amplitude (em dB) e fase com forma $(3\text{ antenas}, 114\text{ subportadoras}, 10\text{ amostras})$, amostrados nominalmente a $\sim$100~Hz, totalizando $\sim$30~s por gravação. Ao inspecionar os arquivos, identificamos seis armadilhas relevantes:
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Valores $-\infty$ na amplitude} em cerca de 3\% dos arquivos ($\log_{10}(0)$). Sem tratamento, geram \texttt{NaN} silenciosamente; imputamos pela média dos valores finitos da fatia temporal, como no carregador oficial.
+    \item \textbf{Fase crua}, envolvida em $\pm\pi$ e contaminada por rampa linear e salto entre blocos de 20~MHz (Seção~\ref{sec:preproc}).
+    \item \textbf{Vazamento no protocolo S1 oficial:} o S1 original sorteia quadros aleatoriamente; quadros vizinhos têm correlação de 0,65 contra 0,13 entre gravações distintas. Sempre dividimos por gravação inteira (\textbf{S1-gravação}).
+    \item \textbf{Suavização no firmware:} o artigo do MM-Fi relata que o CSI passa por média móvel e que a matriz $3 \times 114 \times 10$ é aumentada. Tratamos as amostras como CSI a 100~Hz, tornando aproximada a escala em Hz do Doppler (Seção~\ref{sec:doppler}).
+    \item \textbf{Acoplamento pessoa--sala:} cada voluntário aparece em apenas uma sala, de modo que as 8 pessoas de teste do S2 (\texttt{S05, S10, \dots, S40}) correspondem a 2 por ambiente.
+    \item \textbf{Ausência de classe estática explícita:} o MM-Fi não inclui gravações de ``sala vazia'' nem de ``pessoa parada em pé'', motivando o critério cinemático por pose 3D da Seção~\ref{sec:baseline-3d}.
+\end{enumerate}
+
+% ============================================================================
+\section{Revisão Bibliográfica (Tarefa a)}
+\label{sec:revisao}
+% ============================================================================
+
+Os dois artigos de referência atacam a reconstrução do esqueleto 3D por Wi-Fi comercial por caminhos complementares (Tabela~\ref{tab:revisao-artigos}):
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Wi-Pose (Jiang et al., MobiCom~2020):} aprendizado ponta a ponta (CNN de 4 camadas + LSTM de 3 camadas + cinemática direta em quatérnions sobre esqueleto de comprimento fixo). Propõe o perfil de velocidade 3D (\textit{3D Velocity Profile} -- 3DVP) via Doppler para generalizar entre salas. Opera com 9 antenas receptoras e referência óptica VICON. Sua limitação estrutural é depender de um dicionário fechado de ações treinadas.
+    \item \textbf{Winect (Ren et al., IMWUT~2021):} rastreamento de movimento livre (\textit{free-form}) por processamento de sinais físico: estimação de ângulo de chegada 2D (MUSIC em arranjo em~L calibrado com 12 antenas em 4 receptores), separação cega de fontes (ICA) para isolar membros móveis e modelo cinemático com referência Kinect~2.0.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Contraste metodológico entre Wi-Pose e Winect.}
+\label{tab:revisao-artigos}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Eixo} & \textbf{Wi-Pose (MobiCom 2020)} & \textbf{Winect (IMWUT 2021)} \\
+\midrule
+Paradigma & Aprendizado ponta a ponta & Modelo físico + DSP + aprendizado localizado \\
+Atividades & Dicionário fechado (16 ações) & Movimento livre (\textit{free-form}) \\
+Conhecimento injetado & Esqueleto (cinemática direta) & Cinemática de membros e física da propagação \\
+Generalização & Pela representação (3DVP) & Pelo modelo físico (AoA + ICA) \\
+Ponto fraco & Não vê o que não treinou & Precisa estimar nº de membros; ICA degrada com $\ge 3$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Comparação que se sustenta:} os erros publicados isoladamente (2,83~cm do Wi-Pose em 17 juntas com raiz fixa vs 4,6~cm do Winect em 8 juntas de membros) não são comparáveis diretamente. No mesmo \textit{testbed} controlado (Tabela~2 do Winect), ambos empatam em atividades predefinidas (4,3~cm $\times$ 4,6~cm); porém, em movimento livre, o Wi-Pose degrada para \textbf{16,0~cm} enquanto o Winect mantém \textbf{4,6~cm}. Ademais, o melhor resultado do Wi-Pose (28,3~mm) usa apenas amplitude, pois o 3DVP perde desempenho dentro da mesma sala (36,7~mm) e só compensa na troca de ambiente --- sugerindo combinar perfil estático/dinâmico do canal e ritmo Doppler nas seções seguintes.
+
+% ============================================================================
+\section{Carregar e Visualizar o CSI (Tarefa b)}
+\label{sec:manipulacao}
+% ============================================================================
+
+O módulo \path{src/mmfi.py} lê as gravações (arquivos MATLAB originais ou a versão leve empacotada em \texttt{.npz}, reduzindo de 16~GB para 6,21~GB com 1.080/1.080 sequências íntegras), trata os valores $-\infty$, sanitiza a fase e devolve a pose 3D Human3.6M em metros. A Figura~\ref{fig:mmfi-amostra} ilustra a saída de \path{scripts/inspecionar_mmfi.py} para uma amostra de agachamento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{mmfi_amostra.png}
+    \caption{Amostra \texttt{S01/A12} (agachamento, 1º quadro de 100~ms): amplitude por subportadora nas 3 antenas (com vales de multipercurso em posições distintas), fase crua/desenrolada/sanitizada, mapa tempo-frequência nas 10 amostras (queda de ganho AGC na amostra~6) e esqueleto 3D de 17 juntas.}
+    \label{fig:mmfi-amostra}
+\end{figure}
+
+% ============================================================================
+\section{Pré-processamento e Calibração (Tarefa d)}
+\label{sec:preproc}
+% ============================================================================
+
+\subsection{Sanitização da Fase por Blocos de 20 MHz}
+
+A fase bruta vem envolvida em $[-\pi, +\pi]$ e sofre desvios de hardware: o atraso de detecção de pacote (PDD) e o SFO criam uma \textbf{inclinação linear} ao longo das subportadoras, enquanto o CFO soma um \textbf{deslocamento constante}. Desenrolamos a fase (\texttt{np.unwrap}) e subtraímos uma reta ajustada por mínimos quadrados. Como o canal de 40~MHz é composto por dois blocos de 20~MHz com referências próprias (salto estrutural médio de 1,667~rad na subportadora~57), ajustamos uma reta para cada metade ($0\text{--}56$ e $57\text{--}113$), reduzindo o desvio padrão do resíduo em \textbf{49\% a 65\%} frente ao ajuste único (Figura~\ref{fig:fase-sanitizada}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{sinal_1_fase_sanitizada.png}
+    \caption{Etapas da sanitização de fase em \texttt{S05/A12}, quadro~100, antena~1: (1)~fase crua com saltos de $2\pi$; (2)~fase desenrolada com retas ajustadas por bloco de 20~MHz; (3)~fase sanitizada nas 10 amostras do quadro.}
+    \label{fig:fase-sanitizada}
+\end{figure}
+
+\subsection{Atributos Temporais: o Espectro de Doppler}
+\label{sec:doppler}
+
+A média e o desvio padrão do sinal medem \textit{quanto} ele variou, mas não \textit{em que ritmo}. Para captar a dinâmica da velocidade corporal, subtraímos a média da janela e calculamos o espectro de Welch (0 a 50~Hz, resolução de 1~Hz) da amplitude linear em cada antena (\texttt{dop\_amp}, 153 atributos) e o espectro bilateral ($-50$ a $+49\text{ Hz}$) da multiplicação conjugada entre pares de antenas $H_p \cdot H_q^*$ (\texttt{dop\_cm}, 300 atributos), cancelando o erro de fase comum do oscilador (Figura~\ref{fig:sinal-doppler}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{sinal_2_doppler.png}
+    \caption{Espectro médio de Doppler (\texttt{dop\_amp}, média de 40 pessoas, 9 janelas de 3~s e 3 antenas): movimentos de corpo inteiro (\texttt{A12} agachar, \texttt{A26} saltar) concentram energia significativamente maior em 1--4~Hz do que movimentos apenas de braço (\texttt{A13}, \texttt{A17}).}
+    \label{fig:sinal-doppler}
+\end{figure}
+
+\subsection{Normalização por Gravação e Efeito da Limpeza de Fase}
+
+Testamos normalizar cada gravação inteira por antena $\times$ subportadora (\texttt{média} e \texttt{z-score}) para remover a assinatura do voluntário; como o \texttt{z-score} degrada o S2 (Seção~\ref{sec:assinatura}), o padrão permaneceu sem normalização. Avaliamos também de forma pareada no S2 (Random Forest sem Doppler, 300 árvores, \textit{seeds} 0--2) qual representação de fase ajuda mais (Tabela~\ref{tab:efeito-fase}): por janela, a fase sanitizada ficou ligeiramente à frente (15,4\%), mas todos os ICs 95\% cruzam zero e por gravação as variantes empatam entre 17,3\% e 17,6%.
+
+\begin{table}[H]
+\centering
+\caption{Efeito da representação de fase na classificação S2 (RF sem Doppler, \textit{seeds} 0--2).}
+\label{tab:efeito-fase}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r c c c}
+\toprule
+\textbf{Fase que entra nos atributos} & \textbf{Atr.} & \textbf{Janela} & \textbf{Gravação} & \textbf{Diferença vs sanitizada (IC pessoa)} \\
+\midrule
+Nenhuma (só amplitude) & 684 & 14,7\% & 17,6\% & $-0{,}6\text{ pp } [-3{,}5; +2{,}0]$ \\
+Fase crua (enrolada, sem limpeza) & 1.368 & 14,0\% & 17,3\% & $-1{,}4\text{ pp } [-4{,}5; +1{,}3]$ \\
+\textbf{Fase sanitizada (padrão, \texttt{base})} & \textbf{1.368} & \textbf{15,4\%} & \textbf{17,6\%} & referência \\
+Diferença entre antenas (prod. conj.) & 1.710 & 14,4\% & 17,6\% & $-1{,}0\text{ pp } [-2{,}6; +0{,}6]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Método de Classificação (Tarefa c -- Pipeline de 27 Ações)}
+\label{sec:metodo}
+% ============================================================================
+
+Cada gravação de 297 quadros é segmentada em \textbf{9 janelas de 3~s} (30 quadros sem sobreposição), extraindo \texttt{base} (1.368 atributos de média e desvio), \texttt{dop\_amp} (153) e \texttt{dop\_cm} (300); o conjunto \texttt{antenas} (1.710) foi descartado na validação interna. Avaliamos no protocolo S2 oficial (32 sujeitos de treino, 8 inéditos em teste = 216 gravações, 27 ações; validação interna em \texttt{S04, S14, S24, S34} sem vazar o teste):
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Random Forest} (300 árvores) e \textbf{SVM RBF} ($C=10$ com padronização), com e sem Doppler;
+    \item \textbf{MLP (scikit-learn, 512--256)} com e sem Doppler, e \textbf{Rede Neural v2} (MLP residual sobre 1.368 atributos);
+    \item \textbf{Rede Temporal própria} (\path{src/rede_temporal.py}, \texttt{Conv1d} por quadro + GRU bidirecional sobre 30 quadros, $\sim$286 mil parâmetros, 28 sujeitos de treino);
+    \item \textbf{Rede Neural v1} (\path{src/rede_neural.py}, CNN residual multitarefa sobre um quadro de 100~ms).
+\end{itemize}
+
+% ============================================================================
+\section{Resultados (27 Classes)}
+\label{sec:resultados}
+% ============================================================================
+
+A Tabela~\ref{tab:comparacao-27} e a Figura~\ref{fig:comparacao-27} reúnem todos os modelos avaliados nas 27 ações do teste S2. O ganho do Doppler ocorre nos três classificadores testados com e sem ele: o RF sobe $+6{,}3\text{ pp}$ por gravação ($17{,}6\% \rightarrow 23{,}9\%$, 7 de 8 pessoas melhoram, Wilcoxon $p \approx 0{,}016$), o SVM sobe $+6{,}0\text{ pp}$ ($17{,}6\% \rightarrow 23{,}6\%$, 7 de 8 melhoram) e a MLP sobe $+4{,}3\text{ pp}$ ($16{,}8\% \rightarrow 21{,}1\%$, 6 de 8 melhoram). Na Figura~\ref{fig:acerto-acao-27}, ações de corpo inteiro (afundos, agachamento, salto) atingem os maiores acertos.
+
+\begin{table}[H]
+\centering
+\caption{Comparação dos modelos no teste oficial S2 (27 ações, 8 pessoas inéditas; acaso = 3,7\%).}
+\label{tab:comparacao-27}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r c c c}
+\toprule
+\textbf{Modelo} & \textbf{Janela 3~s} & \textbf{Gravação} & \textbf{Exec.} & \textbf{Suj.} & \textbf{Sem olhar teste?} \\
+\midrule
+\textbf{SVM + Doppler} & \textbf{19,2 $\pm$ 0,2\%} & 23,6 $\pm$ 0,5\% & 3 & 32 & Sim (fixo) \\
+\textbf{Random Forest + Doppler} & 19,0 $\pm$ 0,3\% & \textbf{23,8 $\pm$ 1,1\%} & 5 & 32 & Sim (validação) \\
+MLP + Doppler (scikit-learn) & 18,0 $\pm$ 0,4\% & 21,1 $\pm$ 1,2\% & 3 & 32 & Sim (fixo) \\
+SVM (atributos base) & 16,4 $\pm$ 0,1\% & 17,6 $\pm$ 0,0\% & 3 & 32 & Sim (fixo) \\
+Rede neural v2 (MLP sobre atributos) & 15,6 $\pm$ 0,2\% & 18,2 $\pm$ 1,3\% & 3 & 32 & Parcial \\
+Random Forest base & 15,5 $\pm$ 0,7\% & 18,1 $\pm$ 1,7\% & 5 & 32 & Sim (fixo) \\
+MLP (scikit-learn, base) & 14,6 $\pm$ 1,9\% & 16,8 $\pm$ 3,3\% & 3 & 32 & Sim (fixo) \\
+Rede temporal (CNN + GRU) & 13,3 $\pm$ 0,6\% & 14,2 $\pm$ 1,8\% & 3 & 28 & Sim (época val.) \\
+Rede neural v1 (quadro de 100~ms) & 6,1\% (quadro) & --- & 1 & 32 & Parcial \\
+\midrule
+\textit{Acaso (1/27)} & \textit{3,7\%} & \textit{3,7\%} & --- & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{resultado_1_comparacao_modelos.png}
+    \caption{Acerto por janela de 3~s (azul) e por gravação inteira (laranja) no teste S2 com 27 classes.}
+    \label{fig:comparacao-27}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\textwidth]{resultado_3_acerto_por_acao.png}
+    \caption{Acerto por ação do Random Forest + Doppler (seed~0, 72 janelas por ação). Ações globais lideram.}
+    \label{fig:acerto-acao-27}
+\end{figure}
+
+% ============================================================================
+\section{Análise Crítica (Tarefa e -- 27 Classes)}
+\label{sec:critica}
+% ============================================================================
+
+\subsection{Os Atributos Reconhecem a Pessoa Melhor que a Ação}
+\label{sec:assinatura}
+
+Com pessoas conhecidas (S1-gravação), o RF base obteve apenas \textbf{5,2\%} contra \textbf{14,5\%} no S2, pois os mesmos atributos identificam a pessoa em \textbf{77,7\%} entre 40 (acaso 2,5\%). Aplicar \texttt{z-score} por gravação apaga a assinatura (16,5\%) e eleva o S1 para 9,9\%, mas remove informação dinâmica do movimento e piora o S2 para 10,0\% (Figura~\ref{fig:assinatura-pessoa}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{resultado_2_assinatura_pessoa.png}
+    \caption{Normalização por gravação vs identificação da ação (S1/S2) e da pessoa (77,7\% sem normalizar).}
+    \label{fig:assinatura-pessoa}
+\end{figure}
+
+\subsection{Matriz de Confusão e Erros Espelhados}
+
+Nas 18 ações que possuem par espelhado (esquerda $\times$ direita), \textbf{17\%} dos erros do RF~+~Doppler caem exatamente no par contralateral (contra $\sim$3,8\% esperados se distribuídos igualmente entre as 26 outras classes): \texttt{A17$\rightarrow$A18} (40,3\%), \texttt{A15$\rightarrow$A16} (34,7\%), \texttt{A10$\rightarrow$A09} (34,7\%) e \texttt{A13$\rightarrow$A14} (Figura~\ref{fig:confusao-27}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{confusao_s2_rf_j30_p30_seed0_abase-dop_amp-dop_cm.png}
+    \caption{Matriz de confusão 27$\times$27 do RF + Doppler (seed~0, teste S2 por janela).}
+    \label{fig:confusao-27}
+\end{figure}
+
+\subsection{CDF por Ação e Ablação de Subportadoras OFDM}
+
+A CDF por ação (Figura~\ref{fig:cdf-27}) mostra que o RF~+~Doppler atribui probabilidade acima do acaso à ação correta em \textbf{87,4\%} das janelas (mediana 7,7\%, $\sim$2,1$\times$ o acaso), enquanto a Rede Temporal sofre viés para classes atratoras (\texttt{A01} recebe 17,3\% dos palpites). Na ablação controlada de subportadoras OFDM com retreino (Figura~\ref{fig:exp-finais}), com o Doppler de banda inteira presente, dizimar subportadoras não altera significativamente o acerto; porém, sem Doppler, restringir apenas ao 1º bloco de 20~MHz derruba o acerto de 17,6\% para 12,7\% (todas as 8 pessoas pioram, $p \approx 0{,}008$).
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.98\linewidth,height=0.85\textheight,keepaspectratio]{resultado_4_cdf_por_acao.png}
+    \caption{CDF empírica da probabilidade dada à ação certa por janela de 3~s no teste S2 (seed~0, 1.944 janelas).}
+    \label{fig:cdf-27}
+\end{figure}
+\end{landscape}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{resultado_5_experimentos_finais.png}
+    \caption{Resumo pareado dos experimentos finais (diferenças por janela com IC 95\% por bootstrap das 8 pessoas de teste).}
+    \label{fig:exp-finais}
+\end{figure}
+
+% ============================================================================
+\section{Extensão em 100~ms: Delay $\times$ Doppler e Remoção de Baseline Estática}
+\label{sec:extensao100ms}
+% ============================================================================
+
+Para aprofundar a interpretação física do canal e isolar o efeito do movimento corporal do fundo estático da sala, estendemos o projeto em quatro classes focais --- \textbf{levantar mão direita} (\texttt{A14}), \textbf{levantar mão esquerda} (\texttt{A13}), \textbf{agachar} (\texttt{A12}) e \textbf{saltar} (\texttt{A26}) --- operando na resolução temporal nativa de um quadro (\textbf{100~ms}, tensor $3 \times 114 \times 10$).
+
+\subsection{Resposta ao Impulso Delay $\times$ Doppler em Janelas de 100~ms}
+
+Para cada uma das 4 classes, reconstruímos o canal complexo pós-sanitização de fase:
+\begin{equation}
+H(f_k, t_n) = 10^{\text{amp}(f_k, t_n)/20}\, e^{j \hat{\phi}(f_k, t_n)}
+\end{equation}
+ao longo de todas as \textbf{11.880 janelas de 100~ms} (40 sujeitos $\times$ 297 quadros; 35.640 realizações incluindo as 3 antenas RX) e aplicamos a transformada 2D: IFFT nas 114 subportadoras em 40~MHz (resolução de atraso $\Delta\tau = 25\text{ ns}$) e FFT nas 10 amostras temporais de 100~ms a 100~Hz (resolução Doppler $\Delta f_D = 10\text{ Hz}$), separando ainda a componente dinâmica $H_{\text{din}} = H - \bar{H}_t$ após remoção do \textit{clutter} estático em $0\text{ Hz}$ (Figura~\ref{fig:dd-4classes}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{delay_doppler_100ms_A14_levantar_mao_direita.png}
+        \caption{\texttt{A14} — Levantar mão direita (4,45\% dinâmica; $\pm 10\text{ Hz}$: $116\times 10^3$)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{delay_doppler_100ms_A13_levantar_mao_esquerda.png}
+        \caption{\texttt{A13} — Levantar mão esquerda (4,30\% dinâmica; $\pm 10\text{ Hz}$: $112\times 10^3$)}
+    \end{subfigure}
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{delay_doppler_100ms_A12_agachamento.png}
+        \caption{\texttt{A12} — Agachar (5,82\% dinâmica; $\pm 10\text{ Hz}$: $193\times 10^3$, $\pm 20\text{ Hz}$: $122\times 10^3$)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{delay_doppler_100ms_A26_salto.png}
+        \caption{\texttt{A26} — Saltar (6,60\% dinâmica; $\pm 10\text{ Hz}$: $238\times 10^3$, $\pm 20\text{ Hz}$: $136\times 10^3$)}
+    \end{subfigure}
+    \caption{Resposta ao impulso Delay $\times$ Doppler em janelas de 100~ms nas quatro classes focais (média de 11.880 janelas por classe na mesma escala de cores).}
+    \label{fig:dd-4classes}
+\end{figure}
+
+\subsection{Espectro Diferencial: Mão Direita vs Esquerda e Saltar vs Agachar}
+
+Calculando a razão espectral em dB $10\log_{10}(P_A / P_B)$ e a diferença absoluta dinâmica $P_{A,\text{din}} - P_{B,\text{din}}$ na mesma escala divergente (Figura~\ref{fig:dd-diff}), observam-se dois comportamentos físicos nítidos:
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Mão direita (\texttt{A14}) vs Mão esquerda (\texttt{A13}):} diferença mínima na média Delay $\times$ Doppler --- apenas \textbf{+4,6\% (+0,20~dB)} na energia dinâmica global, com variação quase plana em Doppler ($115{,}8$ vs $112{,}4 \times 10^3$ em $\pm 10\text{ Hz}$ e máximo pontual de apenas $+4{,}65 \times 10^3$). Ao promediar as 3 antenas RX e os 40 sujeitos, a lateralidade desaparece da potência média por antena, explicando fisicamente a confusão contralateral observada nos classificadores.
+    \item \textbf{Saltar (\texttt{A26}) vs Agachar (\texttt{A12}):} \texttt{A26} supera \texttt{A12} em \textbf{+13,0\% (+0,53~dB)} na energia dinâmica total, com pico diferencial de \textbf{+44,7 $\times$ 10\textsuperscript{3} (+0,91~dB)} em $\pm 10\text{ Hz}$ e \textbf{+1,17 a +1,23~dB} (até \textbf{+1,67~dB} em $\pm 10\text{ Hz}$) nos primeiros bins de multipercurso ($\tau = \pm 25\text{ ns}$). Em contrapartida, a componente estática em $0\text{ Hz}$ fora da origem é 0,8 a 1,0~dB maior no agachamento, pois o corpo permanece mais tempo estacionário próximo ao centro da cena.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{delay_doppler_100ms_diff_A14_vs_A13_maos.png}
+        \caption{Diferencial \texttt{A14} $-$ \texttt{A13} (Mão direita vs esquerda)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{delay_doppler_100ms_diff_A26_vs_A12_salto_agachar.png}
+        \caption{Diferencial \texttt{A26} $-$ \texttt{A12} (Saltar vs Agachar)}
+    \end{subfigure}
+    \caption{Espectros diferenciais Delay $\times$ Doppler na mesma escala divergente entre os pares.}
+    \label{fig:dd-diff}
+\end{figure}
+
+\subsection{Criação da Baseline Estática via Pose 3D e Remoção nos Sinais}
+\label{sec:baseline-3d}
+
+Como o MM-Fi não possui uma classe dedicada para voluntário parado em pé, construímos uma \textbf{baseline estática empírica} usando o esqueleto 3D (\texttt{pose}) exclusivamente nos \textbf{32 sujeitos de treino/validação} (preservando os 8 sujeitos de teste inéditos sem vazamento). Selecionamos os \textbf{250 quadros} em pé (altura cabeça--pés $\ge 1{,}10\text{ m}$, média de \textbf{1,49~m}) com menor deslocamento máximo entre quadros adjacentes em todas as juntas ativas não congeladas (\textbf{0,88~mm a 7,45~mm} por 100~ms; mediana \textbf{6,10~mm}), distribuídos entre 28 sujeitos nas ações \texttt{A02, A13, A14, A17, A18}.
+
+A partir desses 250 quadros, computamos o sinal complexo médio de referência $\bar{H}_{\text{est}}(m, k)$ (\path{baseline_remotion/baseline_estatica.npz}, Figura~\ref{fig:baseline-estatica}) e o subtraímos de todas as janelas de 100~ms das quatro classes:
+\begin{equation}
+H_{\text{rem}}(m, k, t) = H(m, k, t) - \bar{H}_{\text{est}}(m, k)
+\end{equation}
+antes da extração de atributos e do treinamento dos modelos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{sinal_medio_baseline_estatica.png}
+    \caption{Sinal médio de referência obtido dos 250 quadros estáticos em pé: amplitude linear nas 3 antenas RX, fase média pós-sanitização e distribuição do deslocamento máximo das juntas ($\le 7{,}45\text{ mm}$).}
+    \label{fig:baseline-estatica}
+\end{figure}
+
+\subsection{Classificação em 100~ms Pós-Remoção: RF, MLP, CNN~2D e RNN (Bi-GRU)}
+
+Avaliamos quatro famílias de modelos nas janelas de \textbf{100~ms} após remoção da baseline, na mesma divisão \textit{cross-subject} S2 sem vazamento (\textbf{28 sujeitos treino} = 33.264 janelas; \textbf{4 sujeitos validação} \texttt{S04, S14, S24, S34} = 4.752 janelas; \textbf{8 sujeitos teste} = 9.504 janelas = 2.376 por classe; acaso = \textbf{25,0\%}). Random Forest e MLP receberam \textbf{840 atributos} extraídos de $H_{\text{rem}}$ (média/desvio tempo-frequência, 32 bins de atraso IFFT, espectro Doppler e multiplicação conjugada entre antenas); CNN~2D e RNN (Bi-GRU) receberam diretamente o tensor complexo $(6\text{ canais Re/Im} \times 114\text{ subportadoras} \times 10\text{ passos temporais})$ padronizado pelo treino (Tabela~\ref{tab:res-100ms}, Figuras~\ref{fig:comp-4mod} e~\ref{fig:cms-4mod}).
+
+\begin{table}[H]
+\centering
+\caption{Desempenho dos quatro algoritmos no teste S2 em janelas de 100~ms após remoção da baseline estática.}
+\label{tab:res-100ms}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{p{2.35cm} >{\raggedright\arraybackslash}X c c c c}
+\toprule
+\textbf{Algoritmo} & \textbf{Entrada (100~ms)} & \textbf{Val.} & \textbf{Teste} & \textbf{F1} & \textbf{Recall A14/A13/A12/A26} \\
+\midrule
+\textbf{RNN (Bi-GRU)} & Seq. 10 passos (6$\times$114), ép.~8 & 29,69\% & \textbf{36,21\%} & 33,37\% & 21,1 / 12,9 / 52,0 / 58,8\% \\
+\textbf{MLP (PyTorch)} & 840 atr. padron., 256$\rightarrow$128, ép.~2 & 33,71\% & 34,96\% & \textbf{34,69\%} & 35,2 / 23,7 / 38,2 / 42,8\% \\
+\textbf{Random Forest} & 840 atr. (250 árvores, prof.~24) & 33,31\% & 34,95\% & 32,57\% & 18,9 / 16,9 / 42,9 / 61,1\% \\
+\textbf{CNN 2D (PyTorch)} & Tensor 2D (6$\times$114$\times$10), ép.~2 & 28,64\% & 34,59\% & 33,70\% & 46,2 / 17,6 / 44,2 / 30,3\% \\
+\midrule
+\textit{Acaso (4 classes)} & --- & \textit{25,00\%} & \textit{25,00\%} & \textit{25,00\%} & \textit{25,0 / 25,0 / 25,0 / 25,0\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{comparacao_4_modelos.png}
+    \caption{Comparação de acurácia dos quatro algoritmos no teste S2 (9.504 janelas de 100~ms pós-remoção da baseline estática).}
+    \label{fig:comp-4mod}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{matriz_confusao_rf.png}
+        \caption{Random Forest (34,95\%)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{matriz_confusao_mlp.png}
+        \caption{MLP PyTorch (34,96\%)}
+    \end{subfigure}
+    \vspace{0.3cm}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{matriz_confusao_cnn.png}
+        \caption{CNN 2D PyTorch (34,59\%)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{matriz_confusao_rnn.png}
+        \caption{RNN Bi-GRU PyTorch (36,21\%)}
+    \end{subfigure}
+    \caption{Matrizes de confusão das quatro classes no teste S2 (2.376 janelas de 100~ms por classe) após remoção da baseline estática.}
+    \label{fig:cms-4mod}
+\end{figure}
+
+\textbf{Síntese crítica da etapa de remoção de baseline (100~ms):} (1) mesmo em janelas curtíssimas de 100~ms e com pessoas inéditas, todos os quatro algoritmos superam o acaso de 25\% em $+9{,}6$ a $+11{,}2\text{ pp}$; (2) a \textbf{RNN Bi-GRU} lidera (\textbf{36,21\%}), evidenciando que modelar a evolução nos 10 instantes dentro do quadro ajuda a distinguir movimentos de corpo inteiro (\texttt{A12} 52,0\% e \texttt{A26} 58,8\%); (3) subtrair uma única baseline estática \textit{global} remove o nível médio comum do canal, mas não elimina os desvios estáticos específicos de cada uma das 4 salas no teste S2, nem resolve a simetria física esquerda/direita entre \texttt{A13} e \texttt{A14} já prevista pelos espectros diferenciais.
+
+% ============================================================================
+\section{Limitações}
+\label{sec:limitacoes}
+% ============================================================================
+
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Teste pequeno:} 8 pessoas inéditas no S2 (216 gravações nas 27 ações; 9.504 janelas de 100~ms nas 4 ações). O menor $p$ possível em testes pareados por pessoa com 8 sujeitos é $\approx 0{,}008$.
+    \item \textbf{Seleção no pipeline de 27 classes:} as 5 combinações candidatas de atributos vieram de protótipo prévio; nas redes v1 e v2 não houve validação. Já na extensão da Seção~\ref{sec:extensao100ms}, todas as escolhas (baseline estática e melhor época) usaram estritamente treino/validação.
+    \item \textbf{Amostragem do CSI:} o MM-Fi não fornece o instante exato de cada amostra e aplica média móvel no firmware; os espectros de Doppler supõem 100~Hz uniformes.
+    \item \textbf{Baseline estática global vs por ambiente:} a baseline de 250 quadros foi promediada sobre 28 sujeitos de treino nas 4 salas (sem informação da sala no teste), mantendo resíduo estático específico de cada ambiente.
+    \item \textbf{Escopo de pose 3D:} 74,9\% das sequências possuem juntas congeladas no \textit{ground truth}; na Seção~\ref{sec:baseline-3d}, filtramos explicitamente apenas juntas ativas não congeladas.
+\end{itemize}
+
+% ============================================================================
+\section{Conclusão}
+\label{sec:conclusao}
+% ============================================================================
+
+Reconhecer 27 ações de pessoas nunca vistas exclusivamente pelo Wi-Fi é viável e mensurável: os melhores modelos em janelas de 3~s acertam cerca de 1 em 4 gravações (\textbf{23,8\%}, 6$\times$ o acaso), impulsionados de forma consistente pelos atributos de \textbf{Doppler} nos três classificadores testados (RF, SVM e MLP). A análise crítica identificou duas barreiras centrais: a assinatura biométrica/de sessão (77,7\%) e as trocas contralaterais (17\% dos erros nas 18 ações com lado).
+
+Na extensão em \textbf{100~ms} sobre quatro ações focais, a análise \textbf{Delay $\times$ Doppler} e os \textbf{espectros diferenciais} explicaram fisicamente esses achados: movimentos de corpo inteiro (\texttt{A26} saltar e \texttt{A12} agachar) separam-se claramente em $\pm 10\text{ Hz}$ ($+44{,}7 \times 10^3$, $+0{,}91\text{ dB}$) e nos primeiros atrasos de multipercurso ($\tau = \pm 25\text{ a }+75\text{ ns}$), enquanto levantar a mão direita e esquerda (\texttt{A14} vs \texttt{A13}) produzem perfis médios quase simétricos ($+0{,}20\text{ dB}$). Após construir uma \textbf{baseline estática de 250 quadros em pé via pose 3D} e subtraí-la dos sinais, os quatro classificadores superaram o acaso (25\%) em janelas de apenas 100~ms, com a \textbf{RNN Bi-GRU} liderando em \textbf{36,21\%}.
+
+% ============================================================================
+\section{Como Reproduzir}
+\label{sec:reproduzir}
+% ============================================================================
+
+Código, testes e artefatos estão disponíveis no repositório \url{https://github.com/samuelfrs/AICT-I-WiPose}. Além dos scripts originais do projeto (\path{treinar_baseline.py}, \path{selecionar_atributos.py}, \path{experimentos_finais.py} e \path{gerar_figuras_resultados.py}), os novos experimentos desta versão~2 são reproduzidos via:
+\begin{lstlisting}[language=bash]
+python scripts/gerar_delay_doppler_100ms.py
+.\.venv\Scripts\python.exe -u baseline_remotion\pipeline_baseline_remotion.py
+\end{lstlisting}
+Todos os artefatos da etapa de remoção de baseline (\texttt{baseline\_estatica.npz}, lista dos 250 quadros estáticos, JSON de métricas e as 4 matrizes de confusão) ficam organizados em \path{baseline_remotion/}.
+
+\begin{thebibliography}{9}
+
+\bibitem{wipose}
+W.~Jiang, C.~Xue, C.~Miao, S.~Wang, S.~Lin, C.~Tian, S.~Murali, H.~Hu, Z.~Liu, and L.~Su,
+``Towards 3D Human Pose Construction Using WiFi,''
+\textit{Proc. ACM MobiCom}, 2020.
+
+\bibitem{winect}
+Y.~Ren, Z.~Wang, S.~Tan, Y.~Chen, and J.~Yang,
+``Winect: 3D Human Pose Tracking for Free-form Activity Using Commodity WiFi,''
+\textit{Proc. ACM IMWUT}, vol.~5, no.~4, 2021.
+
+\bibitem{mmfi}
+J.~Yang, H.~Huang, Y.~Zhou, X.~Chen, Y.~Xu, S.~Yuan, H.~Zou, C.~X.~Lu, and L.~Xie,
+``MM-Fi: Multi-Modal Non-Intrusive 4D Human Dataset for Versatile Wireless Sensing,''
+\textit{NeurIPS Datasets and Benchmarks Track}, 2023.
+
+\bibitem{wiposedata}
+NjtechCVLab, ``Wi-Pose Dataset,'' \url{https://github.com/NjtechCVLab/Wi-PoseDataset}.
+
+\bibitem{csiformer}
+S.~Zhou et al., ``CSI-Former: Pay More Attention to Pose Estimation with WiFi,''
+\textit{Entropy (MDPI)}, 2023.
+
+\bibitem{breiman}
+L.~Breiman, ``Random Forests,'' \textit{Machine Learning}, vol.~45, pp.~5--32, 2001.
+
+\bibitem{welch}
+P.~D.~Welch, ``The use of fast Fourier transform for the estimation of power spectra,''
+\textit{IEEE Trans. Audio and Electroacoustics}, vol.~15, no.~2, 1967.
+
+\end{thebibliography}
+
+\end{document}
